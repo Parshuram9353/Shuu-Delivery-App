@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="34" result="Passed" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.0954192">
+  <test-suite type="TestSuite" id="1000" name="Food Delivery Simulator" fullname="Food Delivery Simulator" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.095419" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1040" name="FoodDelivery.Tests.EditMode.dll" fullname="C:/Users/Rock_Star/Desktop/ckp/Shuu Delivery App/Library/ScriptAssemblies/FoodDelivery.Tests.EditMode.dll" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.089319" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21064" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1041" name="FoodDelivery" fullname="FoodDelivery" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.088850" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1042" name="Tests" fullname="FoodDelivery.Tests" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.088595" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="BikeMathTests" fullname="FoodDelivery.Tests.BikeMathTests" classname="FoodDelivery.Tests.BikeMathTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.049464" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1006" name="CollisionDamage_IgnoresLightImpacts_ClampsHeavy" fullname="FoodDelivery.Tests.BikeMathTests.CollisionDamage_IgnoresLightImpacts_ClampsHeavy" methodname="CollisionDamage_IgnoresLightImpacts_ClampsHeavy" classname="FoodDelivery.Tests.BikeMathTests" runstate="Runnable" seed="381842905" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.025085" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="Damage_ClampedToHundred" fullname="FoodDelivery.Tests.BikeMathTests.Damage_ClampedToHundred" methodname="Damage_ClampedToHundred" classname="FoodDelivery.Tests.BikeMathTests" runstate="Runnable" seed="1380791523" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000274" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="Drag_GrowsQuadratically" fullname="FoodDelivery.Tests.BikeMathTests.Drag_GrowsQuadratically" methodname="Drag_GrowsQuadratically" classname="FoodDelivery.Tests.BikeMathTests" runstate="Runnable" seed="1620694012" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000198" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="EngineDerate_FullAtZeroDamage_FloorAtMax" fullname="FoodDelivery.Tests.BikeMathTests.EngineDerate_FullAtZeroDamage_FloorAtMax" methodname="EngineDerate_FullAtZeroDamage_FloorAtMax" classname="FoodDelivery.Tests.BikeMathTests" runstate="Runnable" seed="69785245" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000181" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="FuelBurn_IdlePositive_AndIncreasesWithThrottle" fullname="FoodDelivery.Tests.BikeMathTests.FuelBurn_IdlePositive_AndIncreasesWithThrottle" methodname="FuelBurn_IdlePositive_AndIncreasesWithThrottle" classname="FoodDelivery.Tests.BikeMathTests" runstate="Runnable" seed="1474911688" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.004096" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="SpeedConversion_RoundTrips" fullname="FoodDelivery.Tests.BikeMathTests.SpeedConversion_RoundTrips" methodname="SpeedConversion_RoundTrips" classname="FoodDelivery.Tests.BikeMathTests" runstate="Runnable" seed="1598171021" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000254" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="SteerFactor_ZeroAtStandstill_BoundedElsewhere" fullname="FoodDelivery.Tests.BikeMathTests.SteerFactor_ZeroAtStandstill_BoundedElsewhere" methodname="SteerFactor_ZeroAtStandstill_BoundedElsewhere" classname="FoodDelivery.Tests.BikeMathTests" runstate="Runnable" seed="1197991761" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000592" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="TimeBonus_RewardsEarlyDelivery" fullname="FoodDelivery.Tests.BikeMathTests.TimeBonus_RewardsEarlyDelivery" methodname="TimeBonus_RewardsEarlyDelivery" classname="FoodDelivery.Tests.BikeMathTests" runstate="Runnable" seed="1103005401" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000235" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1010" name="CityLayoutTests" fullname="FoodDelivery.Tests.CityLayoutTests" classname="FoodDelivery.Tests.CityLayoutTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.014652" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1014" name="Blocks_DoNotOverlapRoads" fullname="FoodDelivery.Tests.CityLayoutTests.Blocks_DoNotOverlapRoads" methodname="Blocks_DoNotOverlapRoads" classname="FoodDelivery.Tests.CityLayoutTests" runstate="Runnable" seed="1377996929" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.005818" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="Blocks_StayInsideDistrict" fullname="FoodDelivery.Tests.CityLayoutTests.Blocks_StayInsideDistrict" methodname="Blocks_StayInsideDistrict" classname="FoodDelivery.Tests.CityLayoutTests" runstate="Runnable" seed="1730923655" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000471" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="Build_ContainsAllRequiredServices" fullname="FoodDelivery.Tests.CityLayoutTests.Build_ContainsAllRequiredServices" methodname="Build_ContainsAllRequiredServices" classname="FoodDelivery.Tests.CityLayoutTests" runstate="Runnable" seed="988249536" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.002917" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="Build_IsDeterministic" fullname="FoodDelivery.Tests.CityLayoutTests.Build_IsDeterministic" methodname="Build_IsDeterministic" classname="FoodDelivery.Tests.CityLayoutTests" runstate="Runnable" seed="674168404" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.002783" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="Build_ProducesNinePointsOfInterest" fullname="FoodDelivery.Tests.CityLayoutTests.Build_ProducesNinePointsOfInterest" methodname="Build_ProducesNinePointsOfInterest" classname="FoodDelivery.Tests.CityLayoutTests" runstate="Runnable" seed="778396857" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000263" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="Grid_HasSixteenIntersections" fullname="FoodDelivery.Tests.CityLayoutTests.Grid_HasSixteenIntersections" methodname="Grid_HasSixteenIntersections" classname="FoodDelivery.Tests.CityLayoutTests" runstate="Runnable" seed="917782240" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000176" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="SpawnPoint_SitsOnARoad" fullname="FoodDelivery.Tests.CityLayoutTests.SpawnPoint_SitsOnARoad" methodname="SpawnPoint_SitsOnARoad" classname="FoodDelivery.Tests.CityLayoutTests" runstate="Runnable" seed="781583717" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000409" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1018" name="EconomyProgressionTests" fullname="FoodDelivery.Tests.EconomyProgressionTests" classname="FoodDelivery.Tests.EconomyProgressionTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.006265" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1024" name="BikeOwnership_StringHelpers_RoundTrip" fullname="FoodDelivery.Tests.EconomyProgressionTests.BikeOwnership_StringHelpers_RoundTrip" methodname="BikeOwnership_StringHelpers_RoundTrip" classname="FoodDelivery.Tests.EconomyProgressionTests" runstate="Runnable" seed="1368617325" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.001553" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="GateUnlock_Levels_MapTo_Gates" fullname="FoodDelivery.Tests.EconomyProgressionTests.GateUnlock_Levels_MapTo_Gates" methodname="GateUnlock_Levels_MapTo_Gates" classname="FoodDelivery.Tests.EconomyProgressionTests" runstate="Runnable" seed="955848540" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000601" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="Json_Save_RoundTrips_Everything" fullname="FoodDelivery.Tests.EconomyProgressionTests.Json_Save_RoundTrips_Everything" methodname="Json_Save_RoundTrips_Everything" classname="FoodDelivery.Tests.EconomyProgressionTests" runstate="Runnable" seed="101249586" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.001393" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="Levels_Cost_120TimesLevel" fullname="FoodDelivery.Tests.EconomyProgressionTests.Levels_Cost_120TimesLevel" methodname="Levels_Cost_120TimesLevel" classname="FoodDelivery.Tests.EconomyProgressionTests" runstate="Runnable" seed="1792539286" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000331" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="Rating_Steps_AreOrdered" fullname="FoodDelivery.Tests.EconomyProgressionTests.Rating_Steps_AreOrdered" methodname="Rating_Steps_AreOrdered" classname="FoodDelivery.Tests.EconomyProgressionTests" runstate="Runnable" seed="1083150645" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000279" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="Reward_EarlyDelivery_GetsBonus" fullname="FoodDelivery.Tests.EconomyProgressionTests.Reward_EarlyDelivery_GetsBonus" methodname="Reward_EarlyDelivery_GetsBonus" classname="FoodDelivery.Tests.EconomyProgressionTests" runstate="Runnable" seed="1513714419" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000200" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="Reward_LateDelivery_IsHalved" fullname="FoodDelivery.Tests.EconomyProgressionTests.Reward_LateDelivery_IsHalved" methodname="Reward_LateDelivery_IsHalved" classname="FoodDelivery.Tests.EconomyProgressionTests" runstate="Runnable" seed="1410269691" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000119" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="Reward_PerfectDelivery_GetsMaxBonus" fullname="FoodDelivery.Tests.EconomyProgressionTests.Reward_PerfectDelivery_GetsMaxBonus" methodname="Reward_PerfectDelivery_GetsMaxBonus" classname="FoodDelivery.Tests.EconomyProgressionTests" runstate="Runnable" seed="1103429816" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000104" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1027" name="GameInputTests" fullname="FoodDelivery.Tests.GameInputTests" classname="FoodDelivery.Tests.GameInputTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.005702" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1031" name="EdgeActions_ConsumeExactlyOnce" fullname="FoodDelivery.Tests.GameInputTests.EdgeActions_ConsumeExactlyOnce" methodname="EdgeActions_ConsumeExactlyOnce" classname="FoodDelivery.Tests.GameInputTests" runstate="Runnable" seed="6093978" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.001981" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1032" name="ResetAll_ClearsChannelsAndBumpsGeneration" fullname="FoodDelivery.Tests.GameInputTests.ResetAll_ClearsChannelsAndBumpsGeneration" methodname="ResetAll_ClearsChannelsAndBumpsGeneration" classname="FoodDelivery.Tests.GameInputTests" runstate="Runnable" seed="1537276105" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.001227" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1029" name="Steer_KeyboardWinsWhenStronger" fullname="FoodDelivery.Tests.GameInputTests.Steer_KeyboardWinsWhenStronger" methodname="Steer_KeyboardWinsWhenStronger" classname="FoodDelivery.Tests.GameInputTests" runstate="Runnable" seed="485224765" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000439" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1028" name="Steer_TouchOverridesWeakerKeyboard" fullname="FoodDelivery.Tests.GameInputTests.Steer_TouchOverridesWeakerKeyboard" methodname="Steer_TouchOverridesWeakerKeyboard" classname="FoodDelivery.Tests.GameInputTests" runstate="Runnable" seed="477731120" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000281" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1030" name="Throttle_CombinesByMax" fullname="FoodDelivery.Tests.GameInputTests.Throttle_CombinesByMax" methodname="Throttle_CombinesByMax" classname="FoodDelivery.Tests.GameInputTests" runstate="Runnable" seed="1683123372" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000275" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1033" name="MissionCatalogTests" fullname="FoodDelivery.Tests.MissionCatalogTests" classname="FoodDelivery.Tests.MissionCatalogTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.010912" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1034" name="Catalog_Has_AtLeast_Ten_Orders" fullname="FoodDelivery.Tests.MissionCatalogTests.Catalog_Has_AtLeast_Ten_Orders" methodname="Catalog_Has_AtLeast_Ten_Orders" classname="FoodDelivery.Tests.MissionCatalogTests" runstate="Runnable" seed="322161199" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.001773" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1035" name="Orders_Reference_Valid_Registry_Indices" fullname="FoodDelivery.Tests.MissionCatalogTests.Orders_Reference_Valid_Registry_Indices" methodname="Orders_Reference_Valid_Registry_Indices" classname="FoodDelivery.Tests.MissionCatalogTests" runstate="Runnable" seed="604196163" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.001768" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1036" name="Orders_Use_More_Than_One_Restaurant_And_House" fullname="FoodDelivery.Tests.MissionCatalogTests.Orders_Use_More_Than_One_Restaurant_And_House" methodname="Orders_Use_More_Than_One_Restaurant_And_House" classname="FoodDelivery.Tests.MissionCatalogTests" runstate="Runnable" seed="406783542" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.002177" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1037" name="TimeLimit_Scales_With_Route_And_Has_Floor" fullname="FoodDelivery.Tests.MissionCatalogTests.TimeLimit_Scales_With_Route_And_Has_Floor" methodname="TimeLimit_Scales_With_Route_And_Has_Floor" classname="FoodDelivery.Tests.MissionCatalogTests" runstate="Runnable" seed="1512812394" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000289" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1039" name="Traffic_Circuits_Cover_Every_Block_And_Stay_On_Roads" fullname="FoodDelivery.Tests.MissionCatalogTests.Traffic_Circuits_Cover_Every_Block_And_Stay_On_Roads" methodname="Traffic_Circuits_Cover_Every_Block_And_Stay_On_Roads" classname="FoodDelivery.Tests.MissionCatalogTests" runstate="Runnable" seed="1507891900" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.002407" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1038" name="Xp_Scales_With_Route_And_Reward" fullname="FoodDelivery.Tests.MissionCatalogTests.Xp_Scales_With_Route_And_Reward" methodname="Xp_Scales_With_Route_And_Reward" classname="FoodDelivery.Tests.MissionCatalogTests" runstate="Runnable" seed="437805390" result="Passed" start-time="2026-12-29 10:00:34Z" end-time="2026-12-29 10:00:34Z" duration="0.000784" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/Rock_Star/AppData/LocalLow/Shuu Games/Food Delivery Simulator\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
