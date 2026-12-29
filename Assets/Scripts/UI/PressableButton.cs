@@ -13,7 +13,7 @@ namespace FoodDelivery.UI
     [RequireComponent(typeof(Image))]
     public class PressableButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler
     {
-        public enum Channel { SteerLeft, SteerRight, Throttle, Brake, Horn, Interact, Pause }
+        public enum Channel { SteerLeft, SteerRight, Throttle, Brake, Horn, Interact, Pause, Jump }
 
         public Channel channel;
         public Color normalColor = new Color(1f, 1f, 1f, 0.25f);
@@ -49,7 +49,7 @@ namespace FoodDelivery.UI
             image.color = pressedColor;
             SetChannel(true);
 
-            if (channel == Channel.Horn || channel == Channel.Interact || channel == Channel.Pause)
+            if (channel == Channel.Horn || channel == Channel.Interact || channel == Channel.Pause || channel == Channel.Jump)
             {
                 var src = gameObject.AddComponent<AudioSource>();
                 src.playOnAwake = false;
@@ -94,6 +94,7 @@ namespace FoodDelivery.UI
                 case Channel.Horn: if (value) GameInput.PressHorn(); break;
                 case Channel.Interact: if (value) GameInput.PressInteract(); break;
                 case Channel.Pause: if (value) GameInput.PressPause(); break;
+                case Channel.Jump: if (value) GameInput.PressJump(); break;
             }
         }
     }

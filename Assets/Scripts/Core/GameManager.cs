@@ -82,6 +82,7 @@ namespace FoodDelivery.Core
                 else TryInteract();
             }
             if (GameInput.ConsumeHorn() && IsRiding) bike.Honk();
+            if (IsRiding) GameInput.ConsumeJump();
 
             if (flashHintExpiry > 0f && Time.time >= flashHintExpiry)
             {
@@ -104,9 +105,16 @@ namespace FoodDelivery.Core
                     riderAnimator.Steer = 0f;
                     riderAnimator.SpeedNorm = 0f;
                     riderAnimator.TurnRate = GameInput.Steer;
-                    riderAnimator.SetState(player.CurrentSpeed > 3.0f
-                        ? RiderAnimator.PoseState.Run
-                        : player.CurrentSpeed > 0.1f ? RiderAnimator.PoseState.Walk : RiderAnimator.PoseState.Idle);
+                    if (player.IsAirborne)
+                    {
+                        riderAnimator.SetState(RiderAnimator.PoseState.Jump);
+                    }
+                    else
+                    {
+                        riderAnimator.SetState(player.CurrentSpeed > 4.0f
+                            ? RiderAnimator.PoseState.Run
+                            : player.CurrentSpeed > 0.1f ? RiderAnimator.PoseState.Walk : RiderAnimator.PoseState.Idle);
+                    }
                 }
             }
 

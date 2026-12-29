@@ -16,6 +16,7 @@ namespace FoodDelivery.Core
         InputAction horn;
         InputAction interact;
         InputAction pause;
+        InputAction jump;
 
         void Awake()
         {
@@ -54,6 +55,10 @@ namespace FoodDelivery.Core
             pause.AddBinding("<Keyboard>/escape");
             pause.AddBinding("<Gamepad>/start");
 
+            jump = map.AddAction("Jump", InputActionType.Button);
+            jump.AddBinding("<Keyboard>/space");
+            jump.AddBinding("<Gamepad>/buttonSouth");
+
             actions.Enable();
         }
 
@@ -66,6 +71,7 @@ namespace FoodDelivery.Core
             if (horn.WasPressedThisFrame()) GameInput.PressHorn();
             if (interact.WasPressedThisFrame()) GameInput.PressInteract();
             if (pause.WasPressedThisFrame()) GameInput.PressPause();
+            if (jump.WasPressedThisFrame()) GameInput.PressJump();
         }
 
         void OnDestroy()

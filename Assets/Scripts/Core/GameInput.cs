@@ -22,10 +22,11 @@ namespace FoodDelivery.Core
         public static float TouchThrottleAnalog;
         public static float TouchBrakeAnalog;
 
-        // Edge-triggered actions (set on press, consumed by GameManager)
+        // Edge-triggered actions (set on press, consumed by GameManager / PlayerController)
         static bool hornPressed;
         static bool interactPressed;
         static bool pausePressed;
+        static bool jumpPressed;
 
         /// <summary>Increments on ResetAll so held UI buttons can release themselves.</summary>
         public static int ResetGeneration { get; private set; }
@@ -47,6 +48,7 @@ namespace FoodDelivery.Core
         public static void PressHorn() { hornPressed = true; }
         public static void PressInteract() { interactPressed = true; }
         public static void PressPause() { pausePressed = true; }
+        public static void PressJump() { jumpPressed = true; }
 
         public static bool ConsumeHorn()
         {
@@ -69,12 +71,19 @@ namespace FoodDelivery.Core
             return v;
         }
 
+        public static bool ConsumeJump()
+        {
+            bool v = jumpPressed;
+            jumpPressed = false;
+            return v;
+        }
+
         public static void ResetAll()
         {
             KeyboardSteer = KeyboardThrottle = KeyboardBrake = 0f;
             TouchSteerLeft = TouchSteerRight = TouchThrottle = TouchBrake = false;
             TouchSteer = TouchThrottleAnalog = TouchBrakeAnalog = 0f;
-            hornPressed = interactPressed = pausePressed = false;
+            hornPressed = interactPressed = pausePressed = jumpPressed = false;
             ResetGeneration++;
         }
     }
