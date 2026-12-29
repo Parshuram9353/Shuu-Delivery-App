@@ -16,6 +16,8 @@ namespace FoodDelivery.Core
         InputAction horn;
         InputAction interact;
         InputAction pause;
+        InputAction jump;
+        InputAction sprint;
 
         void Awake()
         {
@@ -54,6 +56,14 @@ namespace FoodDelivery.Core
             pause.AddBinding("<Keyboard>/escape");
             pause.AddBinding("<Gamepad>/start");
 
+            jump = map.AddAction("Jump", InputActionType.Button);
+            jump.AddBinding("<Keyboard>/space");
+            jump.AddBinding("<Gamepad>/buttonSouth");
+
+            sprint = map.AddAction("Sprint", InputActionType.Button);
+            sprint.AddBinding("<Keyboard>/leftShift");
+            sprint.AddBinding("<Gamepad>/leftStickPress");
+
             actions.Enable();
         }
 
@@ -62,10 +72,12 @@ namespace FoodDelivery.Core
             GameInput.KeyboardThrottle = throttle.ReadValue<float>();
             GameInput.KeyboardBrake = brake.ReadValue<float>();
             GameInput.KeyboardSteer = Mathf.Clamp(steer.ReadValue<float>(), -1f, 1f);
+            GameInput.KeyboardSprint = sprint.IsPressed();
 
             if (horn.WasPressedThisFrame()) GameInput.PressHorn();
             if (interact.WasPressedThisFrame()) GameInput.PressInteract();
             if (pause.WasPressedThisFrame()) GameInput.PressPause();
+            if (jump.WasPressedThisFrame()) GameInput.PressJump();
         }
 
         void OnDestroy()

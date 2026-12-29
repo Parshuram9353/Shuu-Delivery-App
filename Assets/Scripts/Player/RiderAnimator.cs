@@ -10,7 +10,7 @@ namespace FoodDelivery.Player
     /// </summary>
     public class RiderAnimator : MonoBehaviour
     {
-        public enum PoseState { Idle, Walk, Run, Ride }
+        public enum PoseState { Idle, Walk, Run, Jump, Ride }
 
         [Header("Joints (wired by model builder)")]
         public Transform hips;
@@ -80,6 +80,9 @@ namespace FoodDelivery.Player
                 case PoseState.Run:
                     ApplyLocomotion(blend, swing, swingOpp, true);
                     break;
+                case PoseState.Jump:
+                    ApplyJump(blend);
+                    break;
                 case PoseState.Ride:
                     ApplyRide(blend);
                     break;
@@ -128,6 +131,21 @@ namespace FoodDelivery.Player
 
             float bob = Mathf.Abs(Mathf.Sin(phase)) * (running ? 0.075f : 0.045f) * norm;
             hips.localPosition = Vector3.Lerp(hips.localPosition, new Vector3(0f, hipsBaseY + bob, 0f), blend);
+        }
+
+        void ApplyJump(float blend)
+        {
+            BlendJoint(hipL, Quaternion.Euler(-38f, 0f, 4f), blend);
+            BlendJoint(hipR, Quaternion.Euler(-18f, 0f, -4f), blend);
+            BlendJoint(kneeL, Quaternion.Euler(58f, 0f, 0f), blend);
+            BlendJoint(kneeR, Quaternion.Euler(36f, 0f, 0f), blend);
+            BlendJoint(shoulderL, Quaternion.Euler(-34f, 0f, 16f), blend);
+            BlendJoint(shoulderR, Quaternion.Euler(-34f, 0f, -16f), blend);
+            BlendJoint(elbowL, Quaternion.Euler(-46f, 0f, 0f), blend);
+            BlendJoint(elbowR, Quaternion.Euler(-46f, 0f, 0f), blend);
+            BlendJoint(torso, Quaternion.Euler(10f, 0f, Mathf.Clamp(-TurnRate * 8f, -10f, 10f)), blend);
+            BlendJoint(neck, Quaternion.Euler(-6f, 0f, 0f), blend);
+            hips.localPosition = Vector3.Lerp(hips.localPosition, new Vector3(0f, hipsBaseY + 0.04f, 0f), blend);
         }
 
         void ApplyRide(float blend)

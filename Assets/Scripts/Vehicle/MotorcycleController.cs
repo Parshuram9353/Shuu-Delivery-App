@@ -41,12 +41,12 @@ namespace FoodDelivery.Vehicle
         public float riderMass = 75f;
 
         [Header("Steering & balance")]
-        public float steerSpeed = 15f;
-        public float maxYawTorque = 1150f;
-        public float uprightStrength = 900f;
-        public float uprightDamping = 120f;
-        public float gripFactor = 11f;
-        public float maxGripForce = 5500f;
+        public float steerSpeed = 26f;
+        public float maxYawTorque = 2250f;
+        public float uprightStrength = 1100f;
+        public float uprightDamping = 145f;
+        public float gripFactor = 16f;
+        public float maxGripForce = 7500f;
         public float visualLeanDegrees = 14f;
         public float forkSteerDegrees = 42f;
 
