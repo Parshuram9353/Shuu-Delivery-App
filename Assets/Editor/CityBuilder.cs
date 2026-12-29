@@ -472,6 +472,14 @@ namespace FoodDelivery.Editor
             Place(PropFactory.SpeedBreaker(12f), root, 154f, 203f, 0f);
             Place(PropFactory.UtilityBox(), root, 112f + 1.8f, 60f, 90f);
             Place(PropFactory.UtilityBox(), root, 196f - 1.8f, 240f, -90f);
+
+            // Electric utility poles along main avenues
+            for (int iz = 0; iz <= CityLayout.GridSize; iz++)
+            {
+                float z = iz * CityLayout.Cell + rw * 0.5f;
+                for (float x = 45f; x < extent - 20f; x += 65f)
+                    Place(PropFactory.UtilityPole(), root, x, z + 9.4f, 0f);
+            }
         }
 
         // ---------------- Boundary & skyline ----------------

@@ -69,6 +69,7 @@ namespace FoodDelivery.Tests
                 upgradesEngine = 2, upgradesBrakes = 1, upgradesHandling = 3, upgradesFuel = 0,
                 outfit = "Night Blue"
             };
+            s.UnlockDistrict(0);
             s.UnlockDistrict(1);
             s.UnlockDistrict(1); // duplicate ignored
 

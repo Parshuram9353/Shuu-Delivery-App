@@ -19,8 +19,33 @@ namespace FoodDelivery.Editor
             BuildAPK();
         }
 
+        [MenuItem("Food Delivery/Rebuild All Assets And V2 APK")]
+        public static void RebuildAllAndBuildV2APK()
+        {
+            ProjectSetup.RebuildMenu();
+            BuildAPK();
+            string canonical = "Builds/FoodDeliverySimulator.apk";
+            string versioned = "Builds/FoodDeliverySimulator_v2.apk";
+            File.Copy(canonical, versioned, true);
+            Debug.Log($"Food Delivery: V2 copy written -> {versioned}");
+        }
+
         [MenuItem("Food Delivery/Build Android APK")]
         public static void BuildAPK() => Build(false);
+
+        [MenuItem("Food Delivery/Rebuild All Assets And V3 APK")]
+        public static void RebuildAllAndBuildV3APK()
+        {
+            ProjectSetup.RebuildMenu();
+            BuildAPK();
+            string canonical = "Builds/FoodDeliverySimulator.apk";
+            string versioned = "Builds/FoodDeliverySimulator_v3.apk";
+            string v3DocPath = "V3/build/Shuu-Delivery-App-V3.apk";
+            File.Copy(canonical, versioned, true);
+            Directory.CreateDirectory("V3/build");
+            File.Copy(canonical, v3DocPath, true);
+            Debug.Log($"Food Delivery: V3 copies written -> {versioned}, {v3DocPath}");
+        }
 
         [MenuItem("Food Delivery/Build Android App Bundle (AAB)")]
         public static void BuildAAB() => Build(true);

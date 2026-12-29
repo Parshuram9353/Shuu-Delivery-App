@@ -128,8 +128,9 @@ namespace FoodDelivery.Editor
         static GameObject BuildWheel(string name, int layer)
         {
             var mb = new MeshBuilder();
-            mb.AddCylinder(Vector3.zero, 0.28f, 0.28f, 0.12f, 12, Quaternion.Euler(0f, 0f, 90f), M("TireDark"));
-            mb.AddCylinder(Vector3.zero, 0.13f, 0.13f, 0.13f, 10, Quaternion.Euler(0f, 0f, 90f), M("HubSilver"));
+            mb.AddCylinder(Vector3.zero, 0.28f, 0.28f, 0.13f, 14, Quaternion.Euler(0f, 0f, 90f), M("TireDark"));
+            mb.AddCylinder(Vector3.zero, 0.18f, 0.18f, 0.14f, 10, Quaternion.Euler(0f, 0f, 90f), M("HubSilver"));
+            mb.AddCylinder(Vector3.zero, 0.08f, 0.08f, 0.155f, 8, Quaternion.Euler(0f, 0f, 90f), M("MetalDark"));
             return MeshObject(name, mb, layer);
         }
 

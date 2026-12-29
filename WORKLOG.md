@@ -18,6 +18,52 @@ Built game file: `Builds\FoodDeliverySimulator.apk`
 
 ---
 
+## 2026-12-29 — Merge half-done V3 from Downloads and build V3 APK
+
+**What you asked for:**
+Check the half-done changes in `C:\Users\Rock_Star\Downloads\Shuu-Delivery-App` and apply all of them to the current project.
+
+**What was done:**
+- Reviewed the Downloads repo (two commits past `ef1e93a`: gameplay/graphics improvements `3b20f5e` and V3 `0b429a4`). Code was written in a sandbox without Unity — never compiled or built.
+- Copied all 21 changed/new source files plus `V3/README.md` into the current project:
+  - Gameplay: faster walk (3.6 m/s) and auto-run (5.2 m/s), jump (`Space` / JUMP button / gamepad south), coyote time, jump animation pose, left/right driving arrow buttons (126x126) with left-side up/down, tuned steering (`maxYawTorque` 540, `steerSpeed` 16, grip 12).
+  - Graphics/world: procedural normal maps (`_BumpMap`) for textured surfaces, real-time city reflection probe, Vignette post-effect, electric utility poles, upgraded wheels.
+  - Weather & day/night: new `WeatherManager` (Morning/Afternoon/Evening/Night, Sunny/Cloudy/Rain, wet roads, scooter headlight, rain particles, city/rain ambience).
+  - Audio: footsteps, jump whoosh, brake screech, rain loop, city ambience.
+  - Settings: 4 graphics tiers (Low/Medium/High/Ultra) plus live Weather and Time buttons in Pause → Settings.
+- Fixed gaps/bugs found during review:
+  - Gave the runtime rain `ParticleSystem` a URP transparent material (`WeatherManager.cs`) — without it rain renders pink or invisible in URP.
+  - Fixed a pre-existing EditMode test setup mistake (`Json_Save_RoundTrips_Everything` only unlocked district 1 and expected 2).
+- Bumped app version to `3.0.0` (`versionCode` 5) in `ProjectSetup.cs`. Added `BuildScript.RebuildAllAndBuildV3APK`.
+- Verified in Unity `6000.0.32f1`: clean compile, full asset/prefab/scene regeneration, APK build succeeded, APK signature block verified, **34/34 EditMode tests pass**.
+
+**Result:**
+- `V3/build/Shuu-Delivery-App-V3.apk`, `Builds\FoodDeliverySimulator_v3.apk`, and `Builds\FoodDeliverySimulator.apk` — all identical, signed, ~31.9 MB, version `3.0.0` (installs over V2).
+
+**What we are trying to do next:**
+Install V3 on your phone and try jumping, the new driving arrow layout, and Pause → Settings → Weather / Time toggles.
+
+---
+
+## 2026-12-29 — Android V2 build (graphics upgrade merged)
+
+**What you asked for:**
+Build the Android application V2 in the build folder from the code you wrote.
+
+**What was done:**
+- Regenerated all graphics assets, palettes, meshes, vehicle prefabs, and `Assets/Scenes/Game.unity` from the merged graphics-upgrade code (they were still cached from before the merge).
+- Bumped version to `2.0.0` (`versionCode` 4, package `com.shuugames.fooddeliverysim`, ARM64, IL2CPP) in `Assets/Editor/ProjectSetup.cs` so it installs cleanly over older versions.
+- Built and signed the APK with Unity `6000.0.32f1` in batch mode. Added `BuildScript.RebuildAllAndBuildV2APK` for future full rebuilds.
+- Worked around three batch-shell environment issues: missing `PROGRAMDATA` (package manager crash), missing `PROCESSOR_ARCHITECTURE` (wrong NDK clang host folder `prebuilt/windows`), and an over-long Gradle cache path from another tool (260-char Windows limit).
+
+**Result:**
+- `Builds\FoodDeliverySimulator_v2.apk` (also copied over `Builds\FoodDeliverySimulator.apk`), about 30.3 MB, versionName `2.0.0`, versionCode `4`. Signature block verified.
+
+**What we are trying to do next:**
+Install `FoodDeliverySimulator_v2.apk` over the old app on your phone and check the upgraded graphics, animations, and UI.
+
+---
+
 ## 2026-12-29 — Joystick, camera drag, tighter turns
 
 **What you asked for:**

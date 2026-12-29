@@ -17,11 +17,21 @@ namespace FoodDelivery.Audio
         static AudioClip successChime;
         static AudioClip pickupBlip;
         static AudioClip failBlip;
+        static AudioClip rainLoop;
+        static AudioClip cityAmbience;
+        static AudioClip footstep;
+        static AudioClip jumpWhoosh;
+        static AudioClip brakeScreech;
 
         public static AudioClip OrderChime => orderChime != null ? orderChime : orderChime = BuildChime(new[] { 660f, 880f }, 0.09f, 0.5f);
         public static AudioClip SuccessChime => successChime != null ? successChime : successChime = BuildChime(new[] { 523f, 659f, 784f, 1046f }, 0.11f, 0.55f);
         public static AudioClip PickupBlip => pickupBlip != null ? pickupBlip : pickupBlip = BuildChime(new[] { 740f, 988f }, 0.06f, 0.3f);
         public static AudioClip FailBlip => failBlip != null ? failBlip : failBlip = BuildChime(new[] { 320f, 220f }, 0.14f, 0.4f);
+        public static AudioClip RainLoop => rainLoop != null ? rainLoop : rainLoop = BuildNoiseLoop("RainLoop", 2f, 0.92f, 0.35f, 301);
+        public static AudioClip CityAmbience => cityAmbience != null ? cityAmbience : cityAmbience = BuildNoiseLoop("CityAmbience", 2.5f, 0.985f, 0.45f, 509);
+        public static AudioClip Footstep => footstep != null ? footstep : footstep = BuildFootstep();
+        public static AudioClip JumpWhoosh => jumpWhoosh != null ? jumpWhoosh : jumpWhoosh = BuildJumpWhoosh();
+        public static AudioClip BrakeScreech => brakeScreech != null ? brakeScreech : brakeScreech = BuildBrakeScreech();
 
         static AudioClip BuildChime(float[] freqs, float noteLength, float volume)
         {
@@ -148,6 +158,75 @@ namespace FoodDelivery.Audio
                 data[i] = Mathf.Clamp(brown * 3f, -1f, 1f) * Mathf.Exp(-t * 22f);
             }
             var clip = AudioClip.Create("ImpactThud", samples, 1, Rate, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        static AudioClip BuildNoiseLoop(string name, float seconds, float damping, float gain, int seed)
+        {
+            int samples = Mathf.RoundToInt(Rate * seconds);
+            var data = new float[samples];
+            var rng = new System.Random(seed);
+            float lp = 0f;
+            for (int i = 0; i < samples; i++)
+            {
+                float n = (float)rng.NextDouble() * 2f - 1f;
+                lp = lp * damping + n * (1f - damping);
+                data[i] = Mathf.Clamp(lp * gain * 2.5f, -1f, 1f);
+            }
+            var clip = AudioClip.Create(name, samples, 1, Rate, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        static AudioClip BuildFootstep()
+        {
+            int samples = (int)(Rate * 0.09f);
+            var data = new float[samples];
+            var rng = new System.Random(91);
+            for (int i = 0; i < samples; i++)
+            {
+                float t = (float)i / Rate;
+                float env = Mathf.Exp(-t * 48f);
+                float thump = Mathf.Sin(2f * Mathf.PI * 140f * t) * 0.35f;
+                float grit = ((float)rng.NextDouble() * 2f - 1f) * 0.2f;
+                data[i] = Mathf.Clamp((thump + grit) * env, -1f, 1f);
+            }
+            var clip = AudioClip.Create("Footstep", samples, 1, Rate, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        static AudioClip BuildJumpWhoosh()
+        {
+            int samples = (int)(Rate * 0.16f);
+            var data = new float[samples];
+            for (int i = 0; i < samples; i++)
+            {
+                float t = (float)i / Rate;
+                float freq = Mathf.Lerp(210f, 440f, t / 0.16f);
+                float env = Mathf.Sin(Mathf.PI * (t / 0.16f));
+                data[i] = Mathf.Sin(2f * Mathf.PI * freq * t) * 0.22f * env;
+            }
+            var clip = AudioClip.Create("JumpWhoosh", samples, 1, Rate, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        static AudioClip BuildBrakeScreech()
+        {
+            int samples = (int)(Rate * 0.22f);
+            var data = new float[samples];
+            var rng = new System.Random(43);
+            for (int i = 0; i < samples; i++)
+            {
+                float t = (float)i / Rate;
+                float env = Mathf.Sin(Mathf.PI * (t / 0.22f));
+                float n = ((float)rng.NextDouble() * 2f - 1f) * 0.15f;
+                float squeal = Mathf.Sin(2f * Mathf.PI * 1180f * t) * 0.08f;
+                data[i] = Mathf.Clamp((n + squeal) * env, -1f, 1f);
+            }
+            var clip = AudioClip.Create("BrakeScreech", samples, 1, Rate, false);
             clip.SetData(data, 0);
             return clip;
         }

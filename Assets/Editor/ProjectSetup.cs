@@ -116,8 +116,8 @@ namespace FoodDelivery.Editor
         {
             PlayerSettings.companyName = "Shuu Games";
             PlayerSettings.productName = "Food Delivery Simulator";
-            PlayerSettings.bundleVersion = "0.2.1";
-            PlayerSettings.Android.bundleVersionCode = 3;
+            PlayerSettings.bundleVersion = "3.0.0";
+            PlayerSettings.Android.bundleVersionCode = 5;
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.shuugames.fooddeliverysim");
 
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;

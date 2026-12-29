@@ -64,6 +64,11 @@ namespace FoodDelivery.Editor
             var joystick = BuildJoystick(root);
             var drivingArrows = BuildDrivingArrows(root);
             drivingArrows.SetActive(false);
+            var jumpBtn = DriveButton("JumpButton", root, PressableButton.Channel.Jump, "JUMP",
+                new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-145f, 185f), new Vector2(160f, 110f), 32);
+            var jumpRt = jumpBtn.GetComponent<RectTransform>();
+            jumpRt.pivot = new Vector2(0.5f, 0.5f);
+            jumpBtn.SetActive(false);
             DriveButton("Horn", root, PressableButton.Channel.Horn, "HORN",
                 new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(40f, 430f), new Vector2(150f, 90f), 32);
             var interact = DriveButton("Interact", root, PressableButton.Channel.Interact, "GET OFF",
@@ -97,7 +102,7 @@ namespace FoodDelivery.Editor
             fuelWarning.gameObject.SetActive(false);
 
 #if UNITY_EDITOR
-            var help = Label("KeyboardHelp", root, "Joystick or WASD drives   -   drag right side to look   -   E ride   -   H horn   -   Esc pause",
+            var help = Label("KeyboardHelp", root, "Joystick or WASD moves   -   Space jump   -   drag right side to look   -   E ride   -   H horn   -   Esc pause",
                 22, new Color(1f, 1f, 1f, 0.7f), TextAnchor.MiddleCenter);
             help.rectTransform.anchorMin = new Vector2(0.5f, 0f);
             help.rectTransform.anchorMax = new Vector2(0.5f, 0f);
@@ -138,6 +143,7 @@ namespace FoodDelivery.Editor
             hud.fuelWarning = fuelWarning.gameObject;
             hud.joystickRoot = joystick;
             hud.drivingArrowsRoot = drivingArrows;
+            hud.jumpButtonRoot = jumpBtn;
 
             return (hud, pause);
         }
@@ -199,7 +205,8 @@ namespace FoodDelivery.Editor
         {
             var go = Rect("Joystick", parent, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0.5f, 0.5f), new Vector2(210f, 230f), new Vector2(360f, 360f));
             var img = go.AddComponent<Image>();
-            img.color = new Color(1f, 1f, 1f, 0.16f);
+            img.color = new Color(0.08f, 0.11f, 0.16f, 0.45f);
+            img.sprite = UIFactory.CircleSprite;
             var stick = go.AddComponent<VirtualJoystick>();
             stick.handleRange = 110f;
 
@@ -210,7 +217,8 @@ namespace FoodDelivery.Editor
 
             var knob = Rect("Knob", go.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(120f, 120f));
             var knobImg = knob.AddComponent<Image>();
-            knobImg.color = new Color(1f, 1f, 1f, 0.55f);
+            knobImg.color = new Color(1f, 1f, 1f, 0.65f);
+            knobImg.sprite = UIFactory.CircleSprite;
             knobImg.raycastTarget = false;
             stick.knob = knob.GetComponent<RectTransform>();
             return go;
@@ -228,15 +236,31 @@ namespace FoodDelivery.Editor
 
         static GameObject BuildDrivingArrows(Transform parent)
         {
-            var go = Rect("DrivingArrows", parent, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0.5f, 0.5f), new Vector2(210f, 230f), new Vector2(360f, 360f));
-            DriveButton("ArrowUpBtn", go.transform, PressableButton.Channel.Throttle, "\u2191",
-                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 115f), new Vector2(105f, 105f), 54);
-            DriveButton("ArrowDownBtn", go.transform, PressableButton.Channel.Brake, "\u2193",
-                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -115f), new Vector2(105f, 105f), 54);
-            DriveButton("ArrowLeftBtn", go.transform, PressableButton.Channel.SteerLeft, "\u2190",
-                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-115f, 0f), new Vector2(105f, 105f), 54);
-            DriveButton("ArrowRightBtn", go.transform, PressableButton.Channel.SteerRight, "\u2192",
-                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(115f, 0f), new Vector2(105f, 105f), 54);
+            // Full-stretch container so Up/Down anchor bottom-left and Left/Right anchor bottom-right responsively.
+            var go = Rect("DrivingArrows", parent, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+            Stretch(go.GetComponent<RectTransform>(), 0f, 0f);
+
+            // +20% button dimensions: 105x105 -> 126x126
+            Vector2 btnSize = new Vector2(126f, 126f);
+
+            // Left side: UP / DOWN
+            var up = DriveButton("ArrowUpBtn", go.transform, PressableButton.Channel.Throttle, "\u2191",
+                new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(150f, 295f), btnSize, 64);
+            up.GetComponent<RectTransform>().pivot = new Vector2(0.5f, 0.5f);
+
+            var down = DriveButton("ArrowDownBtn", go.transform, PressableButton.Channel.Brake, "\u2193",
+                new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(150f, 145f), btnSize, 64);
+            down.GetComponent<RectTransform>().pivot = new Vector2(0.5f, 0.5f);
+
+            // Right side: LEFT / RIGHT (thumb-reachable, side by side)
+            var left = DriveButton("ArrowLeftBtn", go.transform, PressableButton.Channel.SteerLeft, "\u2190",
+                new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-265f, 175f), btnSize, 64);
+            left.GetComponent<RectTransform>().pivot = new Vector2(0.5f, 0.5f);
+
+            var right = DriveButton("ArrowRightBtn", go.transform, PressableButton.Channel.SteerRight, "\u2192",
+                new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-115f, 175f), btnSize, 64);
+            right.GetComponent<RectTransform>().pivot = new Vector2(0.5f, 0.5f);
+
             return go;
         }
 

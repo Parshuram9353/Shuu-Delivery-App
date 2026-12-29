@@ -158,6 +158,7 @@ namespace FoodDelivery.Editor
 
         static readonly Dictionary<string, Material> Cache = new Dictionary<string, Material>();
         static readonly Dictionary<TexKind, Texture2D> TexCache = new Dictionary<TexKind, Texture2D>();
+        static readonly Dictionary<TexKind, Texture2D> NormCache = new Dictionary<TexKind, Texture2D>();
 
         public static Material Get(string name)
         {
@@ -199,6 +200,14 @@ namespace FoodDelivery.Editor
                 {
                     mat.SetTexture("_BaseMap", tex);
                     mat.SetTextureScale("_BaseMap", def.Tiling);
+                }
+                var norm = GetNormalMap(def.Texture);
+                if (norm != null)
+                {
+                    mat.EnableKeyword("_NORMALMAP");
+                    mat.SetTexture("_BumpMap", norm);
+                    mat.SetTextureScale("_BumpMap", def.Tiling);
+                    mat.SetFloat("_BumpScale", def.Texture == TexKind.Asphalt ? 0.55f : 0.40f);
                 }
             }
 
@@ -244,6 +253,64 @@ namespace FoodDelivery.Editor
                 tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
             }
             TexCache[kind] = tex;
+            return tex;
+        }
+
+        static Texture2D GetNormalMap(TexKind kind)
+        {
+            if (kind == TexKind.None) return null;
+            if (NormCache.TryGetValue(kind, out var cached) && cached != null) return cached;
+
+            if (!AssetDatabase.IsValidFolder(TextureFolder))
+            {
+                Directory.CreateDirectory(TextureFolder);
+                AssetDatabase.Refresh();
+            }
+
+            string path = $"{TextureFolder}/Norm_{kind}.png";
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (tex == null)
+            {
+                var heightTex = GenerateTexture(kind, 128);
+                var src = heightTex.GetPixels();
+                int size = 128;
+                var normTex = new Texture2D(size, size, TextureFormat.RGBA32, true);
+                var norms = new Color[size * size];
+                float strength = kind == TexKind.Brick || kind == TexKind.Sidewalk ? 2.6f : 1.8f;
+
+                for (int y = 0; y < size; y++)
+                {
+                    for (int x = 0; x < size; x++)
+                    {
+                        float hL = src[y * size + ((x - 1 + size) % size)].r;
+                        float hR = src[y * size + ((x + 1) % size)].r;
+                        float hD = src[((y - 1 + size) % size) * size + x].r;
+                        float hU = src[((y + 1) % size) * size + x].r;
+                        Vector3 n = new Vector3((hL - hR) * strength, (hD - hU) * strength, 1f).normalized;
+                        norms[y * size + x] = new Color(n.x * 0.5f + 0.5f, n.y * 0.5f + 0.5f, n.z * 0.5f + 0.5f, 1f);
+                    }
+                }
+                normTex.SetPixels(norms);
+                normTex.Apply();
+                File.WriteAllBytes(path, normTex.EncodeToPNG());
+                Object.DestroyImmediate(heightTex);
+                Object.DestroyImmediate(normTex);
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
+
+                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (importer != null)
+                {
+                    importer.textureType = TextureImporterType.NormalMap;
+                    importer.wrapMode = TextureWrapMode.Repeat;
+                    importer.filterMode = FilterMode.Bilinear;
+                    importer.anisoLevel = 2;
+                    importer.mipmapEnabled = true;
+                    importer.textureCompression = TextureImporterCompression.Compressed;
+                    importer.SaveAndReimport();
+                }
+                tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            }
+            NormCache[kind] = tex;
             return tex;
         }
 
@@ -328,6 +395,7 @@ namespace FoodDelivery.Editor
         {
             Cache.Clear();
             TexCache.Clear();
+            NormCache.Clear();
         }
     }
 }

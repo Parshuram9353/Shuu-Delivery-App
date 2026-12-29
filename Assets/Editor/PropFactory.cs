@@ -620,6 +620,16 @@ namespace FoodDelivery.Editor
             return Finish("UtilityBox", mb, new Vector3(0.8f, 1.2f, 0.5f), new Vector3(0f, 0.6f, 0f));
         }
 
+        public static GameObject UtilityPole()
+        {
+            var mb = new MeshBuilder();
+            mb.AddCylinder(new Vector3(0f, 3.6f, 0f), 0.10f, 0.14f, 7.2f, 8, M("ConcreteGray"));
+            mb.AddBox(new Vector3(0f, 6.9f, 0f), new Vector3(1.6f, 0.08f, 0.08f), M("MetalDark"));
+            mb.AddBox(new Vector3(0f, 6.4f, 0f), new Vector3(1.4f, 0.08f, 0.08f), M("MetalDark"));
+            mb.AddBox(new Vector3(0f, 5.2f, 0.18f), new Vector3(0.32f, 0.48f, 0.24f), M("MetalPole")); // transformer/junction box
+            return Finish("UtilityPole", mb, new Vector3(0.28f, 7.2f, 0.28f), new Vector3(0f, 3.6f, 0f));
+        }
+
         public static GameObject Fountain()
         {
             var mb = new MeshBuilder();
