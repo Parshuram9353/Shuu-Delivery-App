@@ -74,9 +74,9 @@ namespace FoodDelivery.Editor
             bikeGo.transform.SetPositionAndRotation(registry.spawnPoint.position, registry.spawnPoint.rotation);
             var bike = bikeGo.GetComponent<MotorcycleController>();
             bike.groundMask = (1 << 8) | (1 << 0);
-            bike.steerSpeed = 10f;
-            bike.maxYawTorque = 680f;
-            bike.forkSteerDegrees = 36f;
+            bike.steerSpeed = 16f;
+            bike.maxYawTorque = 540f;
+            bike.forkSteerDegrees = 42f;
 
             var riderGo = (GameObject)PrefabUtility.InstantiatePrefab(riderPrefab);
             riderGo.name = "Rider";
