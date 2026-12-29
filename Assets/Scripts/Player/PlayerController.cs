@@ -1,4 +1,5 @@
 using UnityEngine;
+using FoodDelivery.Audio;
 using FoodDelivery.Core;
 
 namespace FoodDelivery.Player
@@ -29,6 +30,8 @@ namespace FoodDelivery.Player
         float airborneTimer;
         float sprintHoldTimer;
         float smoothedForward;
+        float stepTimer;
+        AudioSource stepSource;
 
         void Awake()
         {
@@ -39,6 +42,10 @@ namespace FoodDelivery.Player
             controller.stepOffset = 0.35f;
             controller.slopeLimit = 50f;
             controller.skinWidth = 0.02f;
+
+            stepSource = gameObject.AddComponent<AudioSource>();
+            stepSource.playOnAwake = false;
+            stepSource.spatialBlend = 0.5f;
         }
 
         void OnDisable()
@@ -92,6 +99,21 @@ namespace FoodDelivery.Player
                 verticalVelocity = Mathf.Sqrt(2f * Mathf.Abs(gravity) * jumpHeight);
                 coyoteTimer = 0f;
                 airborneTimer = 0.1f;
+                if (stepSource != null) stepSource.PlayOneShot(ProceduralAudio.JumpWhoosh, 0.55f);
+            }
+
+            if (controller.isGrounded && CurrentSpeed > 0.4f)
+            {
+                stepTimer += dt * (CurrentSpeed > 4.0f ? 2.8f : 2.1f);
+                if (stepTimer >= 1f)
+                {
+                    stepTimer = 0f;
+                    if (stepSource != null) stepSource.PlayOneShot(ProceduralAudio.Footstep, 0.32f);
+                }
+            }
+            else
+            {
+                stepTimer = 0.5f;
             }
 
             verticalVelocity += gravity * dt;

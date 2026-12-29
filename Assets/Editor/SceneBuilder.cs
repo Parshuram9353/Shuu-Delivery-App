@@ -52,12 +52,22 @@ namespace FoodDelivery.Editor
             RenderSettings.fogDensity = 0.0036f;
             RenderSettings.skybox = CreateOrLoadSkybox();
 
-            // ---- Post-processing (mobile-lightweight Bloom + ACES + vibrant colour) ----
+            // ---- Post-processing (mobile-lightweight Bloom + ACES + Vignette + vibrant colour) ----
             var volumeGo = new GameObject("GlobalVolume");
             var volume = volumeGo.AddComponent<Volume>();
             volume.isGlobal = true;
             volume.priority = 1f;
             volume.sharedProfile = CreateOrLoadVolumeProfile();
+
+            // ---- City Reflection Probe (metallic/wet-road reflections) ----
+            var probeGo = new GameObject("CityReflectionProbe");
+            probeGo.transform.position = new Vector3(CityLayout.Extent * 0.5f, 18f, CityLayout.Extent * 0.5f);
+            var probe = probeGo.AddComponent<ReflectionProbe>();
+            probe.mode = ReflectionProbeMode.Realtime;
+            probe.refreshMode = ReflectionProbeRefreshMode.OnAwake;
+            probe.resolution = 128;
+            probe.size = new Vector3(420f, 140f, 420f);
+            probe.intensity = 0.85f;
 
             // ---- City ----
             var city = new GameObject("City");
@@ -139,6 +149,10 @@ namespace FoodDelivery.Editor
             var pedsGo = new GameObject("Pedestrians");
             pedsGo.transform.SetParent(managers.transform, false);
             pedsGo.AddComponent<PedestrianManager>();
+
+            var weatherGo = new GameObject("Weather");
+            weatherGo.transform.SetParent(managers.transform, false);
+            weatherGo.AddComponent<WeatherManager>();
 
             var missionHudGo = new GameObject("MissionHUD");
             missionHudGo.AddComponent<FoodDelivery.UI.MissionHUD>();
@@ -255,6 +269,11 @@ namespace FoodDelivery.Editor
                 color = profile.Add<ColorAdjustments>(true);
             color.saturation.Override(14f);
             color.contrast.Override(8f);
+
+            if (!profile.TryGet<Vignette>(out var vig))
+                vig = profile.Add<Vignette>(true);
+            vig.intensity.Override(0.16f);
+            vig.smoothness.Override(0.35f);
 
             EditorUtility.SetDirty(profile);
             return profile;

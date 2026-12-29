@@ -59,6 +59,8 @@ namespace FoodDelivery.Core
                 return;
             }
             MountImmediate();
+            if (World.WeatherManager.Instance == null)
+                new GameObject("Weather").AddComponent<World.WeatherManager>();
         }
 
         void OnDestroy()

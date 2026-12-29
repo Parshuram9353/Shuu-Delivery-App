@@ -5,16 +5,15 @@ using UnityEngine.Rendering.Universal;
 namespace FoodDelivery.Core
 {
     /// <summary>
-    /// Device-tier performance scaling (Milestone 6): estimates capability from
-    /// memory + GPU level and adjusts frame rate, URP render scale, MSAA, Bloom
-    /// and shadow distance. Also exposes ApplyTier for live Settings changes.
+    /// Device-tier performance scaling (0 = Low, 1 = Medium, 2 = High, 3 = Ultra):
+    /// adjusts target FPS, URP render scale, MSAA, shadow distance, Bloom, and Vignette.
     /// </summary>
     public class PerformanceManager : MonoBehaviour
     {
         void Start()
         {
             var state = EconomyManager.Instance != null ? EconomyManager.Instance.State : null;
-            int tier = state != null && state.qualityTier >= 0 && state.qualityTier <= 2
+            int tier = state != null && state.qualityTier >= 0 && state.qualityTier <= 3
                 ? state.qualityTier
                 : EstimateTier();
             ApplyTier(tier);
@@ -25,7 +24,7 @@ namespace FoodDelivery.Core
             }
         }
 
-        /// <summary>0 = low-end, 1 = mid, 2 = high. Pure so tests can call it.</summary>
+        /// <summary>0 = Low, 1 = Medium, 2 = High. Pure so tests can call it.</summary>
         public static int EstimateTier()
         {
             int memoryMb = SystemInfo.systemMemorySize;
@@ -38,29 +37,36 @@ namespace FoodDelivery.Core
 
         public static void ApplyTier(int tier)
         {
-            tier = Mathf.Clamp(tier, 0, 2);
+            tier = Mathf.Clamp(tier, 0, 3);
             switch (tier)
             {
-                case 0:
+                case 0: // Low
                     Application.targetFrameRate = 30;
-                    SetRenderScale(0.78f);
+                    SetRenderScale(0.75f);
                     SetShadowDistance(35f);
                     SetMsaa(1);
-                    SetBloom(false);
+                    SetPostEffects(false, false);
                     break;
-                case 2:
+                case 2: // High
                     Application.targetFrameRate = 60;
-                    SetRenderScale(1f);
+                    SetRenderScale(1.0f);
                     SetShadowDistance(75f);
                     SetMsaa(4);
-                    SetBloom(true);
+                    SetPostEffects(true, true);
                     break;
-                default:
+                case 3: // Ultra
                     Application.targetFrameRate = 60;
-                    SetRenderScale(0.9f);
+                    SetRenderScale(1.1f);
+                    SetShadowDistance(95f);
+                    SetMsaa(4);
+                    SetPostEffects(true, true);
+                    break;
+                default: // Medium
+                    Application.targetFrameRate = 60;
+                    SetRenderScale(0.88f);
                     SetShadowDistance(55f);
                     SetMsaa(2);
-                    SetBloom(true);
+                    SetPostEffects(true, false);
                     break;
             }
             QualitySettings.vSyncCount = 0;
@@ -85,13 +91,14 @@ namespace FoodDelivery.Core
             if (urp != null) urp.msaaSampleCount = samples;
         }
 
-        static void SetBloom(bool enabled)
+        static void SetPostEffects(bool bloomOn, bool vignetteOn)
         {
             var volumes = Object.FindObjectsByType<Volume>(FindObjectsSortMode.None);
             foreach (var v in volumes)
             {
-                if (v.sharedProfile != null && v.sharedProfile.TryGet<Bloom>(out var bloom))
-                    bloom.active = enabled;
+                if (v.sharedProfile == null) continue;
+                if (v.sharedProfile.TryGet<Bloom>(out var bloom)) bloom.active = bloomOn;
+                if (v.sharedProfile.TryGet<Vignette>(out var vig)) vig.active = vignetteOn;
             }
         }
     }

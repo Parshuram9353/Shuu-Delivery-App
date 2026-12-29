@@ -15,6 +15,7 @@ namespace FoodDelivery.Audio
         public AudioSource thudSource;
 
         MotorcycleController bike;
+        float brakeCooldown;
 
         void Awake()
         {
@@ -59,6 +60,13 @@ namespace FoodDelivery.Audio
                 float speedNorm = Mathf.Clamp01(bike.SpeedKmh / 60f);
                 engineSource.pitch = 0.75f + speedNorm * 1.15f + bike.ThrottleInput * 0.25f;
                 engineSource.volume = 0.10f + bike.ThrottleInput * 0.20f + speedNorm * 0.08f;
+
+                brakeCooldown = Mathf.Max(0f, brakeCooldown - Time.deltaTime);
+                if (Core.GameInput.Brake > 0.5f && bike.SpeedKmh > 18f && bike.RearGrounded && brakeCooldown <= 0f)
+                {
+                    thudSource.PlayOneShot(ProceduralAudio.BrakeScreech, 0.25f);
+                    brakeCooldown = 0.45f;
+                }
             }
             else
             {
