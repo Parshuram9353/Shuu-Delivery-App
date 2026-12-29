@@ -60,8 +60,10 @@ namespace FoodDelivery.Editor
             var hint = Label("HintText", hintBg.transform, "", 26, new Color(1f, 0.92f, 0.75f), TextAnchor.MiddleCenter);
             Stretch(hint.rectTransform, 16f, 0f);
 
-            // ---- Bottom-left: joystick (up gas, down brake, left/right steer) + horn + ride ----
-            BuildJoystick(root);
+            // ---- Bottom-left: joystick (on foot) + arrow keys (while driving) + horn + ride ----
+            var joystick = BuildJoystick(root);
+            var drivingArrows = BuildDrivingArrows(root);
+            drivingArrows.SetActive(false);
             DriveButton("Horn", root, PressableButton.Channel.Horn, "HORN",
                 new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(40f, 430f), new Vector2(150f, 90f), 32);
             var interact = DriveButton("Interact", root, PressableButton.Channel.Interact, "GET OFF",
@@ -134,6 +136,8 @@ namespace FoodDelivery.Editor
             hud.fuelFill = fuelFill;
             hud.damageFill = damageFill;
             hud.fuelWarning = fuelWarning.gameObject;
+            hud.joystickRoot = joystick;
+            hud.drivingArrowsRoot = drivingArrows;
 
             return (hud, pause);
         }
@@ -215,6 +219,20 @@ namespace FoodDelivery.Editor
             t.rectTransform.pivot = new Vector2(0.5f, 0.5f);
             t.rectTransform.anchoredPosition = pos;
             t.rectTransform.sizeDelta = new Vector2(70f, 70f);
+        }
+
+        static GameObject BuildDrivingArrows(Transform parent)
+        {
+            var go = Rect("DrivingArrows", parent, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0.5f, 0.5f), new Vector2(210f, 230f), new Vector2(360f, 360f));
+            DriveButton("ArrowUpBtn", go.transform, PressableButton.Channel.Throttle, "\u2191",
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 115f), new Vector2(105f, 105f), 54);
+            DriveButton("ArrowDownBtn", go.transform, PressableButton.Channel.Brake, "\u2193",
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -115f), new Vector2(105f, 105f), 54);
+            DriveButton("ArrowLeftBtn", go.transform, PressableButton.Channel.SteerLeft, "\u2190",
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-115f, 0f), new Vector2(105f, 105f), 54);
+            DriveButton("ArrowRightBtn", go.transform, PressableButton.Channel.SteerRight, "\u2192",
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(115f, 0f), new Vector2(105f, 105f), 54);
+            return go;
         }
 
         static GameObject DriveButton(string name, Transform parent, PressableButton.Channel channel, string label,

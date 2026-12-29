@@ -33,10 +33,10 @@ namespace FoodDelivery.Vehicle
         public static float SteerFactor(float speedMs)
         {
             float s = Mathf.Abs(speedMs);
-            // Reach full steer by about 8 km/h, and keep most of it at speed,
-            // so the scooter can take a tight corner instead of a wide arc.
-            float ramp = Mathf.Clamp01(s / 2.2f);
-            float fade = 1f / (1f + s * 0.012f);
+            // Reach full steer quickly (~5 km/h) and keep strong authority at speed
+            // for a fast turn-in and tight turning radius.
+            float ramp = Mathf.Clamp01(s / 1.4f);
+            float fade = 1f / (1f + s * 0.008f);
             return ramp * fade;
         }
 

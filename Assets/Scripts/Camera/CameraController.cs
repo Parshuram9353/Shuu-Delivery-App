@@ -93,7 +93,8 @@ namespace FoodDelivery.Core
                 transform.position = Vector3.SmoothDamp(transform.position, desired, ref velocity, smoothTime);
             }
 
-            Vector3 lookAt = focus + target.forward * (Riding ? 1.4f : 0.6f);
+            Vector3 orbitForward = Quaternion.Euler(0f, yaw, 0f) * Vector3.forward;
+            Vector3 lookAt = focus + orbitForward * (Riding ? 1.2f : 0.5f);
             transform.LookAt(lookAt);
 
             if (cam != null)

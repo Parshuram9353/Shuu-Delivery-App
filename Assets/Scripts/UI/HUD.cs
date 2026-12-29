@@ -19,6 +19,8 @@ namespace FoodDelivery.UI
         public Image fuelFill;
         public Image damageFill;
         public GameObject fuelWarning;
+        public GameObject joystickRoot;
+        public GameObject drivingArrowsRoot;
 
         GameManager gm;
 
@@ -26,6 +28,81 @@ namespace FoodDelivery.UI
         {
             gm = GameManager.Instance;
             if (districtText != null && gm != null) districtText.text = gm.districtName;
+            EnsureControlGroups();
+        }
+
+        void EnsureControlGroups()
+        {
+            if (joystickRoot == null)
+            {
+                var joy = GetComponentInChildren<VirtualJoystick>(true);
+                if (joy != null) joystickRoot = joy.gameObject;
+            }
+
+            if (drivingArrowsRoot == null && joystickRoot != null)
+            {
+                var existing = joystickRoot.transform.parent.Find("DrivingArrows");
+                if (existing != null)
+                {
+                    drivingArrowsRoot = existing.gameObject;
+                }
+                else
+                {
+                    drivingArrowsRoot = BuildDrivingArrowsRuntime(joystickRoot.transform.parent);
+                }
+            }
+        }
+
+        static GameObject BuildDrivingArrowsRuntime(Transform parent)
+        {
+            var container = new GameObject("DrivingArrows", typeof(RectTransform));
+            container.transform.SetParent(parent, false);
+            var rt = container.GetComponent<RectTransform>();
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.zero;
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = new Vector2(210f, 230f);
+            rt.sizeDelta = new Vector2(360f, 360f);
+
+            var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            CreateArrowButton(container.transform, "ArrowUpBtn", "\u2191", new Vector2(0f, 115f), PressableButton.Channel.Throttle, font);
+            CreateArrowButton(container.transform, "ArrowDownBtn", "\u2193", new Vector2(0f, -115f), PressableButton.Channel.Brake, font);
+            CreateArrowButton(container.transform, "ArrowLeftBtn", "\u2190", new Vector2(-115f, 0f), PressableButton.Channel.SteerLeft, font);
+            CreateArrowButton(container.transform, "ArrowRightBtn", "\u2192", new Vector2(115f, 0f), PressableButton.Channel.SteerRight, font);
+            return container;
+        }
+
+        static void CreateArrowButton(Transform parent, string name, string glyph, Vector2 pos, PressableButton.Channel channel, Font font)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = pos;
+            rt.sizeDelta = new Vector2(105f, 105f);
+
+            var img = go.AddComponent<Image>();
+            img.color = new Color(1f, 1f, 1f, 0.25f);
+            var btn = go.AddComponent<PressableButton>();
+            btn.channel = channel;
+
+            var labelGo = new GameObject(name + "Label", typeof(RectTransform));
+            labelGo.transform.SetParent(go.transform, false);
+            var lrt = labelGo.GetComponent<RectTransform>();
+            lrt.anchorMin = Vector2.zero;
+            lrt.anchorMax = Vector2.one;
+            lrt.offsetMin = Vector2.zero;
+            lrt.offsetMax = Vector2.zero;
+
+            var t = labelGo.AddComponent<Text>();
+            t.font = font;
+            t.text = glyph;
+            t.fontSize = 54;
+            t.color = Color.white;
+            t.alignment = TextAnchor.MiddleCenter;
+            t.raycastTarget = false;
         }
 
         void Update()
@@ -58,6 +135,12 @@ namespace FoodDelivery.UI
                 else interactLabel.text = gm.IsRiding ? "GET OFF" : "RIDE";
             }
 
+            bool riding = gm.IsRiding;
+            if (joystickRoot != null && joystickRoot.activeSelf == riding)
+                joystickRoot.SetActive(!riding);
+            if (drivingArrowsRoot != null && drivingArrowsRoot.activeSelf != riding)
+                drivingArrowsRoot.SetActive(riding);
+
             if (hintText != null)
             {
                 string hint = gm.ZoneHint;
@@ -66,7 +149,7 @@ namespace FoodDelivery.UI
                     if (gm.IsOnFoot)
                     {
                         float dist = Vector3.Distance(gm.riderRoot.position, bike.transform.position);
-                        hint = dist <= gm.MountRange ? "Press E or RIDE to get on the scooter" : "Joystick: up walks, left and right turn";
+                        hint = dist <= gm.MountRange ? "Press E or RIDE to get on the scooter" : "Joystick walks. Drag the right side of the screen to look around";
                     }
                     else if (bike.fuelLiters <= 0f)
                     {
@@ -74,7 +157,7 @@ namespace FoodDelivery.UI
                     }
                     else
                     {
-                        hint = "Joystick drives. Drag the right side of the screen to look around";
+                        hint = "Arrow keys drive. Drag the right side of the screen to look around";
                     }
                 }
                 hintText.text = hint;
