@@ -1,0 +1,844 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to the License Client on channel: "LicenseClient-Rock_Star" at "2026-12-29T06:42:42.4934003Z"
+[Licensing::Client] Error: Code 10 while verifying Licensing Client signature (process Id: 13160, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.4.65535_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] Error: LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              0b4c28bd3c2a4090b34e0a934a5b7163
+  Correlation Id:          596f9f20132e132204c1ce8cf5c527ff
+  External correlation Id: 260802503587654360
+  Machine Id:              A/XGop1zVJNuACxcaJKooia3QcE=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Rock_Star" (connect: 0.00s, validation: 0.02s, handshake: 0.20s)
+[Licensing::IpcConnector] Successfully connected to the License Notification on channel: "LicenseClient-Rock_Star-notifications" at "2026-12-29T06:42:42.7048294Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully updated license
+Built from '6000.0/staging' branch; Version is '6000.0.32f1 (b2e806cf271c) revision 11724806'; Using compiler version '193933523'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26300) 64bit CoreSingleLanguage' Language: 'en' Physical Memory: 8029 MB
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Serial number assigned to: "13469955077788-UnityPersXXXX"
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1, IsPro: 0
+[Licensing::Client] Successfully resolved entitlement details
+
+COMMAND LINE ARGUMENTS:
+C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Unity.exe
+-batchmode
+-quit
+-projectPath
+C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App
+-executeMethod
+FoodDelivery.Editor.BuildScript.BuildAPK
+-logFile
+C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Builds\build-v2-apk.log
+Successfully changed project path to: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App
+C:/Users/Rock_Star/Desktop/ckp/Shuu Delivery App
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Player connection [18396]  Target information:
+
+Player connection [18396]  * "[IP] 192.168.153.1 [Port] 55504 [Flags] 2 [Guid] 1001430088 [EditorId] 1001430088 [Version] 1048832 [Id] WindowsEditor(7,RockStar) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [18396]  * "[IP] 192.168.237.1 [Port] 55504 [Flags] 2 [Guid] 1001430088 [EditorId] 1001430088 [Version] 1048832 [Id] WindowsEditor(7,RockStar) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [18396]  * "[IP] 192.168.1.85 [Port] 55504 [Flags] 2 [Guid] 1001430088 [EditorId] 1001430088 [Version] 1048832 [Id] WindowsEditor(7,RockStar) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [18396] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [18396] Host joined alternative multi-casting on [225.0.0.222:34997]...
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-11840" after 0.9 seconds.
+Library Redirect Path: Library/
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 29 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.navigation@2.0.5 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.ai.navigation)
+    com.unity.inputsystem@1.11.2 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.inputsystem)
+    com.unity.test-framework@1.4.5 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.test-framework)
+    com.unity.ext.nunit@2.0.5 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.ext.nunit)
+    com.unity.searcher@4.9.2 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.searcher)
+    com.unity.burst@1.8.18 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.burst)
+    com.unity.mathematics@1.3.2 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.mathematics)
+    com.unity.collections@2.5.1 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.collections)
+    com.unity.nuget.mono-cecil@1.11.4 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.nuget.mono-cecil)
+    com.unity.test-framework.performance@3.0.3 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.test-framework.performance)
+  Built-in packages:
+    com.unity.render-pipelines.universal@17.0.3 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.render-pipelines.universal)
+    com.unity.ugui@2.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.ugui)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.render-pipelines.core@17.0.3 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.render-pipelines.core)
+    com.unity.shadergraph@17.0.3 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.shadergraph)
+    com.unity.render-pipelines.universal-config@17.0.3 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.render-pipelines.universal-config)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.rendering.light-transport@1.0.1 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.rendering.light-transport)
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+[Subsystems] No new subsystems found in resolved package list.
+Package Manager log level set to [2]
+[Package Manager] Done registering packages in 0.91 seconds
+Artifact Garbage Collection - Removed 8 unused hashed content files[Licensing::Client] Successfully resolved entitlement details
+Refreshing native plugins compatible for Editor in 6.25 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 6000.0.32f1 (b2e806cf271c)
+[Subsystems] Discovering subsystems at path C:/Users/Rock_Star/Unity/Editor/6000.0.32f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/Rock_Star/Desktop/ckp/Shuu Delivery App/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce GTX 1650 (ID=0x1f99)
+    Vendor:   NVIDIA
+    VRAM:     3935 MB
+    Driver:   32.0.16.1091
+[Licensing::Client] Successfully resolved entitlement details
+Initialize mono
+Mono path[0] = 'C:/Users/Rock_Star/Unity/Editor/6000.0.32f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Users/Rock_Star/Unity/Editor/6000.0.32f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Users/Rock_Star/Unity/Editor/6000.0.32f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56840
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Users/Rock_Star/Unity/Editor/6000.0.32f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Register platform support module: C:/Users/Rock_Star/Unity/Editor/6000.0.32f1/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+Registered in 0.011859 seconds.
+- Loaded All Assemblies, in  7.001 seconds
+Native extension for Android target not found
+Android Extension - Scanning For ADB Devices 543 ms
+Native extension for WindowsStandalone target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  1.244 seconds
+Domain Reload Profiling: 8241ms
+	BeginReloadAssembly (6371ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (6ms)
+	RebuildCommonClasses (83ms)
+	RebuildNativeTypeToScriptingClass (19ms)
+	initialDomainReloadingComplete (107ms)
+	LoadAllAssembliesAndSetupDomain (415ms)
+		LoadAssemblies (6355ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (407ms)
+			TypeCache.Refresh (402ms)
+				TypeCache.ScanAssembly (370ms)
+			BuildScriptInfoCaches (1ms)
+			ResolveRequiredComponents (2ms)
+	FinalizeReload (1246ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (1166ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (773ms)
+			SetLoadedEditorAssemblies (8ms)
+			BeforeProcessingInitializeOnLoad (84ms)
+			ProcessInitializeOnLoadAttributes (181ms)
+			ProcessInitializeOnLoadMethodAttributes (120ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:80
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc - - 200 - application/grpc 84.7181ms
+Starting: C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\bee_backend.exe --dont-print-to-structured-log --ipc --defer-dag-verification --dagfile="Library/Bee/1300b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/Rock_Star/Desktop/ckp/Shuu Delivery App
+DisplayProgressbar: Compiling Scripts
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.runtime.interopservices.windowsruntime has duplicate hint path. Ignoring "C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.InteropServices.WindowsRuntime.dll" in favor of "C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\NetStandard\Extensions\2.0.0\System.Runtime.InteropServices.WindowsRuntime.dll"
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.componentmodel.composition has duplicate hint path. Ignoring "C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.ComponentModel.Composition.dll" in favor of "C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\NetStandard\compat\2.1.0\shims\netfx\System.ComponentModel.Composition.dll"
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Burst.Cecil, Version=0.11.4.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.burst\Unity.Burst.CodeGen\Unity.Burst.Cecil.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Mono.Cecil, Version=0.11.4.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.nuget.mono-cecil\Mono.Cecil.dll
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors application/grpc - - 200 - application/grpc 631.6914ms
+ExitCode: 0 Duration: 1s321ms
+[246/604    0s] WriteResponseFile Library/Bee/artifacts/rsp/4747638433968585886.rsp
+[480/604    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (1.21 seconds), 2 items updated, 604 evaluated
+AssetDatabase: script compilation time: 2.464813s
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  7.272 seconds
+Refreshing native plugins compatible for Editor in 0.43 ms, found 0 plugins.
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  3.459 seconds
+Domain Reload Profiling: 10719ms
+	BeginReloadAssembly (525ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (30ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (174ms)
+	RebuildCommonClasses (86ms)
+	RebuildNativeTypeToScriptingClass (23ms)
+	initialDomainReloadingComplete (52ms)
+	LoadAllAssembliesAndSetupDomain (6574ms)
+		LoadAssemblies (6626ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (180ms)
+			TypeCache.Refresh (132ms)
+				TypeCache.ScanAssembly (119ms)
+			BuildScriptInfoCaches (34ms)
+			ResolveRequiredComponents (11ms)
+	FinalizeReload (3460ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (2858ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (34ms)
+			SetLoadedEditorAssemblies (3ms)
+			BeforeProcessingInitializeOnLoad (143ms)
+			ProcessInitializeOnLoadAttributes (2171ms)
+			ProcessInitializeOnLoadMethodAttributes (487ms)
+			AfterProcessingInitializeOnLoad (19ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (35ms)
+Asset Pipeline Refresh (id=fa96efa5f4ce2214dafb5091669047e6): Total: 14.884 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=4835 ms
+		Asset DB Callback time: managed=83 ms, native=1 ms
+		Scripting: domain reloads=1, domain reload time=7406 ms, compile time=2469 ms, other=88 ms
+		Project Asset Count: scripts=775, non-scripts=1942
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeCustomDependenciesCallbacks: 0.002ms
+	InvokePackagesCallback: 4.675ms
+	ApplyChangesToAssetFolders: 0.553ms
+	Scan: 316.329ms
+	OnSourceAssetsModified: 0.003ms
+	CategorizeAssetsWithTransientArtifact: 60.362ms
+	ProcessAssetsWithTransientArtifactChanges: 66.946ms
+	CategorizeAssets: 68.039ms
+	ImportOutOfDateAssets: 3471.870ms (999.182ms without children)
+		CompileScripts: 2468.516ms
+		ReloadNativeAssets: 0.039ms
+		UnloadImportedAssets: 2.069ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.758ms
+		InitializingProgressBar: 0.001ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.001ms
+		OnDemandSchedulerStart: 1.303ms
+	PostProcessAllAssets: 83.815ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.001ms
+	UnloadStreamsBegin: 2.551ms
+	PersistCurrentRevisions: 0.089ms
+	UnloadStreamsEnd: 0.001ms
+	GenerateScriptTypeHashes: 15.122ms
+	Untracked: 10809.018ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 1.934ms
+Initializing Unity extensions:
+[Licensing::Client] Successfully resolved entitlement details
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Food Delivery Simulator
+Unloading 16 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 3560 unused Assets / (3.8 MB). Loaded Objects now: 4234.
+Memory consumption went from 155.0 MB to 151.2 MB.
+Total: 26.204000 ms (FindLiveObjects: 1.457900 ms CreateObjectMapping: 1.160000 ms MarkObjects: 17.653500 ms  DeleteObjects: 5.928900 ms)
+
+1 URP assets included in build
+- URP-Mobile - Assets/Generated/Settings/URP-Mobile.asset
+	 - URP-Mobile-Renderer - Assets/Generated/Settings/URP-Mobile-Renderer.asset - UnityEngine.Rendering.Universal.UniversalRendererData
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.Rendering.Universal.URPPreprocessBuild:LogIncludedAssets (System.Collections.Generic.List`1<UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset>) (at ./Library/PackageCache/com.unity.render-pipelines.universal/Editor/BuildProcessors/URPPreprocessBuild.cs:52)
+UnityEditor.Rendering.Universal.URPPreprocessBuild:OnPreprocessBuild (UnityEditor.Build.Reporting.BuildReport) (at ./Library/PackageCache/com.unity.render-pipelines.universal/Editor/BuildProcessors/URPPreprocessBuild.cs:30)
+UnityEditor.Build.BuildPipelineInterfaces/<>c__DisplayClass16_0:<OnBuildPreProcess>b__1 (UnityEditor.Build.IPreprocessBuildWithReport)
+UnityEditor.Build.BuildPipelineInterfaces:InvokeCallbackInterfacesPair<UnityEditor.Build.IPreprocessBuild, UnityEditor.Build.IPreprocessBuildWithReport> (System.Collections.Generic.List`1<UnityEditor.Build.IPreprocessBuild>,System.Action`1<UnityEditor.Build.IPreprocessBuild>,System.Collections.Generic.List`1<UnityEditor.Build.IPreprocessBuildWithReport>,System.Action`1<UnityEditor.Build.IPreprocessBuildWithReport>,bool)
+UnityEditor.Build.BuildPipelineInterfaces:OnBuildPreProcess (UnityEditor.Build.Reporting.BuildReport)
+UnityEditor.BuildPipeline:BuildPlayerInternalNoCheck (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],bool)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[])
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions)
+FoodDelivery.Editor.BuildScript:Build (bool) (at Assets/Editor/BuildScript.cs:58)
+FoodDelivery.Editor.BuildScript:BuildAPK () (at Assets/Editor/BuildScript.cs:34)
+
+(Filename: ./Library/PackageCache/com.unity.render-pipelines.universal/Editor/BuildProcessors/URPPreprocessBuild.cs Line: 52)
+
+Start importing ProjectSettings/GraphicsSettings.asset using Guid(00000000000000006100000000000000) (LibraryAssetImporter) -> (artifact id: 'a4d2956151ded63ddece97c835a98cd1') in 0.0426638 seconds
+Start importing Assets/Generated/Settings/URP-Mobile.asset using Guid(25e10b3e1e800144eabfc46750938f7f) (NativeFormatImporter) -> (artifact id: '76cce32383e3df7e8ee13ec402df4e75') in 0.0209192 seconds
+Start importing Assets/UniversalRenderPipelineGlobalSettings.asset using Guid(5b97c5f45e0a69a429cbd36f566b27a8) (NativeFormatImporter) -> (artifact id: 'bc91536c734162bbb0b08367dfb58a71') in 0.0181332 seconds
+Refreshing native plugins compatible for Editor in 0.73 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=ab5e8615d06140d48bf15122fa5e7e8a): Total: 0.620 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	Summary:
+		Imports: total=3 (actual=3, local cache=0, cache server=0)
+		Asset DB Process Time: managed=8 ms, native=185 ms
+		Asset DB Callback time: managed=415 ms, native=9 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=775, non-scripts=1942
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 6
+	InvokeCustomDependenciesCallbacks: 0.001ms
+	InvokePackagesCallback: 0.001ms
+	ApplyChangesToAssetFolders: 0.110ms
+	Scan: 38.170ms
+	OnSourceAssetsModified: 0.001ms
+	CategorizeAssetsWithTransientArtifact: 0.035ms
+	ProcessAssetsWithTransientArtifactChanges: 0.152ms
+	CategorizeAssets: 48.144ms
+	ImportOutOfDateAssets: 97.630ms (5.203ms without children)
+		ImportManagerImport: 88.977ms (4.364ms without children)
+			ImportInProcess: 84.394ms
+			UpdateCategorizedAssets: 0.219ms
+		ReloadNativeAssets: 0.037ms
+		UnloadImportedAssets: 0.445ms
+		ReloadImportedAssets: 0.001ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.976ms
+		InitializingProgressBar: 0.011ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.002ms
+		OnDemandSchedulerStart: 1.979ms
+	PostProcessAllAssets: 421.127ms
+	Hotreload: 3.982ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.199ms
+	UnloadStreamsBegin: 2.358ms
+	PersistCurrentRevisions: 0.119ms
+	UnloadStreamsEnd: 0.002ms
+	Untracked: 7.798ms
+
+DisplayProgressbar: Checking prerequisites
+Android PostProcess task "Checking prerequisites" took 61.4008 ms
+DisplayProgressbar: Detect Java Development Kit (JDK)
+Android PostProcess task "Detect Java Development Kit (JDK)" took 348.5213 ms
+DisplayProgressbar: Detecting Android SDK
+AndroidSDKTools:
+
+	root          : C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK
+	cmdline-tools : C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\cmdline-tools\6.0
+	platform-tools: C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\platform-tools
+	build-tools   : C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\build-tools\34.0.0
+
+	adb           : C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\platform-tools\adb.exe
+
+Android PostProcess task "Detecting Android SDK" took 7241.7791 ms
+DisplayProgressbar: Detect Android NDK
+Android PostProcess task "Detect Android NDK" took 6.8063 ms
+Android PostProcess task "Trying to find a suitable Android device" took 0.9771 ms
+DisplayProgressbar: Check resources
+Android PostProcess task "Check resources" took 0.6395 ms
+DisplayProgressbar: Check Android Player Settings
+Android PostProcess task "Check Android Player Settings" took 0.8031 ms
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.04 seconds
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc - - 200 - application/grpc 34.3722ms
+Starting: C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\bee_backend.exe --dont-print-to-structured-log --ipc --defer-dag-verification --dagfile="Library/Bee/1300b0aESkipCompile.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssembliesAndTypeDB
+WorkingDir: C:/Users/Rock_Star/Desktop/ckp/Shuu Delivery App
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 0s273ms
+*** Tundra build success (0.14 seconds), 0 items updated, 3 evaluated
+Asset Pipeline Refresh (id=448ebcdbe4b61cd41ae41ffb8dee8893): Total: 0.038 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+[ScriptCompilation] Requested script compilation because: Recompiling scripts for player build.
+BuildPlayer: start building target 13
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc - - 200 - application/grpc 0.3981ms
+Starting: C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\bee_backend.exe --dont-print-to-structured-log --ipc --defer-dag-verification --dagfile="Library/Bee/1300b0aP.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssembliesAndTypeDB
+WorkingDir: C:/Users/Rock_Star/Desktop/ckp/Shuu Delivery App
+Total cache size 180614187
+Total cache size after purge 180614187, took 00:00:00.6448549
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      ALC ILPP context 1 is unloading
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.runtime.interopservices.windowsruntime has duplicate hint path. Ignoring "C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.InteropServices.WindowsRuntime.dll" in favor of "C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\NetStandard\Extensions\2.0.0\System.Runtime.InteropServices.WindowsRuntime.dll"
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.componentmodel.composition has duplicate hint path. Ignoring "C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.ComponentModel.Composition.dll" in favor of "C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\NetStandard\compat\2.1.0\shims\netfx\System.ComponentModel.Composition.dll"
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Burst.Cecil, Version=0.11.4.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.burst\Unity.Burst.CodeGen\Unity.Burst.Cecil.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Mono.Cecil, Version=0.11.4.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.nuget.mono-cecil\Mono.Cecil.dll
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors application/grpc - - 200 - application/grpc 48.3561ms
+ExitCode: 0 Duration: 3s584ms
+[297/455    0s] WriteResponseFile Library/Bee/artifacts/rsp/4747638433968585886.rsp
+[392/455    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[413/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/FoodDelivery.Runtime.dll
+[414/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.Runtime.Shared.dll
+[415/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipeline.Universal.ShaderLibrary.dll
+[416/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.2D.Runtime.dll
+[417/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.Runtime.dll
+[418/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Config.Runtime.dll
+[419/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.AI.Navigation.dll
+[420/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Mathematics.dll
+[421/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/UnityEngine.UI.dll
+[422/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll
+[423/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.GPUDriven.Runtime.dll
+[424/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.ShaderLibrary.dll
+[425/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.InputSystem.dll
+[426/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.TextMeshPro.dll
+[427/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Burst.dll
+[428/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Rendering.LightTransport.Runtime.dll
+[429/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Runtime.dll
+[430/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.InputSystem.ForUI.dll
+[431/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Shaders.dll
+[432/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Collections.dll
+[433/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipeline.Universal.ShaderLibrary.pdb
+[434/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Config.Runtime.pdb
+[435/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/FoodDelivery.Runtime.pdb
+[436/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.2D.Runtime.pdb
+[437/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Mathematics.pdb
+[438/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/UnityEngine.UI.pdb
+[439/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.Runtime.pdb
+[440/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.Runtime.Shared.pdb
+[441/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.ShaderLibrary.pdb
+[442/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Burst.pdb
+[443/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.GPUDriven.Runtime.pdb
+[444/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.pdb
+[445/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Runtime.pdb
+[446/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Rendering.LightTransport.Runtime.pdb
+[447/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.TextMeshPro.pdb
+[448/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.InputSystem.pdb
+[449/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Shaders.pdb
+[450/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Collections.pdb
+[451/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.InputSystem.ForUI.pdb
+[452/455    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.AI.Navigation.pdb
+*** Tundra build success (3.52 seconds), 42 items updated, 455 evaluated
+Total cache size 180614187
+Total cache size after purge 180614187, took 00:00:00.2760255
+Not rebuilding Data files -- no changes
+
+
+Mono dependencies included in the build
+Dependency assembly - System.ServiceModel.Internals.dll
+Dependency assembly - System.Net.Primitives.dll
+Dependency assembly - netstandard.dll
+Dependency assembly - System.Runtime.Extensions.dll
+Dependency assembly - System.Resources.Reader.dll
+Dependency assembly - System.Runtime.Caching.dll
+Dependency assembly - System.Xaml.dll
+Dependency assembly - System.Data.SqlClient.dll
+Dependency assembly - System.Threading.ThreadPool.dll
+Dependency assembly - System.Resources.ReaderWriter.dll
+Dependency assembly - System.Data.Entity.dll
+Dependency assembly - System.Drawing.dll
+Dependency assembly - Unity.RenderPipelines.Core.ShaderLibrary.dll
+Dependency assembly - Unity.RenderPipeline.Universal.ShaderLibrary.dll
+Dependency assembly - System.Net.NetworkInformation.dll
+Dependency assembly - System.Web.DynamicData.dll
+Dependency assembly - System.Configuration.dll
+Dependency assembly - Unity.RenderPipelines.GPUDriven.Runtime.dll
+Dependency assembly - System.Security.Cryptography.Algorithms.dll
+Dependency assembly - System.Security.Cryptography.Csp.dll
+Dependency assembly - System.Security.Cryptography.RandomNumberGenerator.dll
+Dependency assembly - System.Security.Cryptography.DeriveBytes.dll
+Dependency assembly - System.Runtime.Loader.dll
+Dependency assembly - System.Security.Cryptography.Encoding.dll
+Dependency assembly - System.ComponentModel.dll
+Dependency assembly - System.Data.Services.Client.dll
+Dependency assembly - mscorlib.dll
+Dependency assembly - System.Linq.Expressions.dll
+Dependency assembly - System.Web.ApplicationServices.dll
+Dependency assembly - System.IdentityModel.dll
+Dependency assembly - System.Windows.dll
+Dependency assembly - System.Text.RegularExpressions.dll
+Dependency assembly - System.ServiceModel.Primitives.dll
+Dependency assembly - System.Numerics.Vectors.dll
+Dependency assembly - System.Security.Cryptography.OpenSsl.dll
+Dependency assembly - System.ComponentModel.DataAnnotations.dll
+Dependency assembly - System.Diagnostics.TraceEvent.dll
+Dependency assembly - System.IO.FileSystem.dll
+Dependency assembly - System.Net.WebSockets.Client.dll
+Dependency assembly - System.Net.WebHeaderCollection.dll
+Dependency assembly - System.Console.dll
+Dependency assembly - Microsoft.Win32.Registry.dll
+Dependency assembly - System.Data.Linq.dll
+Dependency assembly - System.ComponentModel.Composition.dll
+Dependency assembly - I18N.Rare.dll
+Dependency assembly - System.Threading.dll
+Dependency assembly - System.Xml.XPath.XDocument.dll
+Dependency assembly - I18N.MidEast.dll
+Dependency assembly - System.Net.ServicePoint.dll
+Dependency assembly - System.Transactions.dll
+Dependency assembly - System.Linq.dll
+Dependency assembly - System.Collections.Specialized.dll
+Dependency assembly - System.Xml.ReaderWriter.dll
+Dependency assembly - System.Web.Extensions.dll
+Dependency assembly - System.EnterpriseServices.dll
+Dependency assembly - System.Reflection.Emit.ILGeneration.dll
+Dependency assembly - System.ServiceModel.Discovery.dll
+Dependency assembly - System.Net.HttpListener.dll
+Dependency assembly - System.Resources.Writer.dll
+Dependency assembly - System.Text.Encoding.dll
+Dependency assembly - System.Messaging.dll
+Dependency assembly - System.Web.dll
+Dependency assembly - System.Windows.Forms.DataVisualization.dll
+Dependency assembly - System.Reflection.TypeExtensions.dll
+Dependency assembly - System.ObjectModel.dll
+Dependency assembly - System.ServiceProcess.dll
+Dependency assembly - System.Xml.Serialization.dll
+Dependency assembly - System.Reflection.Emit.Lightweight.dll
+Dependency assembly - System.Web.RegularExpressions.dll
+Dependency assembly - System.Runtime.Serialization.Xml.dll
+Dependency assembly - System.ComponentModel.EventBasedAsync.dll
+Dependency assembly - System.IO.MemoryMappedFiles.dll
+Dependency assembly - System.Diagnostics.TraceSource.dll
+Dependency assembly - System.IO.FileSystem.DriveInfo.dll
+Dependency assembly - Unity.RenderPipelines.Core.Runtime.Shared.dll
+Dependency assembly - Unity.RenderPipelines.Universal.Runtime.dll
+Dependency assembly - System.Runtime.Numerics.dll
+Dependency assembly - System.Reflection.Primitives.dll
+Dependency assembly - System.IO.Compression.dll
+Dependency assembly - Accessibility.dll
+Dependency assembly - System.IO.FileSystem.AccessControl.dll
+Dependency assembly - System.Reflection.Context.dll
+Dependency assembly - System.dll
+Dependency assembly - Unity.RenderPipelines.Universal.Shaders.dll
+Dependency assembly - System.Security.Principal.dll
+Dependency assembly - System.Collections.NonGeneric.dll
+Dependency assembly - System.Runtime.Remoting.dll
+Dependency assembly - System.Text.Encoding.Extensions.dll
+Dependency assembly - Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll
+Dependency assembly - System.Xml.dll
+Dependency assembly - System.Reflection.dll
+Dependency assembly - Unity.Burst.Unsafe.dll
+Dependency assembly - System.Xml.Xsl.Primitives.dll
+Dependency assembly - System.ServiceModel.NetTcp.dll
+Dependency assembly - Unity.Rendering.LightTransport.Runtime.dll
+Dependency assembly - System.Security.Cryptography.Primitives.dll
+Dependency assembly - System.Xml.Linq.dll
+Dependency assembly - System.Net.Security.dll
+Dependency assembly - System.Security.AccessControl.dll
+Dependency assembly - System.Web.Extensions.Design.dll
+Dependency assembly - System.ServiceModel.Activation.dll
+Dependency assembly - System.AppContext.dll
+Dependency assembly - System.Xml.XPath.dll
+Dependency assembly - System.Security.Cryptography.Encryption.dll
+Dependency assembly - System.DirectoryServices.Protocols.dll
+Dependency assembly - System.Web.Services.dll
+Dependency assembly - System.DirectoryServices.dll
+Dependency assembly - System.Data.OracleClient.dll
+Dependency assembly - System.Memory.dll
+Dependency assembly - System.Text.Encoding.CodePages.dll
+Dependency assembly - System.Diagnostics.TextWriterTraceListener.dll
+Dependency assembly - System.Security.Cryptography.Encryption.Aes.dll
+Dependency assembly - System.Threading.Tasks.Extensions.dll
+Dependency assembly - System.IO.Compression.FileSystem.dll
+Dependency assembly - System.Runtime.Serialization.dll
+Dependency assembly - System.ServiceProcess.ServiceController.dll
+Dependency assembly - System.Diagnostics.StackTrace.dll
+Dependency assembly - System.ServiceModel.Security.dll
+Dependency assembly - System.Linq.Parallel.dll
+Dependency assembly - System.IO.UnmanagedMemoryStream.dll
+Dependency assembly - System.ServiceModel.Routing.dll
+Dependency assembly - System.Net.dll
+Dependency assembly - System.Runtime.DurableInstancing.dll
+Dependency assembly - System.Reflection.Emit.dll
+Dependency assembly - System.Net.WebSockets.dll
+Dependency assembly - System.Threading.Tasks.Parallel.dll
+Dependency assembly - UnityEngine.UI.dll
+Dependency assembly - FoodDelivery.Runtime.dll
+Dependency assembly - System.ServiceModel.Web.dll
+Dependency assembly - System.Data.DataSetExtensions.dll
+Dependency assembly - System.Linq.Queryable.dll
+Dependency assembly - System.Security.Cryptography.Cng.dll
+Dependency assembly - System.Net.Http.dll
+Dependency assembly - System.ServiceModel.dll
+Dependency assembly - Unity.Collections.dll
+Dependency assembly - System.Resources.ResourceManager.dll
+Dependency assembly - System.Reflection.Extensions.dll
+Dependency assembly - System.ComponentModel.TypeConverter.dll
+Dependency assembly - System.Net.AuthenticationManager.dll
+Dependency assembly - System.ComponentModel.Primitives.dll
+Dependency assembly - System.Net.Http.WebRequest.dll
+Dependency assembly - System.Net.Utilities.dll
+Dependency assembly - Unity.RenderPipelines.Universal.Config.Runtime.dll
+Dependency assembly - Microsoft.Win32.Registry.AccessControl.dll
+Dependency assembly - System.Net.Mail.dll
+Dependency assembly - System.Runtime.CompilerServices.VisualC.dll
+Dependency assembly - System.Diagnostics.FileVersionInfo.dll
+Dependency assembly - System.Runtime.dll
+Dependency assembly - System.Management.dll
+Dependency assembly - System.Data.dll
+Dependency assembly - System.Diagnostics.Tracing.dll
+Dependency assembly - Unity.TextMeshPro.dll
+Dependency assembly - System.Diagnostics.Tools.dll
+Dependency assembly - System.Security.Cryptography.Hashing.dll
+Dependency assembly - Mono.Data.Tds.dll
+Dependency assembly - System.IdentityModel.Selectors.dll
+Dependency assembly - System.Net.Ping.dll
+Dependency assembly - System.Net.Sockets.dll
+Dependency assembly - System.Dynamic.Runtime.dll
+Dependency assembly - Unity.InputSystem.ForUI.dll
+Dependency assembly - System.Xml.XmlSerializer.dll
+Dependency assembly - System.Globalization.Calendars.dll
+Dependency assembly - System.Reflection.DispatchProxy.dll
+Dependency assembly - System.Runtime.Serialization.Formatters.dll
+Dependency assembly - System.Xml.XPath.XmlDocument.dll
+Dependency assembly - Microsoft.CSharp.dll
+Dependency assembly - System.Configuration.Install.dll
+Dependency assembly - System.Xml.XmlDocument.dll
+Dependency assembly - Unity.AI.Navigation.dll
+Dependency assembly - System.Collections.Concurrent.dll
+Dependency assembly - System.Security.Cryptography.Hashing.Algorithms.dll
+Dependency assembly - System.Numerics.dll
+Dependency assembly - System.ComponentModel.Annotations.dll
+Dependency assembly - System.Threading.Timer.dll
+Dependency assembly - System.Runtime.InteropServices.RuntimeInformation.dll
+Dependency assembly - Mono.Data.Sqlite.dll
+Dependency assembly - System.IO.dll
+Dependency assembly - System.ServiceModel.Http.dll
+Dependency assembly - System.Drawing.Design.dll
+Dependency assembly - System.Security.Cryptography.Encryption.ECDsa.dll
+Dependency assembly - Unity.Burst.dll
+Dependency assembly - System.Drawing.Primitives.dll
+Dependency assembly - System.Net.Requests.dll
+Dependency assembly - System.IO.FileSystem.Primitives.dll
+Dependency assembly - Unity.RenderPipelines.Universal.2D.Runtime.dll
+Dependency assembly - System.Core.dll
+Dependency assembly - System.Security.Claims.dll
+Dependency assembly - System.Security.Principal.Windows.dll
+Dependency assembly - System.ServiceModel.Duplex.dll
+Dependency assembly - System.Diagnostics.Process.dll
+Dependency assembly - System.Globalization.dll
+Dependency assembly - System.IO.FileSystem.Watcher.dll
+Dependency assembly - System.Security.SecureString.dll
+Dependency assembly - System.Security.Cryptography.Encryption.ECDiffieHellman.dll
+Dependency assembly - System.Design.dll
+Dependency assembly - System.Threading.Tasks.dll
+Dependency assembly - System.IO.Pipes.dll
+Dependency assembly - Unity.Collections.LowLevel.ILSupport.dll
+Dependency assembly - Microsoft.Win32.Primitives.dll
+Dependency assembly - System.IO.IsolatedStorage.dll
+Dependency assembly - I18N.CJK.dll
+Dependency assembly - System.Runtime.Serialization.Formatters.Soap.dll
+Dependency assembly - System.Diagnostics.Debug.dll
+Dependency assembly - System.Data.Common.dll
+Dependency assembly - I18N.dll
+Dependency assembly - System.Xml.XDocument.dll
+Dependency assembly - I18N.Other.dll
+Dependency assembly - System.Json.dll
+Dependency assembly - Unity.RenderPipelines.Core.Runtime.dll
+Dependency assembly - Unity.Mathematics.dll
+Dependency assembly - System.Security.Cryptography.ProtectedData.dll
+Dependency assembly - System.Runtime.Serialization.Primitives.dll
+Dependency assembly - Mono.Security.dll
+Dependency assembly - System.Security.dll
+Dependency assembly - System.IO.Compression.ZipFile.dll
+Dependency assembly - System.Security.Cryptography.X509Certificates.dll
+Dependency assembly - System.Diagnostics.Contracts.dll
+Dependency assembly - System.Runtime.Serialization.Json.dll
+Dependency assembly - System.Threading.AccessControl.dll
+Dependency assembly - System.Windows.Forms.dll
+Dependency assembly - System.Threading.Thread.dll
+Dependency assembly - System.Runtime.InteropServices.WindowsRuntime.dll
+Dependency assembly - System.Net.Cache.dll
+Dependency assembly - System.Net.NameResolution.dll
+Dependency assembly - System.Runtime.Handles.dll
+Dependency assembly - System.Threading.Overlapped.dll
+Dependency assembly - System.Runtime.InteropServices.dll
+Dependency assembly - System.Security.Cryptography.Pkcs.dll
+Dependency assembly - I18N.West.dll
+Dependency assembly - System.ValueTuple.dll
+Dependency assembly - System.Buffers.dll
+Dependency assembly - Unity.InputSystem.dll
+Dependency assembly - System.Collections.dll
+Dependency assembly - System.Globalization.Extensions.dll
+Dependency assembly - System.Security.Cryptography.RSA.dll
+Dependency assembly - System.Data.Services.dll
+
+Asset Pipeline Refresh (id=f26dcf4bf0b98e84ea62ead184f61414): Total: 0.049 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+DisplayProgressbar: Initializing
+Android PostProcess task "Initializing" took 2.3056 ms
+DisplayProgressbar: Check gradle project collisions
+Android PostProcess task "Check gradle project collisions" took 0.4735 ms
+DisplayProgressbar: Preparing banner
+Android PostProcess task "Preparing banner" took 0.5954 ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc - - 200 - application/grpc 0.4159ms
+Starting: C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\bee_backend.exe --dont-print-to-structured-log --ipc --dagfile="Library/Bee/Player69e06dfe.dag" --profile="Library/Bee/backend1.traceevents" Player
+WorkingDir: C:/Users/Rock_Star/Desktop/ckp/Shuu Delivery App
+DisplayProgressbar: Incremental Player Build
+*** Tundra build success (0.43 seconds), 0 items updated, 1018 evaluated
+ExitCode: 0 Duration: 0s468ms
+DisplayProgressbar: Calling IPostGenerateGradleAndroidProject callbacks
+Calling IPostGenerateGradleAndroidProject callbacks on 'C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary':
+Android PostProcess task "Calling IPostGenerateGradleAndroidProject callbacks" took 2.5712 ms
+DisplayProgressbar: Validate Gradle Project
+Android PostProcess task "Validate Gradle Project" took 1.8461 ms
+Android PostProcess task "Cloud Diagnostics Symbol Upload" took 0.3413 ms
+DisplayProgressbar: Building Gradle project
+Total cache size 180614187
+Total cache size after purge 180614187, took 00:00:00.2160669
+Starting: C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\bin\java.exe -classpath "C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\PlaybackEngines\AndroidPlayer\Tools\gradle\lib\gradle-launcher-8.4.jar" org.gradle.launcher.GradleMain "-Dorg.gradle.jvmargs=-Xmx4096m" "assembleRelease" 
+WorkingDir: C:/Users/Rock_Star/Desktop/ckp/Shuu Delivery App/Library/Bee/Android/Prj/IL2CPP/Gradle\launcher
+Android PostProcess task "Building Gradle project" took 55032.7498 ms
+DisplayProgressbar: Building Gradle Symbols
+Android PostProcess task "Building Gradle Symbols" took 1.4873 ms
+DisplayProgressbar: Processing Mapping File
+Android PostProcess task "Processing Mapping File" took 2.6325 ms
+DisplayProgressbar: Moving output package(s)
+Deleting file 'C:/Users/Rock_Star/Desktop/ckp/Shuu Delivery App/Builds/FoodDeliverySimulator.apk'
+Copy 'C:/Users/Rock_Star/Desktop/ckp/Shuu Delivery App/Library/Bee/Android/Prj/IL2CPP/Gradle\launcher\build\outputs\apk\release\launcher-release.apk' -> 
+ 'C:/Users/Rock_Star/Desktop/ckp/Shuu Delivery App/Builds/FoodDeliverySimulator.apk'
+Android PostProcess task "Moving output package(s)" took 69.2645 ms
+Android PostProcess task "Checking Symbols size" took 6.4616 ms
+Refreshing native plugins compatible for Editor in 0.94 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=04a698d23f88cc04a88029ecb0c822ee): Total: 0.164 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Refreshing native plugins compatible for Editor in 0.58 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+
+-------------------------------------------------------------------------------
+Build Report
+Information on used Assets is not available, since player data was not rebuilt.
+Do a clean build to view the Asset build report information.
+-------------------------------------------------------------------------------
+[Licensing::Client] Successfully resolved entitlement details
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 36 unused Assets / (Unknown). Loaded Objects now: 4359.
+Memory consumption went from 148.3 MB to 149.7 MB.
+Total: 61.224900 ms (FindLiveObjects: 4.959700 ms CreateObjectMapping: 0.581400 ms MarkObjects: 46.872700 ms  DeleteObjects: 8.807700 ms)
+
+DisplayProgressNotification: Build Successful
+Build Finished, Result: Success.
+##utp:{"type":"PlayerBuildInfo","version":2,"phase":"Immediate","time":1798526672659,"processId":11840,"steps":[{"description":"Preprocess Player","duration":332},{"description":"Prepare For Build","duration":7735},{"description":"ProducePlayerScriptAssemblies","duration":4508},{"description":"Verify Build setup","duration":735},{"description":"Prepare assets for target platform","duration":7},{"description":"Prepare splash screen","duration":1},{"description":"Run script only build","duration":188},{"description":"Postprocess built player","duration":57145}],"duration":70651}
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            1.724 ms
+	Integration:            948.683 ms
+	Integration of assets:  0.005 ms
+	Thread Wait Time:       0.032 ms
+	Total Operation Time:   950.444 ms
+Unloading 0 unused Assets / (14.5 KB). Loaded Objects now: 4359.
+Memory consumption went from 149.5 MB to 149.5 MB.
+Total: 12.815500 ms (FindLiveObjects: 0.332400 ms CreateObjectMapping: 0.212600 ms MarkObjects: 12.192600 ms  DeleteObjects: 0.075500 ms)
+
+Food Delivery: build succeeded -> Builds/FoodDeliverySimulator.apk (639.7 MB)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+FoodDelivery.Editor.BuildScript:Build (bool) (at Assets/Editor/BuildScript.cs:62)
+FoodDelivery.Editor.BuildScript:BuildAPK () (at Assets/Editor/BuildScript.cs:34)
+
+(Filename: Assets/Editor/BuildScript.cs Line: 62)
+
+Batchmode quit successfully invoked - shutting down!
+Starting: C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\bin\java.exe -classpath "C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\PlaybackEngines\AndroidPlayer\Tools\gradle\lib\gradle-launcher-8.4.jar" org.gradle.launcher.GradleMain "-Dorg.gradle.jvmargs=-Xmx4096m" "--stop" 
+WorkingDir: 
+Killing ADB server in 0.1429163 seconds.
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+[Licensing::IpcConnector] License Notification channel disconnected successfully.
+[Licensing::IpcConnector] License Client channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+abort_threads: Failed aborting id: 000000000000308C, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000004FE8, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 000000000000308C, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000004FE8, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 3656
+Exiting batchmode successfully now!
+Exiting without the bug reporter. Application will terminate with return code 0

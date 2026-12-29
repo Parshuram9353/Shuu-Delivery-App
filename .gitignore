@@ -11,8 +11,7 @@
 # Node dependencies
 node_modules/
 
-# Builds
-[Bb]uilds/
+# Artifacts
 [Aa]rtifacts/
 
 # IDE

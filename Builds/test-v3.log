@@ -1,0 +1,648 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to the License Client on channel: "LicenseClient-Rock_Star" at "2026-12-29T10:00:09.9258614Z"
+[Licensing::Client] Error: Code 10 while verifying Licensing Client signature (process Id: 13160, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.4.65535_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] Error: LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              8bb12adc55564bada3d13ee755e974f3
+  Correlation Id:          596f9f20132e132204c1ce8cf5c527ff
+  External correlation Id: 1580022720911708753
+  Machine Id:              A/XGop1zVJNuACxcaJKooia3QcE=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Rock_Star" (connect: 0.00s, validation: 0.01s, handshake: 0.15s)
+[Licensing::IpcConnector] Successfully connected to the License Notification on channel: "LicenseClient-Rock_Star-notifications" at "2026-12-29T10:00:10.0904407Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully updated license
+Built from '6000.0/staging' branch; Version is '6000.0.32f1 (b2e806cf271c) revision 11724806'; Using compiler version '193933523'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26300) 64bit CoreSingleLanguage' Language: 'en' Physical Memory: 8029 MB
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Serial number assigned to: "13469955077788-UnityPersXXXX"
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1, IsPro: 0
+[Licensing::Client] Successfully resolved entitlement details
+
+COMMAND LINE ARGUMENTS:
+C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Unity.exe
+-batchmode
+-runTests
+-testPlatform
+EditMode
+-projectPath
+C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App
+-testResults
+C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Builds\editmode-results-v3.xml
+-logFile
+C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Builds\test-v3.log
+Successfully changed project path to: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App
+C:/Users/Rock_Star/Desktop/ckp/Shuu Delivery App
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Player connection [10288]  Target information:
+
+Player connection [10288]  * "[IP] 192.168.153.1 [Port] 55504 [Flags] 2 [Guid] 2210942596 [EditorId] 2210942596 [Version] 1048832 [Id] WindowsEditor(7,RockStar) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [10288]  * "[IP] 192.168.237.1 [Port] 55504 [Flags] 2 [Guid] 2210942596 [EditorId] 2210942596 [Version] 1048832 [Id] WindowsEditor(7,RockStar) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [10288]  * "[IP] 192.168.1.85 [Port] 55504 [Flags] 2 [Guid] 2210942596 [EditorId] 2210942596 [Version] 1048832 [Id] WindowsEditor(7,RockStar) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [10288] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [10288] Host joined alternative multi-casting on [225.0.0.222:34997]...
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-21064" after 0.4 seconds.
+Library Redirect Path: Library/
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 29 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.navigation@2.0.5 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.ai.navigation)
+    com.unity.inputsystem@1.11.2 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.inputsystem)
+    com.unity.test-framework@1.4.5 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.test-framework)
+    com.unity.ext.nunit@2.0.5 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.ext.nunit)
+    com.unity.searcher@4.9.2 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.searcher)
+    com.unity.burst@1.8.18 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.burst)
+    com.unity.mathematics@1.3.2 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.mathematics)
+    com.unity.collections@2.5.1 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.collections)
+    com.unity.nuget.mono-cecil@1.11.4 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.nuget.mono-cecil)
+    com.unity.test-framework.performance@3.0.3 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.test-framework.performance)
+  Built-in packages:
+    com.unity.render-pipelines.universal@17.0.3 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.render-pipelines.universal)
+    com.unity.ugui@2.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.ugui)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.render-pipelines.core@17.0.3 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.render-pipelines.core)
+    com.unity.shadergraph@17.0.3 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.shadergraph)
+    com.unity.render-pipelines.universal-config@17.0.3 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.render-pipelines.universal-config)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.rendering.light-transport@1.0.1 (location: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Library\PackageCache\com.unity.rendering.light-transport)
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+[Subsystems] No new subsystems found in resolved package list.
+Package Manager log level set to [2]
+[Package Manager] Done registering packages in 0.60 seconds
+[Licensing::Client] Successfully resolved entitlement details
+Refreshing native plugins compatible for Editor in 0.46 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 6000.0.32f1 (b2e806cf271c)
+[Subsystems] Discovering subsystems at path C:/Users/Rock_Star/Unity/Editor/6000.0.32f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/Rock_Star/Desktop/ckp/Shuu Delivery App/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce GTX 1650 (ID=0x1f99)
+    Vendor:   NVIDIA
+    VRAM:     3935 MB
+    Driver:   32.0.16.1091
+[Licensing::Client] Successfully resolved entitlement details
+Initialize mono
+Mono path[0] = 'C:/Users/Rock_Star/Unity/Editor/6000.0.32f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Users/Rock_Star/Unity/Editor/6000.0.32f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Users/Rock_Star/Unity/Editor/6000.0.32f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56064
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Users/Rock_Star/Unity/Editor/6000.0.32f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Register platform support module: C:/Users/Rock_Star/Unity/Editor/6000.0.32f1/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+Registered in 0.005790 seconds.
+- Loaded All Assemblies, in  0.544 seconds
+Native extension for Android target not found
+Android Extension - Scanning For ADB Devices 2272 ms
+Native extension for WindowsStandalone target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  2.743 seconds
+Domain Reload Profiling: 3282ms
+	BeginReloadAssembly (188ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (1ms)
+	RebuildCommonClasses (48ms)
+	RebuildNativeTypeToScriptingClass (14ms)
+	initialDomainReloadingComplete (71ms)
+	LoadAllAssembliesAndSetupDomain (216ms)
+		LoadAssemblies (183ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (212ms)
+			TypeCache.Refresh (209ms)
+				TypeCache.ScanAssembly (191ms)
+			BuildScriptInfoCaches (0ms)
+			ResolveRequiredComponents (1ms)
+	FinalizeReload (2744ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (2695ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (2386ms)
+			SetLoadedEditorAssemblies (6ms)
+			BeforeProcessingInitializeOnLoad (66ms)
+			ProcessInitializeOnLoadAttributes (145ms)
+			ProcessInitializeOnLoadMethodAttributes (92ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[ScriptCompilation] Requested script compilation because: Assetdatabase observed changes in script compilation related files
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:80
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc - - 200 - application/grpc 47.9289ms
+Starting: C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\bee_backend.exe --dont-print-to-structured-log --ipc --defer-dag-verification --dagfile="Library/Bee/1300b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/Rock_Star/Desktop/ckp/Shuu Delivery App
+DisplayProgressbar: Compiling Scripts
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.runtime.interopservices.windowsruntime has duplicate hint path. Ignoring "C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.InteropServices.WindowsRuntime.dll" in favor of "C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\NetStandard\Extensions\2.0.0\System.Runtime.InteropServices.WindowsRuntime.dll"
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.componentmodel.composition has duplicate hint path. Ignoring "C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.ComponentModel.Composition.dll" in favor of "C:\Users\Rock_Star\Unity\Editor\6000.0.32f1\Editor\Data\NetStandard\compat\2.1.0\shims\netfx\System.ComponentModel.Composition.dll"
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Unity.Burst.Cecil, Version=0.11.4.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.burst\Unity.Burst.CodeGen\Unity.Burst.Cecil.dll
+info: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Resolved Mono.Cecil, Version=0.11.4.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e with Library\PackageCache\com.unity.nuget.mono-cecil\Mono.Cecil.dll
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/ConfigurePostProcessors'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/ConfigurePostProcessors application/grpc - - 200 - application/grpc 95.5347ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/PostProcessAssembly application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/PostProcessAssembly'
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      Processing assembly Library/Bee/artifacts/1300b0aE.dag/FoodDelivery.Tests.EditMode.dll, with 128 defines and 254 references
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running Unity.Jobs.CodeGen.JobsILPostProcessor
+info: Unity.ILPP.Runner.PostProcessingPipeline[0]
+      running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/PostProcessAssembly'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/PostProcessAssembly application/grpc - - 200 - application/grpc 23.4733ms
+ExitCode: 0 Duration: 2s383ms
+[479/604    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[600/604    1s] Csc Library/Bee/artifacts/1300b0aE.dag/FoodDelivery.Tests.EditMode.dll (+2 others)
+[601/604    0s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/FoodDelivery.Tests.EditMode.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/FoodDelivery.Tests.EditMode.dll, with 128 defines and 254 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[602/604    0s] CopyFiles Library/ScriptAssemblies/FoodDelivery.Tests.EditMode.pdb
+[603/604    0s] CopyFiles Library/ScriptAssemblies/FoodDelivery.Tests.EditMode.dll
+*** Tundra build success (2.34 seconds), 5 items updated, 604 evaluated
+AssetDatabase: script compilation time: 2.952674s
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  1.057 seconds
+Refreshing native plugins compatible for Editor in 0.56 ms, found 0 plugins.
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  3.511 seconds
+Domain Reload Profiling: 4561ms
+	BeginReloadAssembly (374ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (16ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (152ms)
+	RebuildCommonClasses (52ms)
+	RebuildNativeTypeToScriptingClass (15ms)
+	initialDomainReloadingComplete (39ms)
+	LoadAllAssembliesAndSetupDomain (569ms)
+		LoadAssemblies (510ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (208ms)
+			TypeCache.Refresh (130ms)
+				TypeCache.ScanAssembly (116ms)
+			BuildScriptInfoCaches (62ms)
+			ResolveRequiredComponents (13ms)
+	FinalizeReload (3512ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (3202ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (45ms)
+			SetLoadedEditorAssemblies (4ms)
+			BeforeProcessingInitializeOnLoad (157ms)
+			ProcessInitializeOnLoadAttributes (2832ms)
+			ProcessInitializeOnLoadMethodAttributes (154ms)
+			AfterProcessingInitializeOnLoad (10ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (12ms)
+Refreshing native plugins compatible for Editor in 0.62 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=040c453d799ded24c8565601c38aaee1): Total: 8.382 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=3938 ms
+		Asset DB Callback time: managed=276 ms, native=26 ms
+		Scripting: domain reloads=1, domain reload time=1118 ms, compile time=2955 ms, other=66 ms
+		Project Asset Count: scripts=775, non-scripts=1962
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeCustomDependenciesCallbacks: 0.002ms
+	InvokePackagesCallback: 3.717ms
+	ApplyChangesToAssetFolders: 0.357ms
+	Scan: 99.583ms
+	OnSourceAssetsModified: 0.970ms
+	CategorizeAssetsWithTransientArtifact: 27.737ms
+	ProcessAssetsWithTransientArtifactChanges: 65.170ms
+	CategorizeAssets: 50.083ms
+	ImportOutOfDateAssets: 3521.070ms (562.232ms without children)
+		CompileScripts: 2955.026ms
+		ReloadNativeAssets: 0.038ms
+		UnloadImportedAssets: 1.169ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.954ms
+		InitializingProgressBar: 0.001ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.001ms
+		OnDemandSchedulerStart: 0.650ms
+	PostProcessAllAssets: 278.314ms
+	Hotreload: 23.409ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.001ms
+	UnloadStreamsBegin: 1.798ms
+	PersistCurrentRevisions: 0.521ms
+	UnloadStreamsEnd: 0.002ms
+	GenerateScriptTypeHashes: 4.213ms
+	Untracked: 4309.499ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 1.062ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Food Delivery Simulator
+Unloading 16 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 3561 unused Assets / (5.4 MB). Loaded Objects now: 4235.
+Memory consumption went from 155.2 MB to 149.8 MB.
+Total: 13.597100 ms (FindLiveObjects: 0.845600 ms CreateObjectMapping: 0.638900 ms MarkObjects: 8.853900 ms  DeleteObjects: 3.256200 ms)
+
+[Project] Loading completed in 16.954 seconds
+	Project init time: 				13.703 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.410 seconds
+		Asset Database init time: 		0.799 seconds
+		Global illumination init time: 	0.003 seconds
+		Assemblies load time: 			3.311 seconds
+		Unity extensions init time: 	0.006 seconds
+		Asset Database refresh time: 	8.382 seconds
+	Scene opening time: 			2.359 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1798538426858,"processId":21064,"projectLoad":16.953871,"projectInit":13.7034687,"templateInit":0.0,"packageManagerInit":0.4103401,"assetDatabaseInit":0.7991639,"globalIlluminationInit":0.0025168,"assembliesLoad":3.3114787,"unityExtensionsInit":0.0062495,"assetDatabaseRefresh":8.382445,"sceneOpening":2.3586767}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1798538426858,"processId":21064,"editorVersion":"6000.0.32f1 (b2e806cf271c)","branch":"6000.0/staging","buildType":"Release","platform":"Windows"}
+Asset Pipeline Refresh (id=7710695ed57b88c4cbc672c213ec2f82): Total: 0.134 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+Running tests for ExecutionSettings with details:
+targetPlatform = 
+playerHeartbeatTimeout = 600
+filters[0] = 
+   Filter with settings:
+   testMode = EditMode
+   targetPlatform = 
+   testNames = null
+   groupNames = null
+   categoryNames = null
+   assemblyNames = null
+ignoreTests = {}
+featureFlags = null
+
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:InitializeAndExecuteRun (string[]) (at ./Library/PackageCache/com.unity.test-framework/UnityEditor.TestRunner/CommandLineTest/Executer.cs:53)
+UnityEditor.TestTools.TestRunner.CommandLineTest.TestStarter:InitializeAndExecuteRun () (at ./Library/PackageCache/com.unity.test-framework/UnityEditor.TestRunner/CommandLineTest/TestStarter.cs:64)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 53)
+
+DisplayProgressbar: Material Upgrader re-import
+Start importing Assets/Generated/Materials/HelmetWhite.mat using Guid(20c4c2b742934354cb1f3a2c7aaa4ab5) (NativeFormatImporter) -> (artifact id: '9da26566d67a794d01b9159fba7de267') in 0.0190927 seconds
+Start importing Assets/Generated/Materials/Sidewalk.mat using Guid(40147a4db30dd8a4f951960716b9cdf5) (NativeFormatImporter) -> (artifact id: '4a8240b186229d67bbf2ff91ae9640a2') in 0.0070539 seconds
+Start importing Assets/Generated/Materials/RoadLineYellow.mat using Guid(80a467387d8a02e419a94b2e2a5507df) (NativeFormatImporter) -> (artifact id: '4d9669d967ab60b45073f268e6b3fdb7') in 0.0052181 seconds
+Start importing Assets/Generated/Materials/BusWhite.mat using Guid(90d350969d72bfd409a5730eeecd550d) (NativeFormatImporter) -> (artifact id: '26896cb570a31b708e7fcbfc2af03fe7') in 0.0040711 seconds
+Start importing Assets/Generated/Materials/WallPeach.mat using Guid(c06ce455cab39f045915b845528bab2d) (NativeFormatImporter) -> (artifact id: '1f4290c24c6f29adbfd8c99796e14ecd') in 0.0039526 seconds
+Start importing Assets/Generated/Materials/TireDark.mat using Guid(f0988f607ca490741b6a8da674b63170) (NativeFormatImporter) -> (artifact id: '48e55881b114284275889d242a8c28f7') in 0.0047107 seconds
+Start importing Assets/Generated/Materials/CarWhite.mat using Guid(f05bf76e78aac04438d21bc80701ca00) (NativeFormatImporter) -> (artifact id: 'd3d013047a79b9f830abbce034cdda50') in 0.0047783 seconds
+Start importing Assets/Generated/Materials/CarGray.mat using Guid(016f5cac76bdde54b95dc2dd45cf7e3f) (NativeFormatImporter) -> (artifact id: '0689c9540a5d75ed6f9fa284b36734bd') in 0.0049888 seconds
+Start importing Assets/Generated/Materials/MetalSilver.mat using Guid(21860a030ad16904597748c2f2b8c5ec) (NativeFormatImporter) -> (artifact id: 'ce8321a90a71783c1bf0077f49de296f') in 0.0038584 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Runtime/Materials/Decal.mat using Guid(31d0dcc6f2dd4e4408d18036a2c93862) (NativeFormatImporter) -> (artifact id: '6787f3afab924fe41ddf4d980188f0a7') in 0.0047934 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Runtime/Materials/Lit.mat using Guid(31321ba15b8f8eb4c954353edc038b1d) (NativeFormatImporter) -> (artifact id: '490bad859ea7c1566ecfdde125cab576') in 0.0042562 seconds
+Start importing Assets/Generated/Materials/BenchMetal.mat using Guid(3193cde58c9f6c14d867d407bf1594a3) (NativeFormatImporter) -> (artifact id: '0e3b4560d663a6ad8a4f6996c308f7a7') in 0.0037746 seconds
+Start importing Assets/Generated/Settings/CitySky.mat using Guid(31083e3df5ac3be48b543e629e7cb39a) (NativeFormatImporter) -> (artifact id: '30ef7defaddccacf37eb75b87efe98a9') in 0.0041521 seconds
+Start importing Assets/Generated/Materials/IndicatorAmber.mat using Guid(d156470278e6c6e48a04a9d8222b6656) (NativeFormatImporter) -> (artifact id: '0618a900241fc46e56c6571bd6d5d0c8') in 0.0052894 seconds
+Start importing Assets/Generated/Materials/UmbrellaWhite.mat using Guid(f110e9b9deb3ce544bc1cdd1d56b462c) (NativeFormatImporter) -> (artifact id: '7c1d5f60abcafbf513b6f32edf8b8ba7') in 0.0052287 seconds
+Start importing Assets/Generated/Materials/Ground.mat using Guid(f1be30f1a7fe76141aa996b9a63a6d85) (NativeFormatImporter) -> (artifact id: '0df8c1fd366e42609df3cd2ca2dbe2c1') in 0.0044903 seconds
+Start importing Assets/Generated/Materials/BillboardWhite.mat using Guid(62008219780df0541985efcb9c613c56) (NativeFormatImporter) -> (artifact id: 'a78ab4e0f4f9b6d301c37e560a46cce9') in 0.0036044 seconds
+Start importing Assets/Generated/Materials/AutoGreen.mat using Guid(62fbd4698353e724ca4bcfd81d814408) (NativeFormatImporter) -> (artifact id: '06bf90c3c2635ee8054ea71927d72583') in 0.0042518 seconds
+Start importing Assets/Generated/Materials/PathStone.mat using Guid(92242c0ba24fa324a8673501fc527fce) (NativeFormatImporter) -> (artifact id: '5e92c149500ba2ff6be25f3ab98fe2a6') in 0.0037882 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Editor/SceneTemplates/Standard/Materials/Gold.mat using Guid(c2e40fa84d53ccd428f640eac126b1fb) (NativeFormatImporter) -> (artifact id: 'fa999de64fc67d65448c7171da2658b6') in 0.004 seconds
+Start importing Assets/Generated/Materials/PantsNavy.mat using Guid(c2c8787c7156cb642b25462f3bbdd8af) (NativeFormatImporter) -> (artifact id: 'b226fd9e06081d0892b054335ca01847') in 0.0040461 seconds
+Start importing Assets/Generated/Materials/AwningGreen.mat using Guid(d290b51c400f7ca42a747cbdee0c4f35) (NativeFormatImporter) -> (artifact id: '94a22aeced80586acb2772b4f16544bc') in 0.0038558 seconds
+Start importing Assets/Generated/Materials/Hedge.mat using Guid(13775b39645d79d4f9e454a1bbcd910f) (NativeFormatImporter) -> (artifact id: '9a23ace800142404c1cf525ad3ecf6a3') in 0.0041153 seconds
+Start importing Assets/Generated/Materials/MetalDark.mat using Guid(43e0b55c3b9ebb34b926e4383a873536) (NativeFormatImporter) -> (artifact id: '923f82b17084ed12a4e0b60340151285') in 0.0040973 seconds
+Start importing Assets/Generated/Materials/PlanterSoil.mat using Guid(6392ff49334717d4394ca3f75004e4b3) (NativeFormatImporter) -> (artifact id: '325fb5a9d99300efd118e99576375bdc') in 0.0030583 seconds
+Start importing Assets/Generated/Materials/SignalRed.mat using Guid(545a015c072d4f747b29835a38dea535) (NativeFormatImporter) -> (artifact id: '9f3be1935493cd8370825d8638550344') in 0.0040857 seconds
+Start importing Assets/Generated/Materials/SeatBlack.mat using Guid(54ed8816a6b503948a90bae0e41db2ca) (NativeFormatImporter) -> (artifact id: '8919862b214bf23083460d7c53470ce4') in 0.0046111 seconds
+Start importing Assets/Generated/Materials/SignBlue.mat using Guid(9455afc1fe547ab489e6e4a4f816211b) (NativeFormatImporter) -> (artifact id: '080c146304cdefc09e40bf70a587f8a4') in 0.0051331 seconds
+Start importing Assets/Generated/Materials/SignTeal.mat using Guid(9486dbd484108134583c411fc53f71c1) (NativeFormatImporter) -> (artifact id: 'e51cb6c189857740f3327fbd058d85d1') in 0.0033403 seconds
+Start importing Assets/Generated/Materials/BackpackOrange.mat using Guid(d45013f89b8878f49b2abbb29bb912b5) (NativeFormatImporter) -> (artifact id: '666533ffe4f58ccdf1afa19bbbd5936d') in 0.0042889 seconds
+Start importing Assets/Generated/Materials/SignalYellow.mat using Guid(15102dbce82c4e24eadfe18810543566) (NativeFormatImporter) -> (artifact id: 'e3e1ddd40fe5aedb30342608ff170f29') in 0.0035972 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Runtime/Materials/SpriteMask-Default.mat using Guid(15d0c3709176029428a0da2f8cecf0b5) (NativeFormatImporter) -> (artifact id: '9b9123c1145efbdb38e316f85cad951e') in 0.0038145 seconds
+Start importing Assets/Generated/Materials/AwningRed.mat using Guid(55355b4197ffa7b40849e9e1b12b00bd) (NativeFormatImporter) -> (artifact id: '243752b7bce7d688995f37823ba897cd') in 0.0046191 seconds
+Start importing Assets/Generated/Materials/TempleCream.mat using Guid(65d0f1990be03df43831e6f63f0ebf2b) (NativeFormatImporter) -> (artifact id: '8c0291b060c6fa4bd50ede85789bb0f6') in 0.0041815 seconds
+Start importing Assets/Generated/Materials/BusBlue.mat using Guid(653c66a38b81ba34aa9a3a29f8827f11) (NativeFormatImporter) -> (artifact id: '9391471afad99e67b0f226bc787a772e') in 0.0038725 seconds
+Start importing Assets/Generated/Materials/FruitGreen.mat using Guid(7576a269d186ce94eb525d4320d15d13) (NativeFormatImporter) -> (artifact id: '46934222397013705078c471a5f90017') in 0.0044879 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Runtime/Materials/SpatialMappingOcclusion.mat using Guid(b51db210fe78df745a372851b3db949e) (NativeFormatImporter) -> (artifact id: 'e725b235a682e6bf286c10ab07552b74') in 0.0045718 seconds
+Start importing Assets/Generated/Materials/SignRed.mat using Guid(c5e1edffb74679a4d972755a5b80ba5d) (NativeFormatImporter) -> (artifact id: 'f5e636c46bd0a09e91abeb8ae1f340d7') in 0.0033376 seconds
+Start importing Assets/Generated/Materials/PumpRed.mat using Guid(f5c07368ecabab04eb6136075ec46764) (NativeFormatImporter) -> (artifact id: 'd47228833e4041809a88f3edf33bca6c') in 0.0049688 seconds
+Start importing Assets/Generated/Materials/UmbrellaRed.mat using Guid(06f94da3ee2ea0540a073e0fa17da386) (NativeFormatImporter) -> (artifact id: 'fa32027d6e90aa3da1238b0cc48536c4') in 0.0040957 seconds
+Start importing Assets/Generated/Materials/CrateWood.mat using Guid(36c0d1413514da04892386758998fe8a) (NativeFormatImporter) -> (artifact id: '6058131d720b7d7044798f8ead2e9865') in 0.0078299 seconds
+Start importing Assets/Generated/Materials/WallPink.mat using Guid(56fd9be21fded7042a9903a74356c921) (NativeFormatImporter) -> (artifact id: '29ac829d6e014a21a06f908b88652347') in 0.0053036 seconds
+Start importing Assets/Generated/Materials/WallBlue.mat using Guid(76147ffe14220074da3cf2978f564cc1) (NativeFormatImporter) -> (artifact id: 'e21eed40fa124b089b0b5e016147454a') in 0.0035474 seconds
+Start importing Assets/Generated/Materials/CanopyRed.mat using Guid(7684c686853bd9448bacdf96db9546d1) (NativeFormatImporter) -> (artifact id: '1b1ed9f827709438d9cab028e1cf9738') in 0.0033073 seconds
+Start importing Assets/Generated/Materials/FoodBagTrim.mat using Guid(764b4ab4ce565794baedf625236714be) (NativeFormatImporter) -> (artifact id: 'd18cc5c67e4e53d569e10762af49b7d5') in 0.0042101 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Editor/SceneTemplates/Standard/Materials/Ground.mat using Guid(761d8e1f988ed2345a28312145c79c6e) (NativeFormatImporter) -> (artifact id: 'c717c216b9aafa5bb391fbcf747f6107') in 0.0037658 seconds
+Start importing Assets/Generated/Materials/TreeTrunk.mat using Guid(9661cf5f3f2795d499a2da243018234b) (NativeFormatImporter) -> (artifact id: 'fbf7ea6d762ce32d40274a4e98c0a93c') in 0.0035235 seconds
+Start importing Assets/Generated/Materials/JacketOrange.mat using Guid(a605a6bb057cbf34e80f9a36465dd407) (NativeFormatImporter) -> (artifact id: '122868cba8c7d39eee47ca7b18de18d0') in 0.0038331 seconds
+Start importing Assets/Generated/Materials/CanopyWhite.mat using Guid(07dd9e054771dda4eb2a2576d6972949) (NativeFormatImporter) -> (artifact id: '047c1d6e2a0b77d41ad640e542069bf6') in 0.0063038 seconds
+Start importing Assets/Generated/Materials/LeafB.mat using Guid(17bde1bbff8b6cf4086c0c277bb97d1f) (NativeFormatImporter) -> (artifact id: '60a0d9b6249bec761750da5236b877fb') in 0.005823 seconds
+Start importing Assets/Generated/Materials/GroundDirt.mat using Guid(37675a8f6da83bf41a5e6971cae3238c) (NativeFormatImporter) -> (artifact id: '8aa0a0684af70cb859d062212e71e8da') in 0.0114721 seconds
+Start importing Assets/Generated/Materials/CarRed.mat using Guid(677b15c534c165245b323dbb5c63ebfa) (NativeFormatImporter) -> (artifact id: '445c040f841c007291c8a56f6f8eee72') in 0.0053422 seconds
+Start importing Assets/Generated/Materials/Headlight.mat using Guid(87d11d27792f71d46bf815001a921bd1) (NativeFormatImporter) -> (artifact id: '2f3b89027778dc3858ee79c68ffd614f') in 0.0048594 seconds
+Start importing Assets/Generated/Materials/WallWhite.mat using Guid(8796d048f0d2bec489510151c6302b98) (NativeFormatImporter) -> (artifact id: '9fa90d21233d25dd49c92de8a58314da') in 0.0051551 seconds
+Start importing Assets/Generated/Materials/FruitOrange.mat using Guid(979e9a8534656b242a24789563d8bf75) (NativeFormatImporter) -> (artifact id: '64ee1141f772be97aa39e1592760b8e4') in 0.0072474 seconds
+Start importing Assets/Generated/Materials/AutoBlack.mat using Guid(a7543ba3cc1aef74e8c63336d7c9ab1f) (NativeFormatImporter) -> (artifact id: 'edf1329be939ccaba2d9d36032b3a55c') in 0.0070631 seconds
+Start importing Assets/Generated/Materials/GlassDark.mat using Guid(b76d6dd482c4af94183d12e64abcc344) (NativeFormatImporter) -> (artifact id: 'd0a9672539d0ea2d08403a565bbfa798') in 0.0055471 seconds
+Start importing Assets/Generated/Materials/FlowerYellow.mat using Guid(c7055d3f50275264c852aff4e49516b1) (NativeFormatImporter) -> (artifact id: '42a10a9a667eaa103c0bbfbf45564521') in 0.0207732 seconds
+Start importing Assets/Generated/Materials/SkinTan.mat using Guid(f7c01e1eb1351d54c8ee5678da5d121b) (NativeFormatImporter) -> (artifact id: 'e831f993773f5a7114cc5017c6e7726e') in 0.005035 seconds
+Start importing Assets/Generated/Materials/DoorDark.mat using Guid(485e156cf326e9743b2b866f48b9bc57) (NativeFormatImporter) -> (artifact id: '7c4e27a79fda703e0e1e03962e6059de') in 0.0034345 seconds
+Start importing Assets/Generated/Materials/PumpWhite.mat using Guid(5842ec0e47152144283df3a641690cf3) (NativeFormatImporter) -> (artifact id: '930dc316b505a81453417dd685f37257') in 0.0060877 seconds
+Start importing Assets/Generated/Materials/AsphaltDark.mat using Guid(585d589d9f06b7345939740095c1f768) (NativeFormatImporter) -> (artifact id: 'becce913eeb1114eb0b835e93887486a') in 0.005437 seconds
+Start importing Assets/Generated/Materials/JacketWhite.mat using Guid(7830acc2f6914dd40992fb0d08a8ec34) (NativeFormatImporter) -> (artifact id: '94dfc58d90b4da9ebccfb8d40a6d2a15') in 0.0062784 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Runtime/Materials/FullscreenInvertColors.mat using Guid(78a08787ca30045abb69f6f7dd878e09) (NativeFormatImporter) -> (artifact id: 'ee24d1240c4d3093a35a8ce9cd6a6123') in 0.0486311 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Runtime/Materials/SpatialMappingWireframe.mat using Guid(9875a245ac49007498213638a307faa1) (NativeFormatImporter) -> (artifact id: '40a3a03ad30c23572795ee7951b74454') in 0.0118197 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Runtime/Materials/ParticlesUnlit.mat using Guid(e823cd5b5d27c0f4b8256e7c12ee3e6d) (NativeFormatImporter) -> (artifact id: 'd15db7cada7ed83c9f17938fd311eddb') in 0.006952 seconds
+Start importing Assets/Generated/Materials/BenchWood.mat using Guid(f8e0b41e173ffde46a9be781273d6a62) (NativeFormatImporter) -> (artifact id: 'ac68c03d1f81ab177ba7a53f0ccdc6a7') in 0.0046885 seconds
+Start importing Assets/Generated/Materials/CarBlue.mat using Guid(09e1d4e700411ad4e851c86cbb5baca5) (NativeFormatImporter) -> (artifact id: '6899d4ef7d7d56ea6216261be1957922') in 0.0052572 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Runtime/Materials/TerrainLit.mat using Guid(594ea882c5a793440b60ff72d896021e) (NativeFormatImporter) -> (artifact id: '5d896c2c2947be3368f34ee9801146e3') in 0.0057539 seconds
+Start importing Assets/Generated/Materials/PumpGreen.mat using Guid(99730a780d6b7624fbb035409ed9e2d7) (NativeFormatImporter) -> (artifact id: '89703a867623c4966e5c8d3a3fe25e59') in 0.0039936 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat using Guid(a97c105638bdf8b4a8650670310a4cd3) (NativeFormatImporter) -> (artifact id: 'b2cd4e4a5173cb188e255112e4a6b285') in 0.0156106 seconds
+Start importing Assets/Generated/Materials/WallMustard.mat using Guid(b91549b2f94a38740b39043e21aa215a) (NativeFormatImporter) -> (artifact id: 'eb9c2292debafa6fb74b3291b3ca47cd') in 0.0037386 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Editor/SceneTemplates/Standard/Materials/White.mat using Guid(f96821bbefeea864b9b418af4b8615ac) (NativeFormatImporter) -> (artifact id: '74925a5bf03feab37b0c7f337fefac0c') in 0.0066131 seconds
+Start importing Assets/Generated/Materials/HelmetVisor.mat using Guid(2aff83dda1213184bbb86d1ed252e67a) (NativeFormatImporter) -> (artifact id: 'aa9ed122177f5c0c28a4650798fd4d2c') in 0.0038406 seconds
+Start importing Assets/Generated/Materials/MetalChrome.mat using Guid(5a85c53b43be0d04ea5eda2f262ebe21) (NativeFormatImporter) -> (artifact id: 'e7741f1358ccf101ae5e7458c8769310') in 0.0055329 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Runtime/Materials/SimpleLit.mat using Guid(6a1143ee683302f4aa628c052723efc1) (NativeFormatImporter) -> (artifact id: 'dc5bd9563d7d965afa53ad8ab1c7a471') in 0.0048005 seconds
+Start importing Assets/Generated/Materials/WindowGlowWarm.mat using Guid(0b4591b52d7d46240a1336e3d8aeb208) (NativeFormatImporter) -> (artifact id: '797b0b56c5b3b425661b4ac0a8c688f5') in 0.0057621 seconds
+Start importing Assets/Generated/Materials/FlagSaffron.mat using Guid(1bbf2c45c2237514d952603b34053a3d) (NativeFormatImporter) -> (artifact id: '10f311df110635312018ce3ae1cb29ab') in 0.0131083 seconds
+Start importing Assets/Generated/Materials/WallCream.mat using Guid(9b0b89ffa817bf743979c8152d41356d) (NativeFormatImporter) -> (artifact id: '2c5e4ffea183e51407af3fe8fa8c5996') in 0.0080375 seconds
+Start importing Assets/Generated/Materials/ConcreteGray.mat using Guid(cb718ed44de71f94f8b4f49b7ea6f8bb) (NativeFormatImporter) -> (artifact id: '008f2dd0b34ff335e2a3b4308633df4c') in 0.0057525 seconds
+Start importing Assets/Generated/Materials/ShoeDark.mat using Guid(dbd8ff801d2a0cb4ab84bb99c2aa4ac3) (NativeFormatImporter) -> (artifact id: 'b2a39382a1d06e6e204363145fbf9fef') in 0.0062837 seconds
+Start importing Assets/Generated/Materials/LeafA.mat using Guid(db3be84d268064c47a66195f13c54f43) (NativeFormatImporter) -> (artifact id: '01037e743527e5cdd75a4af1b8f9fc8c') in 0.0054225 seconds
+Start importing Assets/Generated/Materials/SkeletonSteel.mat using Guid(eb5da6c30d113284daa4c59df7546915) (NativeFormatImporter) -> (artifact id: '890a2fec2f35297aa5098e42414d5f50') in 0.0052742 seconds
+Start importing Assets/Generated/Materials/BrickRed.mat using Guid(fb5a4136b2c7a6b4e90df186db37a8d1) (NativeFormatImporter) -> (artifact id: '796819c088b2eee8eea4afb4d1dffd8a') in 0.0074164 seconds
+Start importing Assets/Generated/Materials/SignOrange.mat using Guid(8c6c039097fa1fe49a73acfb172ad3b0) (NativeFormatImporter) -> (artifact id: 'cda0e37ccd19cae86bd784bb1b6cea6d') in 0.0093312 seconds
+Start importing Assets/Generated/Materials/FlowerPink.mat using Guid(9c0aeda9a7e81454facbbef05c44d30c) (NativeFormatImporter) -> (artifact id: '9552585f46866b041ec0e0cd3b445696') in 0.0067651 seconds
+Start importing Assets/Generated/Materials/SignYellow.mat using Guid(bc48ffdb3dd817b42ac0306f4500a9af) (NativeFormatImporter) -> (artifact id: '7ed5deac9921c6318ca51118c74924ad') in 0.0057775 seconds
+Start importing Assets/Generated/Materials/WindowFrame.mat using Guid(ec5d23fc5964be44c834a8ca80773f80) (NativeFormatImporter) -> (artifact id: '6cfd5284a6eab542f6fc08c49d4937dd') in 0.0053229 seconds
+Start importing Assets/Generated/Materials/RoofSlab.mat using Guid(fcce4036e26f7ea43b168fd352f3dc9c) (NativeFormatImporter) -> (artifact id: 'f1c86f01bce20aa108a98daa42965665') in 0.0043562 seconds
+Start importing Assets/Generated/Materials/SignGreen.mat using Guid(3d53b5065baeacd46bf30d1bce34e7ae) (NativeFormatImporter) -> (artifact id: '24588e05a0da945d1a0a65e7f6577c3d') in 0.0037169 seconds
+Start importing Assets/Generated/Materials/AutoYellow.mat using Guid(6d1fb18ba4525de48bb3783bc59c467b) (NativeFormatImporter) -> (artifact id: 'd3d5cc0015ce3ba2e97a68123c5e729d') in 0.0044501 seconds
+Start importing Assets/Generated/Materials/Taillight.mat using Guid(8d00813570dfbff48aa288b72a9e6132) (NativeFormatImporter) -> (artifact id: '3f5ac7fcbfd7641a372f603c47854013') in 0.0117671 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat using Guid(9dfc825aed78fcd4ba02077103263b40) (NativeFormatImporter) -> (artifact id: '3535407266e63a704ebed07394e8e29d') in 0.0044938 seconds
+Start importing Assets/Generated/Materials/PlasticDark.mat using Guid(adc7dc029368e7c4f85819674254a859) (NativeFormatImporter) -> (artifact id: '58f2f448895709a4ef89439e48a10241') in 0.003685 seconds
+Start importing Assets/Generated/Materials/ScooterTeal.mat using Guid(bd48aeedc00e1bf469e49ae7df9297fe) (NativeFormatImporter) -> (artifact id: 'a7e07a3e1728ac6f938a6af765999391') in 0.0045963 seconds
+Start importing Assets/Generated/Materials/ScooterRed.mat using Guid(dd59d44bd93cbfc43917592802ec9873) (NativeFormatImporter) -> (artifact id: '79b8dcbbf60fda098bc788963a744001') in 0.004161 seconds
+Start importing Assets/Generated/Materials/DoorWood.mat using Guid(edd977a288a622841a06b2ed887cc572) (NativeFormatImporter) -> (artifact id: 'cf8d65e9911e9a93bb347f892cc0a1d3') in 0.005832 seconds
+Start importing Assets/Generated/Materials/ShrineRed.mat using Guid(fdaa86916f7a8ad44b8d924b404749df) (NativeFormatImporter) -> (artifact id: '1d500cffcbcd9c1e02ae1b395ca7bbdb') in 0.0037753 seconds
+Start importing Assets/Generated/Materials/SignalBody.mat using Guid(5eb574943854f8448b8c3bdbd540291e) (NativeFormatImporter) -> (artifact id: '2d190c4696dc0ee17563b16b09c33b62') in 0.0092414 seconds
+Start importing Assets/Generated/Materials/RoadLineWhite.mat using Guid(5e292c1cd8638fc4b864fdb9bcc1f402) (NativeFormatImporter) -> (artifact id: 'a17ddc78695b2f3e4265cf95c7e61988') in 0.0080171 seconds
+Start importing Assets/Generated/Materials/TempleGold.mat using Guid(7e51fcb90fdd9214091928cda1552381) (NativeFormatImporter) -> (artifact id: '7f4fdc1cfd5c7a1530d15f1964a8ed82') in 0.0053447 seconds
+Start importing Assets/Generated/Materials/WindowGlass.mat using Guid(7e7a62cedcea7324e8f24cd2946c5045) (NativeFormatImporter) -> (artifact id: 'dd068e142edfe9a83a491759793624d6') in 0.003541 seconds
+Start importing Assets/Generated/Materials/SignWhite.mat using Guid(ce1ea428b732e7a4e8a7b0965885e847) (NativeFormatImporter) -> (artifact id: '92734bfe738a5c0f6b5785e79a7bb5ff') in 0.0058313 seconds
+Start importing Assets/Generated/Materials/WallTeal.mat using Guid(deeef1099cb3acd41997af56085e517c) (NativeFormatImporter) -> (artifact id: '01ba4e03aa1bdedfe24674aa86b6c66d') in 0.0042401 seconds
+Start importing Assets/Generated/Materials/MetalPole.mat using Guid(ee5bf138fb8ca774d837da318f74c172) (NativeFormatImporter) -> (artifact id: '434d0dd8b9b6207f3fdbe37ed1fafef7') in 0.0041052 seconds
+Start importing Assets/Generated/Materials/SignalGreen.mat using Guid(1f40376db6b62654783316b0b69ff1ff) (NativeFormatImporter) -> (artifact id: '0146854845addc76c2ae49b20ee760eb') in 0.0043673 seconds
+Start importing Assets/Generated/Materials/Asphalt.mat using Guid(1fbe5cf8d0cfa2d4989ad70876e4698d) (NativeFormatImporter) -> (artifact id: 'e5c6e7693063bf026ee41093d3537aee') in 0.0053691 seconds
+Start importing Assets/Generated/Materials/WaterBlue.mat using Guid(3f115fe3a2c9ab6438fabdd36ebadc4c) (NativeFormatImporter) -> (artifact id: '870248d2005596463b762becd4b61d38') in 0.0054926 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Editor/SceneTemplates/Standard/Materials/Black.mat using Guid(4f1ef37ae953c484bbc5d5e4049147e5) (NativeFormatImporter) -> (artifact id: '0bf38cfb20ac5b59bd6ac1bb093b70aa') in 0.0055484 seconds
+Start importing Assets/Generated/Materials/Curb.mat using Guid(6f64bcc498c5c1c43bae0981d2c067e8) (NativeFormatImporter) -> (artifact id: '805678056b01a7f929252a4d78c89e7e') in 0.0040903 seconds
+Start importing Assets/Generated/Materials/AwningWhite.mat using Guid(8fcbf7fa9ee78394091c869716be002c) (NativeFormatImporter) -> (artifact id: '837396512ed214cea02ec579b42ddd05') in 0.0039827 seconds
+Start importing Assets/Generated/Materials/LampGlow.mat using Guid(9f4785b375135634391d48cf759ccde2) (NativeFormatImporter) -> (artifact id: '277fe2acdcbb6b9165def0e8cdcb93b5') in 0.0043966 seconds
+Start importing Assets/Generated/Materials/Parapet.mat using Guid(af28d1f6918794644acb8778f65701a5) (NativeFormatImporter) -> (artifact id: 'b51b77131093edd0602ee6eec5f8bb1f') in 0.0047581 seconds
+Start importing Assets/Generated/Materials/HubSilver.mat using Guid(bf281ccfeba84eb43b02f333e4a7e985) (NativeFormatImporter) -> (artifact id: 'f769e3110fa10e0e9cc6b88e4b8cc96b') in 0.0114293 seconds
+Start importing Assets/Generated/Materials/WallLavender.mat using Guid(dffca9a7fb742a347a065358e650b9af) (NativeFormatImporter) -> (artifact id: '24c5f5dac6c6cc388ce08140d939a2b1') in 0.0042507 seconds
+Start importing Packages/com.unity.searcher/Editor/Resources/FlatSkin/Font/Roboto-Black.ttf using Guid(1062c701058745940ae5dca6219c64c8) (TrueTypeFontImporter) -> (artifact id: 'e25153b4dec3d3d4d9a68f154cd30934') in 0.0109723 seconds
+Start importing Packages/com.unity.searcher/Editor/Resources/FlatSkin/Font/Roboto-Regular.ttf using Guid(30dc370b164eefc43b95744fc796dad0) (TrueTypeFontImporter) -> (artifact id: 'a39f9eceb8807aac7162770ce24e393f') in 0.0083996 seconds
+Start importing Packages/com.unity.searcher/Editor/Resources/FlatSkin/Font/Roboto-ThinItalic.ttf using Guid(b2ea3b3f1765e544b9eb5bd1a93a91ce) (TrueTypeFontImporter) -> (artifact id: '7c6070ee5f34cae693ec06c31a18e067') in 0.0065665 seconds
+Start importing Packages/com.unity.render-pipelines.core/Runtime/Debugging/Prefabs/Fonts/PerfectDOSVGA437.ttf using Guid(74a5091d8707f334b9a5c31ef71a64ba) (TrueTypeFontImporter) -> (artifact id: '31e513644c05dc3669e649e18995efd1') in 0.0063338 seconds
+Start importing Packages/com.unity.searcher/Editor/Resources/FlatSkin/Font/Roboto-Medium.ttf using Guid(a51a3aebb43ac044989270407476b208) (TrueTypeFontImporter) -> (artifact id: '1d31b850f76be17fcddf264adecae947') in 0.0067983 seconds
+Start importing Packages/com.unity.searcher/Editor/Resources/FlatSkin/Font/Roboto-Bold.ttf using Guid(3750c318f40cab44a97d3a81beaefeb3) (TrueTypeFontImporter) -> (artifact id: '29ee3dcf06ed4c0221d41f52e7a458d6') in 0.0068207 seconds
+Start importing Packages/com.unity.searcher/Editor/Resources/FlatSkin/Font/Roboto-Italic.ttf using Guid(c839255fc8f6b4b4d90bf8c1af9f9bd1) (TrueTypeFontImporter) -> (artifact id: 'd7f413189f45741e5ca2cbdecd2e9f5c') in 0.0086185 seconds
+Start importing Packages/com.unity.searcher/Editor/Resources/FlatSkin/Font/Roboto-Thin.ttf using Guid(19a9abb883540be48b75b951a927ae03) (TrueTypeFontImporter) -> (artifact id: 'b78b47ca703f07d51975023cb4dc497d') in 0.0078492 seconds
+Start importing Packages/com.unity.searcher/Editor/Resources/FlatSkin/Font/Roboto-MediumItalic.ttf using Guid(d93c1bc57fdf1ac4dad1bf04fac05464) (TrueTypeFontImporter) -> (artifact id: '28763095e889b20d1b0c740fb4785255') in 0.0064428 seconds
+Start importing Packages/com.unity.searcher/Editor/Resources/FlatSkin/Font/Roboto-BlackItalic.ttf using Guid(f95147a9bab9fe649b8070170fa7ebd2) (TrueTypeFontImporter) -> (artifact id: '5f24d8b335bafa3db079dc824251b096') in 0.0059736 seconds
+Start importing Packages/com.unity.searcher/Editor/Resources/FlatSkin/Font/Roboto-Light.ttf using Guid(2a29e27936eb547458f646f71125b264) (TrueTypeFontImporter) -> (artifact id: 'e47018fc70a84603663f07850b554f43') in 0.0073225 seconds
+Start importing Packages/com.unity.searcher/Editor/Resources/FlatSkin/Font/Roboto-LightItalic.ttf using Guid(5e63515167650a541b309ba3bfd4db3d) (TrueTypeFontImporter) -> (artifact id: '93e7558044d2ac6be26a728a9a23dc60') in 0.0142501 seconds
+Start importing Packages/com.unity.searcher/Editor/Resources/FlatSkin/Font/Roboto-BoldItalic.ttf using Guid(dfb97a9307a577a41bcacba34b9a7e32) (TrueTypeFontImporter) -> (artifact id: 'cc18f82ee5c9d54047cc2212afd3e660') in 0.0325033 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Runtime/Materials/ArnoldStandardSurface/ArnoldStandardSurfaceTransparent.shadergraph using Guid(30fa68ce467463643a86b839ca0eb195) (ScriptedImporter) -> (artifact id: '9d1eedadbf971170b08180eeca7a1625') in 0.7554615 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Shaders/AutodeskInteractive/AutodeskInteractiveMasked.shadergraph using Guid(80aa867ac363ac043847b06ad71604cd) (ScriptedImporter) -> (artifact id: '536bbb109ee286e512af8483c4175e80') in 0.2282291 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Shaders/2D/VFXSpriteLit.shadergraph using Guid(24a73dccd7b6fad4798be282f96a21f4) (ScriptedImporter) -> (artifact id: 'aaf8e5e8aa8ed1633da867e432e0e9e2') in 0.1490593 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Runtime/Materials/PhysicalMaterial3DsMax/PhysicalMaterial3DsMax.shadergraph using Guid(44245ab89240f51459a5077d7145c452) (ScriptedImporter) -> (artifact id: '8c1e0ac7197927850902ada7b77c65ed') in 0.290517 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Runtime/Materials/ArnoldStandardSurface/ArnoldStandardSurface.shadergraph using Guid(3739e562a03fc0b4982d8aa66cc50865) (ScriptedImporter) -> (artifact id: '3e84e772297df7f0cd5a70dfa7c48acd') in 0.250626 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Shaders/2D/VFXSpriteUnlit.shadergraph using Guid(d7288f66e4fb0634c9afef98c31b722a) (ScriptedImporter) -> (artifact id: '07e80eca8e4386cc0bd631b791e6377a') in 0.1610209 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Shaders/Nature/SpeedTree8_PBRLit.shadergraph using Guid(9920c1f1781549a46ba081a2a15a16ec) (ScriptedImporter) -> (artifact id: '024291329cd69f1e4b3984bfa87b4870') in 1.5388417 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Runtime/Materials/PhysicalMaterial3DsMax/PhysicalMaterial3DsMaxTransparent.shadergraph using Guid(1a207e3bee00db44b940e6f362a8e148) (ScriptedImporter) -> (artifact id: '6376af054473d0dbec0f772fdac95cf6') in 0.2054547 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Shaders/Decal.shadergraph using Guid(9b4e681081e2b4c469111bb649e2f7ee) (ScriptedImporter) -> (artifact id: '1f0e545591889a068533bded0e91c3d2') in 0.1734218 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Shaders/Nature/SpeedTree9_URP.shadergraph using Guid(cbd3e1cc4ae141c42a30e33b4d666a61) (ScriptedImporter) -> (artifact id: '46cbf685582ce524f9e912a0a73db1cd') in 1.4119256 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Shaders/FullscreenInvertColors.shadergraph using Guid(fb6390f650ca44a5ba3246d8dda47927) (ScriptedImporter) -> (artifact id: '66823f3991d4d1173bf4095fc5fa9443') in 0.1008029 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Shaders/AutodeskInteractive/AutodeskInteractiveTransparent.shadergraph using Guid(5c81372d981403744adbdda4433c9c11) (ScriptedImporter) -> (artifact id: 'b90c7de8b6963ddf63731fca6430796d') in 0.2544066 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Shaders/AutodeskInteractive/AutodeskInteractive.shadergraph using Guid(0e9d5a909a1f7e84882a534d0d11e49f) (ScriptedImporter) -> (artifact id: '17a276e08809adea470d3aee6ef62e57') in 0.2031711 seconds
+Refreshing native plugins compatible for Editor in 0.76 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=c2982c96587264e4cb83b7816333b42c): Total: 7.061 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	Summary:
+		Imports: total=141 (actual=141, local cache=0, cache server=0)
+		Asset DB Process Time: managed=40 ms, native=6735 ms
+		Asset DB Callback time: managed=139 ms, native=145 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=775, non-scripts=1962
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 168
+	InvokeCustomDependenciesCallbacks: 0.001ms
+	InvokePackagesCallback: 0.000ms
+	ApplyChangesToAssetFolders: 0.070ms
+	Scan: 32.042ms
+	OnSourceAssetsModified: 0.001ms
+	CategorizeAssetsWithTransientArtifact: 0.122ms
+	ProcessAssetsWithTransientArtifactChanges: 0.116ms
+	CategorizeAssets: 3.302ms
+	ImportOutOfDateAssets: 6735.189ms (-11.843ms without children)
+		ImportManagerImport: 6731.292ms (106.548ms without children)
+			ImportInProcess: 6621.188ms
+			UpdateCategorizedAssets: 3.555ms
+		ReloadNativeAssets: 0.044ms
+		UnloadImportedAssets: 1.607ms
+		ReloadImportedAssets: 12.432ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.966ms
+		InitializingProgressBar: 0.010ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.001ms
+		OnDemandSchedulerStart: 0.681ms
+	PostProcessAllAssets: 283.261ms
+	Hotreload: 1.671ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.143ms
+	UnloadStreamsBegin: 0.002ms
+	PersistCurrentRevisions: 0.155ms
+	UnloadStreamsEnd: 0.179ms
+	Untracked: 5.036ms
+
+[UnityConnectServicesConfig] config is NOT valid, switching to default
+Created GICache directory at C:/Users/Rock_Star/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.040s, timestamps: [16.980 - 17.021]
+Unloading 271 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 413 unused Assets / (4.1 MB). Loaded Objects now: 4282.
+Memory consumption went from 241.3 MB to 237.3 MB.
+Total: 15.401200 ms (FindLiveObjects: 0.415700 ms CreateObjectMapping: 0.282900 ms MarkObjects: 12.365000 ms  DeleteObjects: 2.334500 ms)
+
+Executing IPrebuildSetup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<ExecuteMethods>d__8<UnityEngine.TestTools.IPrebuildSetup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:51)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<Execute>d__7<UnityEngine.TestTools.IPrebuildSetup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:35)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:173)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at ./Library/PackageCache/com.unity.test-framework/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:108)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs Line: 51)
+
+Saving results to: C:/Users/Rock_Star/AppData/LocalLow/Shuu Games/Food Delivery Simulator\TestResults.xml
+Saving results to: C:\Users\Rock_Star\Desktop\ckp\Shuu Delivery App\Builds\editmode-results-v3.xml
+Executing IPostBuildCleanup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<ExecuteMethods>d__8<UnityEngine.TestTools.IPostBuildCleanup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:51)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<Execute>d__7<UnityEngine.TestTools.IPostBuildCleanup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:35)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:173)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at ./Library/PackageCache/com.unity.test-framework/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:108)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs Line: 51)
+
+Asset Pipeline Refresh (id=722cf14acf3d1c5478ffb6cdd88e3306): Total: 0.011 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4282.
+Memory consumption went from 225.9 MB to 225.9 MB.
+Total: 13.778100 ms (FindLiveObjects: 0.523000 ms CreateObjectMapping: 0.553600 ms MarkObjects: 12.675700 ms  DeleteObjects: 0.023900 ms)
+
+DisplayProgressbar: Undo
+Test run completed. Exiting with code 0 (Ok). Run completed.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitApplication (UnityEditor.TestTools.TestRunner.CommandLineTest.Executer/ReturnCodes,string) (at ./Library/PackageCache/com.unity.test-framework/UnityEditor.TestRunner/CommandLineTest/Executer.cs:81)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitIfRunIsCompleted () (at ./Library/PackageCache/com.unity.test-framework/UnityEditor.TestRunner/CommandLineTest/Executer.cs:74)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 81)
+
+Killing ADB server in 0.0723696 seconds.
+[Physics::Module] Cleanup current backned.
+[Physics::Module] Id: 0xf2b8ea05
+[Licensing::IpcConnector] License Notification channel disconnected successfully.
+[Licensing::IpcConnector] License Client channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+abort_threads: Failed aborting id: 0000000000003254, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000004FE8, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000003254, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000004FE8, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 3716
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1798538436224,"processId":21064,"allocatedMemory":16029400,"memoryLabels":[{"Default":14269},{"Permanent":15356},{"NewDelete":84273},{"Thread":4230344},{"Manager":20986},{"VertexData":8},{"Geometry":816},{"Texture":160},{"Shader":78791},{"Material":24},{"GfxDevice":55392},{"Animation":328},{"Audio":4040},{"Font":1782565},{"FreeType":50028},{"FontEngine":256},{"Physics":929},{"Serialization":968},{"Input":14816},{"JobScheduler":33024},{"TextLib":32},{"Mono":32},{"ScriptingNativeRuntime":155060},{"BaseObject":1619920},{"Resource":1304},{"Renderer":2928},{"Transform":4646},{"File":1016},{"WebCam":752},{"Culling":32},{"Terrain":11394},{"Wind":24},{"STL":40},{"String":9804},{"DynamicArray":95050},{"HashMap":79317},{"Utility":2661214},{"Curl":48},{"PoolAlloc":1864},{"AI":104},{"TypeTree":5005},{"ScriptManager":512},{"RuntimeInitializeOnLoadManager":64},{"SpriteAtlas":112},{"GI":7888},{"Director":8240},{"WebRequest":808},{"VR":45961},{"SceneManager":496},{"Video":64},{"LazyScriptCache":32},{"NativeArray":8},{"Camera":17},{"Secure":1},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":256},{"Hierarchy":272},{"Gui":80},{"EditorUtility":48201},{"VersionControl":4},{"Undo":912},{"AssetDatabase":4486053},{"EditorGi":328},{"UnityConnect":24208},{"Upm":1996},{"DrivenProperties":72},{"LocalIPC":268},{"ProfilerEditor":9738},{"CoreBusinessMetrics":3626},{"Licensing":3512},{"AssetReference":32},{"IPCStream":32}]}
