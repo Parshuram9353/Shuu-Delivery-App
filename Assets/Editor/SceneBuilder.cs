@@ -1,0 +1,198 @@
+using System.IO;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using FoodDelivery.Audio;
+using FoodDelivery.Core;
+using FoodDelivery.Garage;
+using FoodDelivery.Missions;
+using FoodDelivery.Player;
+using FoodDelivery.UI;
+using FoodDelivery.Vehicle;
+using FoodDelivery.World;
+
+namespace FoodDelivery.Editor
+{
+    /// <summary>
+    /// Creates Assets/Scenes/Game.unity: lighting, city, scooter + rider, camera,
+    /// managers, HUD and EventSystem - all cross-referenced and ready to Play.
+    /// </summary>
+    public static class SceneBuilder
+    {
+        public const string ScenePath = "Assets/Scenes/Game.unity";
+
+        public static void BuildScene()
+        {
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+            // ---- Lighting & atmosphere ----
+            var sunGo = new GameObject("Sun");
+            var sun = sunGo.AddComponent<Light>();
+            sun.type = LightType.Directional;
+            sun.intensity = 1.15f;
+            sun.color = new Color(1f, 0.96f, 0.88f);
+            sun.shadows = LightShadows.Soft;
+            sun.shadowStrength = 0.85f;
+            sunGo.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = new Color(0.55f, 0.65f, 0.8f);
+            RenderSettings.ambientEquatorColor = new Color(0.6f, 0.6f, 0.55f);
+            RenderSettings.ambientGroundColor = new Color(0.35f, 0.32f, 0.28f);
+            RenderSettings.ambientIntensity = 1.1f;
+            RenderSettings.fog = true;
+            RenderSettings.fogColor = new Color(0.75f, 0.82f, 0.9f);
+            RenderSettings.fogMode = FogMode.ExponentialSquared;
+            RenderSettings.fogDensity = 0.0045f;
+            RenderSettings.skybox = AssetDatabase.GetBuiltinExtraResource<Material>("Default-Skybox.mat");
+
+            // ---- City ----
+            var city = new GameObject("City");
+            var registry = CityBuilder.Build(city.transform);
+
+            // ---- Scooter & rider ----
+            var scooterPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(ModelFactory.PrefabFolder + "/Scooter.prefab");
+            var riderPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(ModelFactory.PrefabFolder + "/Rider.prefab");
+            if (scooterPrefab == null || riderPrefab == null)
+                throw new System.Exception("Scooter/Rider prefabs missing. Run setup again.");
+
+            var bikeGo = (GameObject)PrefabUtility.InstantiatePrefab(scooterPrefab);
+            bikeGo.name = "Scooter";
+            bikeGo.transform.SetPositionAndRotation(registry.spawnPoint.position, registry.spawnPoint.rotation);
+            var bike = bikeGo.GetComponent<MotorcycleController>();
+            bike.groundMask = (1 << 8) | (1 << 0);
+            bike.steerSpeed = 10f;
+            bike.maxYawTorque = 680f;
+            bike.forkSteerDegrees = 36f;
+
+            var riderGo = (GameObject)PrefabUtility.InstantiatePrefab(riderPrefab);
+            riderGo.name = "Rider";
+            riderGo.transform.SetPositionAndRotation(registry.spawnPoint.position, registry.spawnPoint.rotation);
+
+            // ---- Camera ----
+            var camGo = new GameObject("MainCamera");
+            camGo.tag = "MainCamera";
+            var cam = camGo.AddComponent<UnityEngine.Camera>();
+            cam.nearClipPlane = 0.1f;
+            cam.farClipPlane = 420f;
+            cam.fieldOfView = 60f;
+            cam.clearFlags = CameraClearFlags.Skybox;
+            cam.allowHDR = false;
+            cam.allowMSAA = true;
+            camGo.AddComponent<AudioListener>();
+            var camCtrl = camGo.AddComponent<CameraController>();
+            camCtrl.obstacleMask = 1 << 8;
+            camCtrl.target = bikeGo.transform;
+            camGo.transform.position = registry.spawnPoint.position - registry.spawnPoint.forward * 6f + Vector3.up * 2.5f;
+            camGo.transform.LookAt(registry.spawnPoint.position + Vector3.up * 1f);
+
+            // ---- Managers ----
+            var managers = new GameObject("Managers");
+            managers.AddComponent<InputReader>();
+            managers.AddComponent<SaveManager>();
+            managers.AddComponent<PerformanceManager>();
+            var economy = managers.AddComponent<EconomyManager>();
+            var gm = managers.AddComponent<GameManager>();
+            gm.bike = bike;
+            gm.player = riderGo.GetComponent<PlayerController>();
+            gm.riderAnimator = riderGo.GetComponent<RiderAnimator>();
+            gm.riderRoot = riderGo.transform;
+            gm.cameraController = camCtrl;
+            gm.spawnPoint = registry.spawnPoint;
+            gm.districtName = registry.districtName;
+
+            // ---- Milestone 2-6 managers ----
+            var missions = managers.AddComponent<MissionManager>();
+            missions.registry = registry;
+            missions.bike = bike;
+            missions.riderAnimator = riderGo.GetComponent<RiderAnimator>();
+            missions.gameManager = gm;
+            gm.missions = missions;
+
+            var garageShop = managers.AddComponent<GarageManager>();
+            garageShop.bike = bike;
+            garageShop.riderAnimator = riderGo.GetComponent<RiderAnimator>();
+            garageShop.registry = registry;
+            garageShop.gameManager = gm;
+            garageShop.displayBikes = BuildGarageDisplays(registry);
+            gm.garageShop = garageShop;
+
+            var trafficGo = new GameObject("Traffic");
+            trafficGo.transform.SetParent(managers.transform, false);
+            trafficGo.AddComponent<TrafficManager>();
+
+            var pedsGo = new GameObject("Pedestrians");
+            pedsGo.transform.SetParent(managers.transform, false);
+            pedsGo.AddComponent<PedestrianManager>();
+
+            var missionHudGo = new GameObject("MissionHUD");
+            missionHudGo.AddComponent<FoodDelivery.UI.MissionHUD>();
+            var minimapGo = new GameObject("Minimap");
+            minimapGo.AddComponent<FoodDelivery.UI.Minimap>();
+
+            // Level-up gate refresh is wired by GarageManager.Start, so nothing extra here.
+
+            // ---- UI ----
+            var ui = UIBuilder.Build(bike);
+            gm.pauseMenu = ui.pause;
+
+            // ---- EventSystem (Input System UI module) ----
+            var es = new GameObject("EventSystem");
+            es.AddComponent<EventSystem>();
+            var module = es.AddComponent<InputSystemUIInputModule>();
+            module.AssignDefaultActions();
+
+            // ---- Save ----
+            Directory.CreateDirectory("Assets/Scenes");
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+            AssetDatabase.SaveAssets();
+            Debug.Log("Food Delivery: Game.unity created and added to Build Settings.");
+        }
+
+        /// <summary>
+        /// Three display scooters parked in the Shuu Garage bay (one per shop bike),
+        /// recoloured per model, physics stripped so they are pure showroom props.
+        /// </summary>
+        static Transform[] BuildGarageDisplays(CityRegistry registry)
+        {
+            var scooterPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(ModelFactory.PrefabFolder + "/Scooter.prefab");
+            if (scooterPrefab == null || registry == null || registry.garage == null) return new Transform[0];
+
+            Color[] colors =
+            {
+                new Color(0.2f, 0.7f, 0.7f), new Color(0.9f, 0.2f, 0.15f), new Color(0.15f, 0.2f, 0.45f)
+            };
+            var displays = new System.Collections.Generic.List<Transform>();
+            for (int i = 0; i < colors.Length; i++)
+            {
+                var go = (GameObject)PrefabUtility.InstantiatePrefab(scooterPrefab);
+                go.name = "GarageDisplay_" + i;
+                // Order matters: VehicleAudio requires MotorcycleController, so it goes first.
+                Object.DestroyImmediate(go.GetComponent<VehicleAudio>());
+                Object.DestroyImmediate(go.GetComponent<MotorcycleController>());
+                Object.DestroyImmediate(go.GetComponent<Rigidbody>());
+                Object.DestroyImmediate(go.GetComponent<BoxCollider>());
+
+                Vector3 local = new Vector3(-3.2f + i * 3.2f, 0f, 8.4f);
+                go.transform.SetParent(registry.garage, false);
+                go.transform.localPosition = local;
+                go.transform.localRotation = Quaternion.Euler(0f, 90f, 0f);
+
+                foreach (var r in go.GetComponentsInChildren<MeshRenderer>())
+                {
+                    if (r.sharedMaterial == null || !r.sharedMaterial.name.Contains("Scooter")) continue;
+                    var mat = Object.Instantiate(r.sharedMaterial);
+                    mat.name = "GarageDisplayBody" + i;
+                    if (mat.HasProperty("_BaseColor")) mat.SetColor("_BaseColor", colors[i]);
+                    if (mat.HasProperty("_Color")) mat.SetColor("_Color", colors[i]);
+                    r.sharedMaterial = mat;
+                }
+                displays.Add(go.transform);
+            }
+            return displays.ToArray();
+        }
+    }
+}

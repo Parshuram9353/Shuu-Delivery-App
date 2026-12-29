@@ -1,0 +1,155 @@
+using UnityEngine;
+
+namespace FoodDelivery.Audio
+{
+    /// <summary>
+    /// Synthesizes small audio clips at runtime (engine loop, horn, UI click, impact
+    /// thud) so the game ships with zero binary audio assets and works fully offline.
+    /// </summary>
+    public static class ProceduralAudio
+    {
+        const int Rate = 22050;
+        static AudioClip engineLoop;
+        static AudioClip horn;
+        static AudioClip click;
+        static AudioClip thud;
+        static AudioClip orderChime;
+        static AudioClip successChime;
+        static AudioClip pickupBlip;
+        static AudioClip failBlip;
+
+        public static AudioClip OrderChime => orderChime != null ? orderChime : orderChime = BuildChime(new[] { 660f, 880f }, 0.09f, 0.5f);
+        public static AudioClip SuccessChime => successChime != null ? successChime : successChime = BuildChime(new[] { 523f, 659f, 784f, 1046f }, 0.11f, 0.55f);
+        public static AudioClip PickupBlip => pickupBlip != null ? pickupBlip : pickupBlip = BuildChime(new[] { 740f, 988f }, 0.06f, 0.3f);
+        public static AudioClip FailBlip => failBlip != null ? failBlip : failBlip = BuildChime(new[] { 320f, 220f }, 0.14f, 0.4f);
+
+        static AudioClip BuildChime(float[] freqs, float noteLength, float volume)
+        {
+            int total = (int)(Rate * noteLength * freqs.Length);
+            var data = new float[total];
+            int written = 0;
+            foreach (float f in freqs)
+            {
+                int n = (int)(Rate * noteLength);
+                for (int i = 0; i < n && written + i < total; i++)
+                {
+                    float t = (float)i / Rate;
+                    float env = Mathf.Exp(-t * 9f) * Mathf.Min(1f, t / 0.004f);
+                    data[written + i] += Mathf.Sin(2f * Mathf.PI * f * t) * volume * env;
+                }
+                written += (int)(Rate * noteLength * 0.7f);
+            }
+            var clip = AudioClip.Create("Chime" + freqs[0], total, 1, Rate, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        public static AudioClip EngineLoop
+        {
+            get
+            {
+                if (engineLoop == null) engineLoop = BuildEngineLoop();
+                return engineLoop;
+            }
+        }
+
+        public static AudioClip Horn
+        {
+            get
+            {
+                if (horn == null) horn = BuildHorn();
+                return horn;
+            }
+        }
+
+        public static AudioClip Click
+        {
+            get
+            {
+                if (click == null) click = BuildClick();
+                return click;
+            }
+        }
+
+        public static AudioClip Thud
+        {
+            get
+            {
+                if (thud == null) thud = BuildThud();
+                return thud;
+            }
+        }
+
+        static AudioClip BuildEngineLoop()
+        {
+            // 2 seconds at 55 Hz fundamental = 110 whole cycles -> seamless loop.
+            int samples = Rate * 2;
+            var data = new float[samples];
+            var rng = new System.Random(1234);
+            for (int i = 0; i < samples; i++)
+            {
+                float t = (float)i / Rate;
+                float phase = 2f * Mathf.PI * 55f * t;
+                float v = 0f;
+                for (int h = 1; h <= 6; h++)
+                    v += Mathf.Sin(phase * h) / h;
+                v *= 0.45f;
+                v += ((float)rng.NextDouble() * 2f - 1f) * 0.03f;
+                data[i] = Mathf.Clamp(v, -1f, 1f);
+            }
+            var clip = AudioClip.Create("EngineLoop", samples, 1, Rate, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        static AudioClip BuildHorn()
+        {
+            int samples = (int)(Rate * 0.5f);
+            var data = new float[samples];
+            for (int i = 0; i < samples; i++)
+            {
+                float t = (float)i / Rate;
+                float env = Mathf.Min(1f, t / 0.01f) * Mathf.Clamp01((0.5f - t) / 0.08f);
+                float a = Mathf.Sign(Mathf.Sin(2f * Mathf.PI * 420f * t));
+                float b = Mathf.Sign(Mathf.Sin(2f * Mathf.PI * 523f * t));
+                data[i] = (a * 0.22f + b * 0.18f) * env;
+            }
+            var clip = AudioClip.Create("Horn", samples, 1, Rate, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        static AudioClip BuildClick()
+        {
+            int samples = (int)(Rate * 0.06f);
+            var data = new float[samples];
+            for (int i = 0; i < samples; i++)
+            {
+                float t = (float)i / Rate;
+                float env = Mathf.Exp(-t * 60f);
+                data[i] = Mathf.Sin(2f * Mathf.PI * 900f * t) * 0.35f * env;
+            }
+            var clip = AudioClip.Create("UIClick", samples, 1, Rate, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        static AudioClip BuildThud()
+        {
+            int samples = (int)(Rate * 0.2f);
+            var data = new float[samples];
+            var rng = new System.Random(77);
+            float brown = 0f;
+            for (int i = 0; i < samples; i++)
+            {
+                float t = (float)i / Rate;
+                brown += ((float)rng.NextDouble() * 2f - 1f) * 0.12f;
+                brown *= 0.98f;
+                data[i] = Mathf.Clamp(brown * 3f, -1f, 1f) * Mathf.Exp(-t * 22f);
+            }
+            var clip = AudioClip.Create("ImpactThud", samples, 1, Rate, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+    }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "food-delivery-device-preview",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Device-testable Three.js port of Food Delivery Simulator Milestone 1, packaged as a native Android WebView APK.",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node serve.mjs"
+  },
+  "dependencies": {
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0"
+  }
+}

@@ -1,0 +1,106 @@
+using UnityEngine;
+
+namespace FoodDelivery.Core
+{
+    /// <summary>
+    /// Third-person follow camera with speed-based FOV, wall avoidance and
+    /// separate riding / on-foot framing.
+    /// </summary>
+    public class CameraController : MonoBehaviour
+    {
+        public Transform target;
+        public LayerMask obstacleMask = ~0;
+
+        [Header("Riding framing")]
+        public float rideDistance = 5.6f;
+        public float rideHeight = 2.3f;
+
+        [Header("On-foot framing")]
+        public float footDistance = 4.2f;
+        public float footHeight = 1.9f;
+
+        public float smoothTime = 0.18f;
+        public float baseFov = 60f;
+        public float maxFovBoost = 10f;
+        public float collisionRadius = 0.25f;
+
+        public bool Riding { get; set; } = true;
+        public float SpeedNorm { get; set; }
+
+        [Header("Look drag (right side of the screen)")]
+        public float lookYaw;
+        public float lookPitch;
+        public float minLookPitch = -28f;
+        public float maxLookPitch = 42f;
+
+        public static CameraController Active { get; private set; }
+
+        UnityEngine.Camera cam;
+        Vector3 velocity;
+        bool snapNext;
+
+        void Awake()
+        {
+            cam = GetComponent<UnityEngine.Camera>();
+            if (cam == null) cam = UnityEngine.Camera.main;
+        }
+
+        void OnEnable() => Active = this;
+
+        void OnDisable()
+        {
+            if (Active == this) Active = null;
+        }
+
+        /// <summary>Orbit offset from the rider, in degrees. Called by the right-side drag pad.</summary>
+        public void AddLook(float yawDegrees, float pitchDegrees)
+        {
+            lookYaw += yawDegrees;
+            lookPitch = Mathf.Clamp(lookPitch + pitchDegrees, minLookPitch, maxLookPitch);
+        }
+
+        public void Snap() => snapNext = true;
+
+        void LateUpdate()
+        {
+            if (target == null) return;
+
+            float dist = Riding ? rideDistance : footDistance;
+            float height = Riding ? rideHeight : footHeight;
+
+            Vector3 focus = target.position + Vector3.up * 1.1f;
+            float yaw = target.eulerAngles.y + lookYaw;
+            Quaternion orbit = Quaternion.Euler(lookPitch, yaw, 0f);
+            Vector3 desired = focus + orbit * Vector3.back * dist + Vector3.up * (height * 0.35f);
+
+            // Pull the camera in if a wall sits between it and the rider.
+            Vector3 from = focus;
+            Vector3 toCam = desired - from;
+            if (Physics.SphereCast(from, collisionRadius, toCam.normalized, out RaycastHit hit,
+                    toCam.magnitude, obstacleMask, QueryTriggerInteraction.Ignore))
+            {
+                desired = from + toCam.normalized * Mathf.Max(0.4f, hit.distance - 0.1f);
+            }
+
+            if (snapNext)
+            {
+                transform.position = desired;
+                velocity = Vector3.zero;
+                snapNext = false;
+            }
+            else
+            {
+                transform.position = Vector3.SmoothDamp(transform.position, desired, ref velocity, smoothTime);
+            }
+
+            Vector3 lookAt = focus + target.forward * (Riding ? 1.4f : 0.6f);
+            transform.LookAt(lookAt);
+
+            if (cam != null)
+            {
+                float targetFov = baseFov + (Riding ? SpeedNorm * maxFovBoost : 0f);
+                cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, targetFov, 1f - Mathf.Exp(-4f * Time.deltaTime));
+            }
+        }
+    }
+}
