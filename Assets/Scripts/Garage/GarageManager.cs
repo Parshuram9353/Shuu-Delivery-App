@@ -197,8 +197,9 @@ namespace FoodDelivery.Garage
             bike.maxSpeedKmh = def.MaxSpeedKmh + state.upgradesEngine * 2.5f;
             bike.engineForce = def.EngineForce * (1f + 0.08f * state.upgradesEngine);
             bike.brakeForce = 3200f * (1f + 0.12f * state.upgradesBrakes);
-            bike.maxYawTorque = 260f * (1f + 0.10f * state.upgradesHandling);
-            bike.gripFactor = 8f * (1f + 0.08f * state.upgradesHandling);
+            bike.maxYawTorque = 540f * (1f + 0.10f * state.upgradesHandling);
+            bike.steerSpeed = 16f;
+            bike.gripFactor = 12f * (1f + 0.08f * state.upgradesHandling);
             bike.fuelCapacity = 6f + 1.2f * state.upgradesFuel;
             bike.fuelLiters = Mathf.Min(bike.fuelLiters, bike.fuelCapacity);
 
