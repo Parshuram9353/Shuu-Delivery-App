@@ -104,17 +104,12 @@ namespace FoodDelivery.Core
                     riderAnimator.MoveSpeed = player.CurrentSpeed;
                     riderAnimator.Steer = 0f;
                     riderAnimator.SpeedNorm = 0f;
-                    riderAnimator.TurnRate = GameInput.Steer;
-                    if (player.IsAirborne)
-                    {
-                        riderAnimator.SetState(RiderAnimator.PoseState.Jump);
-                    }
-                    else
-                    {
-                        riderAnimator.SetState(player.CurrentSpeed > 4.0f
-                            ? RiderAnimator.PoseState.Run
-                            : player.CurrentSpeed > 0.1f ? RiderAnimator.PoseState.Walk : RiderAnimator.PoseState.Idle);
-                    }
+                    riderAnimator.TurnRate = player.TurnRate;
+                    var pose = player.IsAirborne ? RiderAnimator.PoseState.Jump
+                        : player.IsRunning ? RiderAnimator.PoseState.Run
+                        : player.CurrentSpeed > 0.1f ? RiderAnimator.PoseState.Walk
+                        : RiderAnimator.PoseState.Idle;
+                    riderAnimator.SetState(pose);
                 }
             }
 

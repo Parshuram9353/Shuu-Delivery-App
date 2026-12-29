@@ -55,15 +55,10 @@ namespace FoodDelivery.UI
 
             if (jumpButtonRoot == null && joystickRoot != null)
             {
-                var existingJump = joystickRoot.transform.parent.Find("JumpButton");
-                if (existingJump != null)
-                {
-                    jumpButtonRoot = existingJump.gameObject;
-                }
-                else
-                {
-                    jumpButtonRoot = BuildJumpButtonRuntime(joystickRoot.transform.parent);
-                }
+                var existingJump = joystickRoot.transform.parent.Find("JumpBtn");
+                jumpButtonRoot = existingJump != null
+                    ? existingJump.gameObject
+                    : BuildJumpButtonRuntime(joystickRoot.transform.parent);
             }
         }
 
@@ -79,51 +74,27 @@ namespace FoodDelivery.UI
             rt.offsetMax = Vector2.zero;
 
             var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            Vector2 size = new Vector2(126f, 126f);
-            CreateArrowButton(container.transform, "ArrowUpBtn", "\u2191", Vector2.zero, new Vector2(150f, 295f), size, PressableButton.Channel.Throttle, font, 64);
-            CreateArrowButton(container.transform, "ArrowDownBtn", "\u2193", Vector2.zero, new Vector2(150f, 145f), size, PressableButton.Channel.Brake, font, 64);
-            CreateArrowButton(container.transform, "ArrowLeftBtn", "\u2190", new Vector2(1f, 0f), new Vector2(-265f, 175f), size, PressableButton.Channel.SteerLeft, font, 64);
-            CreateArrowButton(container.transform, "ArrowRightBtn", "\u2192", new Vector2(1f, 0f), new Vector2(-115f, 175f), size, PressableButton.Channel.SteerRight, font, 64);
+            // 126x126 = 20% larger than original 105x105; Left/Right on right side, Up/Down on left side.
+            CreateArrowButton(container.transform, "ArrowUpBtn", "\u2191", Vector2.zero, new Vector2(165f, 290f), new Vector2(126f, 126f), PressableButton.Channel.Throttle, font, 62);
+            CreateArrowButton(container.transform, "ArrowDownBtn", "\u2193", Vector2.zero, new Vector2(165f, 130f), new Vector2(126f, 126f), PressableButton.Channel.Brake, font, 62);
+            CreateArrowButton(container.transform, "ArrowLeftBtn", "\u2190", new Vector2(1f, 0f), new Vector2(-300f, 170f), new Vector2(126f, 126f), PressableButton.Channel.SteerLeft, font, 62);
+            CreateArrowButton(container.transform, "ArrowRightBtn", "\u2192", new Vector2(1f, 0f), new Vector2(-140f, 170f), new Vector2(126f, 126f), PressableButton.Channel.SteerRight, font, 62);
             return container;
         }
 
         static GameObject BuildJumpButtonRuntime(Transform parent)
         {
             var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            var go = new GameObject("JumpButton", typeof(RectTransform));
-            go.transform.SetParent(parent, false);
-            var rt = go.GetComponent<RectTransform>();
-            rt.anchorMin = new Vector2(1f, 0f);
-            rt.anchorMax = new Vector2(1f, 0f);
-            rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.anchoredPosition = new Vector2(-145f, 185f);
-            rt.sizeDelta = new Vector2(160f, 110f);
-
-            var img = go.AddComponent<Image>();
-            img.color = new Color(0.08f, 0.11f, 0.16f, 0.62f);
-            img.sprite = UIFactory.RoundedSprite;
-            img.type = Image.Type.Sliced;
-            var outline = go.AddComponent<Outline>();
-            outline.effectColor = new Color(1f, 1f, 1f, 0.22f);
-            outline.effectDistance = new Vector2(1.5f, -1.5f);
-            var btn = go.AddComponent<PressableButton>();
-            btn.channel = PressableButton.Channel.Jump;
-
-            var labelGo = new GameObject("JumpButtonLabel", typeof(RectTransform));
-            labelGo.transform.SetParent(go.transform, false);
-            UIFactory.Stretch(labelGo.GetComponent<RectTransform>(), 0f, 0f);
-            var t = labelGo.AddComponent<Text>();
-            t.font = font;
-            t.text = "JUMP";
-            t.fontSize = 32;
-            t.color = Color.white;
-            t.alignment = TextAnchor.MiddleCenter;
-            t.raycastTarget = false;
+            var go = CreateArrowButton(parent, "JumpBtn", "JUMP", new Vector2(1f, 0f), new Vector2(-140f, 170f), new Vector2(132f, 132f), PressableButton.Channel.Jump, font, 32);
+            var img = go.GetComponent<Image>();
+            img.color = new Color(0.16f, 0.62f, 0.48f, 0.88f);
+            var btn = go.GetComponent<PressableButton>();
+            btn.normalColor = img.color;
+            btn.pressedColor = new Color(0.24f, 0.78f, 0.62f, 1f);
             return go;
         }
 
-        static void CreateArrowButton(Transform parent, string name, string glyph, Vector2 anchor, Vector2 pos, Vector2 size,
-            PressableButton.Channel channel, Font font, int fontSize)
+        static GameObject CreateArrowButton(Transform parent, string name, string glyph, Vector2 anchor, Vector2 pos, Vector2 size, PressableButton.Channel channel, Font font, int fontSize)
         {
             var go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(parent, false);
@@ -135,14 +106,16 @@ namespace FoodDelivery.UI
             rt.sizeDelta = size;
 
             var img = go.AddComponent<Image>();
-            img.color = new Color(0.08f, 0.11f, 0.16f, 0.62f);
+            img.color = new Color(0.08f, 0.11f, 0.16f, 0.68f);
             img.sprite = UIFactory.RoundedSprite;
             img.type = Image.Type.Sliced;
             var outline = go.AddComponent<Outline>();
-            outline.effectColor = new Color(1f, 1f, 1f, 0.22f);
+            outline.effectColor = new Color(1f, 1f, 1f, 0.25f);
             outline.effectDistance = new Vector2(1.5f, -1.5f);
             var btn = go.AddComponent<PressableButton>();
             btn.channel = channel;
+            btn.normalColor = img.color;
+            btn.pressedColor = new Color(0.95f, 0.45f, 0.15f, 0.85f);
 
             var labelGo = new GameObject(name + "Label", typeof(RectTransform));
             labelGo.transform.SetParent(go.transform, false);
@@ -159,6 +132,7 @@ namespace FoodDelivery.UI
             t.color = Color.white;
             t.alignment = TextAnchor.MiddleCenter;
             t.raycastTarget = false;
+            return go;
         }
 
         void Update()

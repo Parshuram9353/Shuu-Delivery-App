@@ -135,15 +135,15 @@ namespace FoodDelivery.Player
 
         void ApplyJump(float blend)
         {
-            BlendJoint(hipL, Quaternion.Euler(-48f, 0f, -5f), blend);
-            BlendJoint(hipR, Quaternion.Euler(-38f, 0f, 5f), blend);
-            BlendJoint(kneeL, Quaternion.Euler(78f, 0f, 0f), blend);
-            BlendJoint(kneeR, Quaternion.Euler(64f, 0f, 0f), blend);
-            BlendJoint(shoulderL, Quaternion.Euler(-35f, 0f, 22f), blend);
-            BlendJoint(shoulderR, Quaternion.Euler(-35f, 0f, -22f), blend);
-            BlendJoint(elbowL, Quaternion.Euler(-45f, 0f, 0f), blend);
-            BlendJoint(elbowR, Quaternion.Euler(-45f, 0f, 0f), blend);
-            BlendJoint(torso, Quaternion.Euler(8f, 0f, 0f), blend);
+            BlendJoint(hipL, Quaternion.Euler(-38f, 0f, 4f), blend);
+            BlendJoint(hipR, Quaternion.Euler(-18f, 0f, -4f), blend);
+            BlendJoint(kneeL, Quaternion.Euler(58f, 0f, 0f), blend);
+            BlendJoint(kneeR, Quaternion.Euler(36f, 0f, 0f), blend);
+            BlendJoint(shoulderL, Quaternion.Euler(-34f, 0f, 16f), blend);
+            BlendJoint(shoulderR, Quaternion.Euler(-34f, 0f, -16f), blend);
+            BlendJoint(elbowL, Quaternion.Euler(-46f, 0f, 0f), blend);
+            BlendJoint(elbowR, Quaternion.Euler(-46f, 0f, 0f), blend);
+            BlendJoint(torso, Quaternion.Euler(10f, 0f, Mathf.Clamp(-TurnRate * 8f, -10f, 10f)), blend);
             BlendJoint(neck, Quaternion.Euler(-6f, 0f, 0f), blend);
             hips.localPosition = Vector3.Lerp(hips.localPosition, new Vector3(0f, hipsBaseY + 0.04f, 0f), blend);
         }

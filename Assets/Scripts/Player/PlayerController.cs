@@ -4,30 +4,29 @@ using FoodDelivery.Core;
 namespace FoodDelivery.Player
 {
     /// <summary>
-    /// On-foot movement using a CharacterController: 50% faster brisk walking,
-    /// automatic smooth transition into running at full forward tilt, and
-    /// grounded jumping with gravity and building-safe collision.
+    /// On-foot movement using a CharacterController. Steer turns the rider,
+    /// throttle walks/runs forward, brake steps back, and jump launches when grounded.
+    /// Enabled only while dismounted.
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
     public class PlayerController : MonoBehaviour
     {
         public float walkSpeed = 3.6f;
-        public float runSpeed = 5.2f;
+        public float runSpeed = 5.6f;
         public float backSpeed = 1.8f;
-        public float turnSpeed = 160f;
-        public float gravity = -22f;
+        public float turnSpeed = 185f;
         public float jumpHeight = 1.35f;
-        public float coyoteTime = 0.10f;
+        public float gravity = -22f;
+        public float speedSmooth = 10f;
 
         public float CurrentSpeed { get; private set; }
+        public float TurnRate { get; private set; }
+        public bool IsRunning { get; private set; }
         public bool IsGrounded => controller != null && controller.isGrounded;
-        public bool IsAirborne => controller != null && !controller.isGrounded && airborneTimer > 0.08f;
+        public bool IsAirborne => controller != null && !controller.isGrounded;
 
         CharacterController controller;
         float verticalVelocity;
-        float coyoteTimer;
-        float airborneTimer;
-        float sprintHoldTimer;
         float smoothedForward;
 
         void Awake()
@@ -43,9 +42,10 @@ namespace FoodDelivery.Player
 
         void OnDisable()
         {
-            CurrentSpeed = 0f;
             smoothedForward = 0f;
-            sprintHoldTimer = 0f;
+            CurrentSpeed = 0f;
+            TurnRate = 0f;
+            IsRunning = false;
         }
 
         void Update()
@@ -53,45 +53,32 @@ namespace FoodDelivery.Player
             if (Time.timeScale <= 0f) return;
 
             float dt = Time.deltaTime;
-            transform.Rotate(0f, GameInput.Steer * turnSpeed * dt, 0f);
+            float steer = GameInput.Steer;
+            TurnRate = steer;
+            transform.Rotate(0f, steer * turnSpeed * dt, 0f);
 
             float throttle = GameInput.Throttle;
             float brake = GameInput.Brake;
+            bool wantsRun = throttle > 0.1f && (GameInput.KeyboardSprint || GameInput.TouchThrottleAnalog >= 0.85f);
+            float forwardMax = wantsRun ? runSpeed : walkSpeed;
+            float targetForward = throttle * forwardMax - brake * backSpeed;
 
-            if (throttle >= 0.85f) sprintHoldTimer += dt;
-            else sprintHoldTimer = 0f;
-
-            float targetForward = 0f;
-            if (throttle > 0.01f)
-            {
-                float maxFwd = sprintHoldTimer > 0.25f ? runSpeed : walkSpeed;
-                targetForward = throttle * maxFwd;
-            }
-            else if (brake > 0.01f)
-            {
-                targetForward = -brake * backSpeed;
-            }
-
-            smoothedForward = Mathf.MoveTowards(smoothedForward, targetForward, 14f * dt);
+            smoothedForward = Mathf.MoveTowards(smoothedForward, targetForward, speedSmooth * dt);
             CurrentSpeed = Mathf.Abs(smoothedForward);
+            IsRunning = wantsRun && CurrentSpeed > walkSpeed + 0.35f;
 
             if (controller.isGrounded)
             {
-                coyoteTimer = coyoteTime;
-                airborneTimer = 0f;
                 if (verticalVelocity < 0f) verticalVelocity = -2f;
+                if (GameInput.ConsumeJump())
+                {
+                    verticalVelocity = Mathf.Sqrt(2f * Mathf.Abs(gravity) * jumpHeight);
+                }
             }
             else
             {
-                coyoteTimer = Mathf.Max(0f, coyoteTimer - dt);
-                airborneTimer += dt;
-            }
-
-            if (GameInput.ConsumeJump() && coyoteTimer > 0f)
-            {
-                verticalVelocity = Mathf.Sqrt(2f * Mathf.Abs(gravity) * jumpHeight);
-                coyoteTimer = 0f;
-                airborneTimer = 0.1f;
+                // Discard buffered jump while airborne so player cannot multi-jump.
+                GameInput.ConsumeJump();
             }
 
             verticalVelocity += gravity * dt;

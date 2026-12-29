@@ -50,6 +50,10 @@ namespace FoodDelivery.Tests
             GameInput.PressPause();
             Assert.IsTrue(GameInput.ConsumePause());
             Assert.IsFalse(GameInput.ConsumePause());
+
+            GameInput.PressJump();
+            Assert.IsTrue(GameInput.ConsumeJump());
+            Assert.IsFalse(GameInput.ConsumeJump());
         }
 
         [Test]

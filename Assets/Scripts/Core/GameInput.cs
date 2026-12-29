@@ -12,6 +12,7 @@ namespace FoodDelivery.Core
         public static float KeyboardSteer;
         public static float KeyboardThrottle;
         public static float KeyboardBrake;
+        public static bool KeyboardSprint;
 
         // Touch channels. Buttons are on/off; the joystick writes analog values.
         public static bool TouchSteerLeft;
@@ -81,6 +82,7 @@ namespace FoodDelivery.Core
         public static void ResetAll()
         {
             KeyboardSteer = KeyboardThrottle = KeyboardBrake = 0f;
+            KeyboardSprint = false;
             TouchSteerLeft = TouchSteerRight = TouchThrottle = TouchBrake = false;
             TouchSteer = TouchThrottleAnalog = TouchBrakeAnalog = 0f;
             hornPressed = interactPressed = pausePressed = jumpPressed = false;
