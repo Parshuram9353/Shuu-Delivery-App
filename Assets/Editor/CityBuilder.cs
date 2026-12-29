@@ -134,7 +134,7 @@ namespace FoodDelivery.Editor
                 }
             }
 
-            // Zebra crossings at every intersection approach.
+            // Zebra crossings & stop lines at every intersection approach.
             foreach (var j in layout.Intersections)
             {
                 for (int s = -3; s <= 3; s++)
@@ -144,6 +144,11 @@ namespace FoodDelivery.Editor
                     lines.AddBox(new Vector3(j.x + 8.6f, 0.03f, j.y + s * 1.7f), new Vector3(3f, 0.02f, 0.7f), M("RoadLineWhite"));
                     lines.AddBox(new Vector3(j.x - 8.6f, 0.03f, j.y + s * 1.7f), new Vector3(3f, 0.02f, 0.7f), M("RoadLineWhite"));
                 }
+                // Stop lines behind zebra crossings
+                lines.AddBox(new Vector3(j.x, 0.03f, j.y + 10.7f), new Vector3(rw - 1.6f, 0.02f, 0.35f), M("RoadLineWhite"));
+                lines.AddBox(new Vector3(j.x, 0.03f, j.y - 10.7f), new Vector3(rw - 1.6f, 0.02f, 0.35f), M("RoadLineWhite"));
+                lines.AddBox(new Vector3(j.x + 10.7f, 0.03f, j.y), new Vector3(0.35f, 0.02f, rw - 1.6f), M("RoadLineWhite"));
+                lines.AddBox(new Vector3(j.x - 10.7f, 0.03f, j.y), new Vector3(0.35f, 0.02f, rw - 1.6f), M("RoadLineWhite"));
             }
 
             StaticMesh("Roads", asphalt, root, true);
@@ -153,6 +158,7 @@ namespace FoodDelivery.Editor
         static void BuildSidewalks(Transform root, CityLayout layout)
         {
             var mb = new MeshBuilder();
+            var curbs = new MeshBuilder();
             float sw = CityLayout.SidewalkWidth;
             float bs = CityLayout.BlockSize;
             for (int row = 0; row < CityLayout.GridSize; row++)
@@ -165,9 +171,16 @@ namespace FoodDelivery.Editor
                     mb.AddBox(new Vector3(cx, 0.075f, r.yMin + sw * 0.5f), new Vector3(bs, 0.15f, sw), M("Sidewalk"));
                     mb.AddBox(new Vector3(r.xMax - sw * 0.5f, 0.075f, cz), new Vector3(sw, 0.15f, bs - sw * 2f), M("Sidewalk"));
                     mb.AddBox(new Vector3(r.xMin + sw * 0.5f, 0.075f, cz), new Vector3(sw, 0.15f, bs - sw * 2f), M("Sidewalk"));
+
+                    // Outer curbstone edges
+                    curbs.AddBox(new Vector3(cx, 0.09f, r.yMax - 0.18f), new Vector3(bs, 0.18f, 0.36f), M("Curb"));
+                    curbs.AddBox(new Vector3(cx, 0.09f, r.yMin + 0.18f), new Vector3(bs, 0.18f, 0.36f), M("Curb"));
+                    curbs.AddBox(new Vector3(r.xMax - 0.18f, 0.09f, cz), new Vector3(0.36f, 0.18f, bs - 0.72f), M("Curb"));
+                    curbs.AddBox(new Vector3(r.xMin + 0.18f, 0.09f, cz), new Vector3(0.36f, 0.18f, bs - 0.72f), M("Curb"));
                 }
             }
             StaticMesh("Sidewalks", mb, root, true);
+            StaticMesh("Curbs", curbs, root, false);
         }
 
         // ---------------- Blocks ----------------
@@ -407,7 +420,7 @@ namespace FoodDelivery.Editor
                 }
             }
 
-            // Traffic signals at the four central intersections.
+            // Traffic signals & road signs at central intersections.
             for (int ix = 1; ix <= 2; ix++)
             {
                 for (int iz = 1; iz <= 2; iz++)
@@ -417,10 +430,13 @@ namespace FoodDelivery.Editor
                     var a = Place(PropFactory.TrafficLightPole(), root, cx - 8.5f, cz + 8.5f, 180f);
                     var b = Place(PropFactory.TrafficLightPole(), root, cx + 8.5f, cz - 8.5f, -90f);
                     b.GetComponent<TrafficLightController>().phaseOffset = 9f;
+
+                    Place(PropFactory.TrafficSign("40", "SignBlue"), root, cx - 9.2f, cz - 11.5f, 0f);
+                    Place(PropFactory.TrafficSign("STOP", "SignRed"), root, cx + 9.2f, cz + 11.5f, 180f);
                 }
             }
 
-            // Sidewalk trees, bins, manholes, speed breakers.
+            // Sidewalk trees, planter boxes, bins, manholes, speed breakers.
             for (int row = 0; row < CityLayout.GridSize; row++)
             {
                 for (int col = 0; col < CityLayout.GridSize; col++)
@@ -430,11 +446,17 @@ namespace FoodDelivery.Editor
                     foreach (float f in fr)
                     {
                         float x = r.xMin + f * r.width;
-                        Place(rng.NextDouble() < 0.5 ? PropFactory.TreeA() : PropFactory.TreeB(), root, x, r.yMin + 1.8f, 0f);
-                        Place(rng.NextDouble() < 0.5 ? PropFactory.TreeA() : PropFactory.TreeB(), root, x, r.yMax - 1.8f, 0f);
+                        double pick = rng.NextDouble();
+                        var treeA = pick < 0.38 ? PropFactory.TreeA() : (pick < 0.72 ? PropFactory.TreeB() : PropFactory.TreeC());
+                        Place(treeA, root, x, r.yMin + 1.8f, 0f);
+                        double pick2 = rng.NextDouble();
+                        var treeB = pick2 < 0.38 ? PropFactory.TreeA() : (pick2 < 0.72 ? PropFactory.TreeB() : PropFactory.TreeC());
+                        Place(treeB, root, x, r.yMax - 1.8f, 0f);
                     }
                     if (rng.NextDouble() < 0.6)
                         Place(PropFactory.Bin(), root, r.xMin + 1.8f, r.center.y, 0f);
+                    if (rng.NextDouble() < 0.75)
+                        Place(PropFactory.PlanterBox(), root, r.center.x, r.yMin + 1.4f, 0f);
                 }
             }
 

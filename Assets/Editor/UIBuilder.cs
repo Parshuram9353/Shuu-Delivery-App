@@ -15,8 +15,8 @@ namespace FoodDelivery.Editor
     public static class UIBuilder
     {
         static Font font;
-        static readonly Color PanelDark = new Color(0.08f, 0.1f, 0.14f, 0.55f);
-        static readonly Color Accent = new Color(0.95f, 0.45f, 0.15f, 1f);
+        static readonly Color PanelDark = UIFactory.PanelDark;
+        static readonly Color Accent = UIFactory.Accent;
 
         public static (HUD hud, PauseMenu pause) Build(MotorcycleController bike)
         {
@@ -110,8 +110,8 @@ namespace FoodDelivery.Editor
             var pause = canvasGo.AddComponent<PauseMenu>();
             var overlay = Panel("PauseOverlay", root, new Color(0f, 0f, 0f, 0.65f), Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
             Stretch((RectTransform)overlay.transform, 0f, 0f);
-            var box = Panel("PauseBox", overlay.transform, new Color(0.1f, 0.12f, 0.17f, 0.97f),
-                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(560f, 580f));
+            var box = Panel("PauseBox", overlay.transform, UIFactory.CardDark,
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(560f, 670f));
             var title = Label("PauseTitle", box.transform, "PAUSED", 58, Color.white, TextAnchor.MiddleCenter);
             title.rectTransform.anchorMin = new Vector2(0.5f, 1f);
             title.rectTransform.anchorMax = new Vector2(0.5f, 1f);
@@ -171,7 +171,12 @@ namespace FoodDelivery.Editor
             var go = Rect(name, parent, anchorMin, anchorMax, pivot, anchoredPos, size);
             var img = go.AddComponent<Image>();
             img.color = color;
+            img.sprite = UIFactory.RoundedSprite;
+            img.type = Image.Type.Sliced;
             img.raycastTarget = false;
+            var outline = go.AddComponent<Outline>();
+            outline.effectColor = new Color(1f, 1f, 1f, 0.10f);
+            outline.effectDistance = new Vector2(1.5f, -1.5f);
             return go;
         }
 
@@ -240,7 +245,12 @@ namespace FoodDelivery.Editor
         {
             var go = Rect(name, parent, anchorMin, anchorMax, anchorMin, anchoredPos, size);
             var img = go.AddComponent<Image>();
-            img.color = new Color(1f, 1f, 1f, 0.25f);
+            img.color = new Color(0.08f, 0.11f, 0.16f, 0.62f);
+            img.sprite = UIFactory.RoundedSprite;
+            img.type = Image.Type.Sliced;
+            var outline = go.AddComponent<Outline>();
+            outline.effectColor = new Color(1f, 1f, 1f, 0.22f);
+            outline.effectDistance = new Vector2(1.5f, -1.5f);
             var btn = go.AddComponent<PressableButton>();
             btn.channel = channel;
             var t = Label(name + "Label", go.transform, label, fontSize, Color.white, TextAnchor.MiddleCenter);
@@ -280,6 +290,11 @@ namespace FoodDelivery.Editor
             var go = Rect(text + "Button", parent, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), pos, new Vector2(420f, 80f));
             var img = go.AddComponent<Image>();
             img.color = Accent;
+            img.sprite = UIFactory.RoundedSprite;
+            img.type = Image.Type.Sliced;
+            var shadow = go.AddComponent<Shadow>();
+            shadow.effectColor = new Color(0f, 0f, 0f, 0.35f);
+            shadow.effectDistance = new Vector2(0f, -3f);
             var btn = go.AddComponent<Button>();
             var colors = btn.colors;
             colors.highlightedColor = new Color(1f, 0.6f, 0.3f);

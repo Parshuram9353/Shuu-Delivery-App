@@ -172,6 +172,12 @@ namespace FoodDelivery.Missions
             beacon.transform.Rotate(0f, 120f * Time.deltaTime, 0f, Space.World);
             var top = beacon.transform.Find("Top");
             if (top != null) top.localPosition = new Vector3(0f, 6.2f + Mathf.Sin(Time.time * 3f) * 0.25f, 0f);
+            var ring = beacon.transform.Find("Ring");
+            if (ring != null)
+            {
+                float s = 3.5f + Mathf.Sin(Time.time * 3.5f) * 0.35f;
+                ring.localScale = new Vector3(s, 0.04f, s);
+            }
         }
 
         // ---------------- interaction ----------------
@@ -226,6 +232,9 @@ namespace FoodDelivery.Missions
             customerFigure = SpawnCustomerFigure(customerAnchor);
             package = SpawnPackageOnRider();
 
+            if (riderAnimator != null) riderAnimator.TriggerPickup();
+            if (restaurantAnchor != null) RuntimeKit.SpawnBurst(restaurantAnchor.position + Vector3.up * 1.2f, new Color(1f, 0.6f, 0.15f));
+
             GameAudio.Play2D(ProceduralAudio.PickupBlip);
             if (gameManager != null) gameManager.FlashHint("Food collected - deliver to " + CustomerArea);
             MissionHUD.Refresh(this);
@@ -242,9 +251,13 @@ namespace FoodDelivery.Missions
                 Vector3.Distance(registry.spawnPoint.position, restaurantAnchor.position) +
                 Vector3.Distance(restaurantAnchor.position, customerAnchor.position), RewardBase);
 
+            if (riderAnimator != null) riderAnimator.TriggerDeliver();
+
             if (handover != null) StopCoroutine(handover);
             handover = StartCoroutine(HandoverRoutine(() =>
             {
+                if (customerAnchor != null) RuntimeKit.SpawnBurst(customerAnchor.position + Vector3.up * 1.4f, new Color(0.3f, 0.95f, 0.45f));
+                if (riderAnimator != null) riderAnimator.TriggerCelebrate();
                 CleanupOrder();
                 if (economy != null) economy.RegisterDelivery(RewardFinal, xp, rating);
                 GameAudio.Play2D(ProceduralAudio.SuccessChime);

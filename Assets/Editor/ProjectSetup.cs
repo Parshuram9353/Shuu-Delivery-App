@@ -45,6 +45,7 @@ namespace FoodDelivery.Editor
             if (File.Exists(SceneBuilder.ScenePath)) AssetDatabase.DeleteAsset(SceneBuilder.ScenePath);
             if (AssetDatabase.IsValidFolder(ModelFactory.MeshFolder)) AssetDatabase.DeleteAsset(ModelFactory.MeshFolder);
             if (AssetDatabase.IsValidFolder(ModelFactory.PrefabFolder)) AssetDatabase.DeleteAsset(ModelFactory.PrefabFolder);
+            if (AssetDatabase.IsValidFolder(Palette.TextureFolder)) AssetDatabase.DeleteAsset(Palette.TextureFolder);
             Palette.ClearCache();
             EditorPrefs.DeleteKey(DoneKey);
             RunSetup();
@@ -82,7 +83,7 @@ namespace FoodDelivery.Editor
         {
             foreach (var folder in new[]
                      {
-                         "Assets/Generated", "Assets/Generated/Materials", ModelFactory.MeshFolder,
+                         "Assets/Generated", "Assets/Generated/Materials", Palette.TextureFolder, ModelFactory.MeshFolder,
                          ModelFactory.PrefabFolder, SettingsFolder, "Assets/Scenes"
                      })
             {

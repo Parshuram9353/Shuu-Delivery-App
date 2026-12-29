@@ -85,11 +85,13 @@ namespace FoodDelivery.Editor
             }
         }
 
-        static void Window(MeshBuilder mb, Vector3 pos, float yaw)
+        static void Window(MeshBuilder mb, Vector3 pos, float yaw, bool warmGlow = false)
         {
             var rot = Quaternion.Euler(0f, yaw, 0f);
             mb.AddBox(pos, new Vector3(1.3f, 1.5f, 0.06f), rot, M("WindowFrame"));
-            mb.AddBox(pos + rot * new Vector3(0f, 0f, 0.02f), new Vector3(1.05f, 1.25f, 0.06f), rot, M("WindowGlass"));
+            mb.AddBox(pos + rot * new Vector3(0f, 0f, 0.02f), new Vector3(1.05f, 1.25f, 0.06f), rot, M(warmGlow ? "WindowGlowWarm" : "WindowGlass"));
+            // Window sill
+            mb.AddBox(pos + rot * new Vector3(0f, -0.78f, 0.08f), new Vector3(1.42f, 0.08f, 0.16f), rot, M("Parapet"));
         }
 
         // ---------------- Buildings ----------------
@@ -101,10 +103,18 @@ namespace FoodDelivery.Editor
             mb.AddBox(new Vector3(0f, h * 0.5f, 0f), new Vector3(w, h, d), M(wall));
             Windows(mb, w, d, floors, 3f, true, true, true);
 
-            // Door + porch awning + step
+            // Door + porch awning + pillars + step + flower planter
             mb.AddBox(new Vector3(0f, 1.1f, d * 0.5f + 0.04f), new Vector3(1.0f, 2.2f, 0.08f), M("DoorWood"));
-            mb.AddBox(new Vector3(0f, 2.5f, d * 0.5f + 0.35f), new Vector3(1.7f, 0.08f, 0.75f), Quaternion.Euler(12f, 0f, 0f), M("AwningRed"));
-            mb.AddBox(new Vector3(0f, 0.08f, d * 0.5f + 0.45f), new Vector3(1.6f, 0.16f, 0.9f), M("ConcreteGray"));
+            mb.AddBox(new Vector3(0f, 2.5f, d * 0.5f + 0.42f), new Vector3(1.9f, 0.09f, 0.85f), Quaternion.Euler(12f, 0f, 0f), M("AwningRed"));
+            mb.AddBox(new Vector3(-0.78f, 1.25f, d * 0.5f + 0.72f), new Vector3(0.12f, 2.3f, 0.12f), M("Parapet"));
+            mb.AddBox(new Vector3(0.78f, 1.25f, d * 0.5f + 0.72f), new Vector3(0.12f, 2.3f, 0.12f), M("Parapet"));
+            mb.AddBox(new Vector3(0f, 0.08f, d * 0.5f + 0.45f), new Vector3(1.8f, 0.16f, 0.9f), M("ConcreteGray"));
+
+            // Front flower planter
+            mb.AddBox(new Vector3(-2.1f, 0.22f, d * 0.5f + 0.35f), new Vector3(1.2f, 0.44f, 0.5f), M("BrickRed"));
+            mb.AddBox(new Vector3(-2.1f, 0.46f, d * 0.5f + 0.35f), new Vector3(1.05f, 0.12f, 0.38f), M("Hedge"));
+            mb.AddBox(new Vector3(-2.3f, 0.56f, d * 0.5f + 0.35f), new Vector3(0.22f, 0.12f, 0.22f), M("FlowerPink"));
+            mb.AddBox(new Vector3(-1.9f, 0.56f, d * 0.5f + 0.35f), new Vector3(0.22f, 0.12f, 0.22f), M("FlowerYellow"));
 
             float top = h;
             if (slopedRoof)
@@ -170,7 +180,7 @@ namespace FoodDelivery.Editor
             return go;
         }
 
-        /// <summary>Ground-floor shop with branded sign and striped awning; flats above.</summary>
+        /// <summary>Ground-floor shop/restaurant with branded sign, striped awning, warm storefront, outdoor table and menu standee.</summary>
         public static GameObject ShopUnit(string wall, string signColor, string shopName, string awningColor)
         {
             float w = 5f, d = 8f;
@@ -179,11 +189,14 @@ namespace FoodDelivery.Editor
             Windows(mb, w, d, 2, 3f, false, true, false);
             // Upper-floor front windows (above the shop signage)
             Window(mb, new Vector3(-1.2f, 5.4f, d * 0.5f + 0.03f), 0f);
-            Window(mb, new Vector3(1.2f, 5.4f, d * 0.5f + 0.03f), 0f);
+            Window(mb, new Vector3(1.2f, 5.4f, d * 0.5f + 0.03f), 0f, true);
             Window(mb, new Vector3(-1.2f, 8.0f, d * 0.5f + 0.03f), 0f);
             Window(mb, new Vector3(1.2f, 8.0f, d * 0.5f + 0.03f), 0f);
-            mb.AddBox(new Vector3(0f, 1.4f, d * 0.5f + 0.03f), new Vector3(3.6f, 2.4f, 0.08f), M("GlassDark")); // storefront
-            mb.AddBox(new Vector3(1.5f, 1.1f, d * 0.5f + 0.06f), new Vector3(0.9f, 2.2f, 0.08f), M("DoorWood"));
+
+            // Storefront frame + warm interior glow + door
+            mb.AddBox(new Vector3(-0.3f, 1.4f, d * 0.5f + 0.02f), new Vector3(3.2f, 2.4f, 0.06f), M("WindowFrame"));
+            mb.AddBox(new Vector3(-0.3f, 1.4f, d * 0.5f + 0.04f), new Vector3(2.9f, 2.1f, 0.06f), M("WindowGlowWarm"));
+            mb.AddBox(new Vector3(1.6f, 1.1f, d * 0.5f + 0.06f), new Vector3(0.95f, 2.2f, 0.08f), M("DoorWood"));
             mb.AddBox(new Vector3(0f, 3.1f, d * 0.5f + 0.13f), new Vector3(4.6f, 0.9f, 0.26f), M(signColor));
 
             // Striped awning
@@ -193,6 +206,16 @@ namespace FoodDelivery.Editor
                 string c = i % 2 == 0 ? awningColor : "AwningWhite";
                 mb.AddBox(new Vector3(x, 2.55f, d * 0.5f + 0.7f), new Vector3(1.05f, 0.06f, 1.4f), Quaternion.Euler(15f, 0f, 0f), M(c));
             }
+
+            // Outdoor cafe table + two stools + menu standee
+            float tz = d * 0.5f + 1.45f;
+            mb.AddCylinder(new Vector3(-1.3f, 0.38f, tz), 0.05f, 0.05f, 0.72f, 6, M("BenchMetal"));
+            mb.AddCylinder(new Vector3(-1.3f, 0.75f, tz), 0.42f, 0.42f, 0.06f, 10, M("BenchWood"));
+            mb.AddCylinder(new Vector3(-1.85f, 0.24f, tz), 0.18f, 0.18f, 0.46f, 8, M("BenchWood"));
+            mb.AddCylinder(new Vector3(-0.75f, 0.24f, tz), 0.18f, 0.18f, 0.46f, 8, M("BenchWood"));
+            // Menu A-frame standee
+            mb.AddBox(new Vector3(1.7f, 0.52f, tz - 0.15f), new Vector3(0.55f, 0.95f, 0.08f), Quaternion.Euler(-10f, 0f, 0f), M("MetalDark"));
+            mb.AddBox(new Vector3(1.7f, 0.54f, tz - 0.10f), new Vector3(0.45f, 0.72f, 0.02f), Quaternion.Euler(-10f, 0f, 0f), M(signColor));
 
             var go = Finish("Shop_" + shopName.Replace(" ", ""), mb, new Vector3(w, 9f, d), new Vector3(0f, 4.5f, 0f));
             SignText(go.transform, shopName, new Vector3(0f, 3.1f, d * 0.5f + 0.28f), Vector3.forward, 0.075f, Color.white);
@@ -272,6 +295,14 @@ namespace FoodDelivery.Editor
             // Tool board + workbench outside
             mb.AddBox(new Vector3(5.5f, 1.0f, 5.6f), new Vector3(2.4f, 0.9f, 0.6f), M("BenchWood"));
             mb.AddBox(new Vector3(5.5f, 2.2f, 5.1f), new Vector3(2.4f, 1.4f, 0.1f), M("MetalPole"));
+            // Oil drums & spare tires
+            mb.AddCylinder(new Vector3(-6.2f, 0.45f, 5.6f), 0.32f, 0.32f, 0.9f, 10, M("SignRed"));
+            mb.AddCylinder(new Vector3(-5.5f, 0.45f, 5.8f), 0.32f, 0.32f, 0.9f, 10, M("SignBlue"));
+            mb.AddCylinder(new Vector3(3.8f, 0.15f, 5.7f), 0.32f, 0.32f, 0.25f, 10, M("TireDark"));
+            mb.AddCylinder(new Vector3(3.8f, 0.40f, 5.7f), 0.32f, 0.32f, 0.25f, 10, M("TireDark"));
+            // Service bay highlight frame
+            mb.AddBox(new Vector3(-3.1f, 1.9f, 5.1f), new Vector3(0.22f, 3.8f, 0.22f), M("SignOrange"));
+            mb.AddBox(new Vector3(3.1f, 1.9f, 5.1f), new Vector3(0.22f, 3.8f, 0.22f), M("SignOrange"));
 
             var go = Finish("Garage", mb, new Vector3(14f, 5f, 10f), new Vector3(0f, 2.5f, 0f));
             SignText(go.transform, "SHUU GARAGE", new Vector3(0f, 4.5f, 5.32f), Vector3.forward, 0.13f, Color.white);
@@ -282,9 +313,30 @@ namespace FoodDelivery.Editor
         {
             var mb = new MeshBuilder();
             mb.AddBox(new Vector3(0f, 3f, 0f), new Vector3(w, 6f, d), M("WallBlue"));
-            mb.AddBox(new Vector3(0f, 2.2f, d * 0.5f + 0.04f), new Vector3(5f, 4.4f, 0.1f), M("MetalSilver"));
+            // Loading dock platform + corrugated shutter door
+            mb.AddBox(new Vector3(0f, 0.3f, d * 0.5f + 0.9f), new Vector3(7.6f, 0.6f, 1.8f), M("ConcreteGray"));
+            mb.AddBox(new Vector3(0f, 2.5f, d * 0.5f + 0.04f), new Vector3(5.4f, 4.0f, 0.12f), M("MetalSilver"));
+            for (int r = 0; r < 6; r++)
+                mb.AddBox(new Vector3(0f, 1.0f + r * 0.6f, d * 0.5f + 0.11f), new Vector3(5.2f, 0.08f, 0.04f), M("MetalDark"));
+            // Safety bollards
+            mb.AddCylinder(new Vector3(-3.6f, 0.7f, d * 0.5f + 1.6f), 0.12f, 0.12f, 0.8f, 8, M("SignYellow"));
+            mb.AddCylinder(new Vector3(3.6f, 0.7f, d * 0.5f + 1.6f), 0.12f, 0.12f, 0.8f, 8, M("SignYellow"));
+            // Signboard + canopy
+            mb.AddBox(new Vector3(0f, 4.9f, d * 0.5f + 0.14f), new Vector3(8.5f, 0.95f, 0.2f), M("SignOrange"));
+            mb.AddBox(new Vector3(0f, 4.3f, d * 0.5f + 0.9f), new Vector3(6.8f, 0.12f, 1.8f), M("MetalDark"));
+            // Stacked delivery crates & pallets outside
+            mb.AddBox(new Vector3(-5.8f, 0.45f, d * 0.5f + 0.8f), new Vector3(1.1f, 0.9f, 1.1f), M("CrateWood"));
+            mb.AddBox(new Vector3(-4.5f, 0.40f, d * 0.5f + 0.9f), new Vector3(1.0f, 0.8f, 1.0f), M("CrateWood"));
+            mb.AddBox(new Vector3(-5.6f, 1.25f, d * 0.5f + 0.8f), new Vector3(0.85f, 0.7f, 0.85f), M("BackpackOrange"));
+            mb.AddBox(new Vector3(5.4f, 0.45f, d * 0.5f + 0.8f), new Vector3(1.2f, 0.9f, 1.0f), M("CrateWood"));
+            // Pitched roof + vents
             mb.AddPrism(new Vector3(0f, 6f, 0f), w + 0.4f, d + 0.4f, 1.4f, M("RoofSlab"));
-            return Finish("Warehouse", mb, new Vector3(w, 6f, d), new Vector3(0f, 3f, 0f));
+            mb.AddCylinder(new Vector3(-w * 0.25f, 7.2f, 0f), 0.45f, 0.45f, 0.6f, 8, M("MetalSilver"));
+            mb.AddCylinder(new Vector3(w * 0.25f, 7.2f, 0f), 0.45f, 0.45f, 0.6f, 8, M("MetalSilver"));
+
+            var go = Finish("Warehouse", mb, new Vector3(w, 6f, d), new Vector3(0f, 3f, 0f));
+            SignText(go.transform, "SHUU HUB", new Vector3(0f, 4.9f, d * 0.5f + 0.26f), Vector3.forward, 0.12f, Color.white);
+            return go;
         }
 
         public static GameObject UnderConstruction()
@@ -375,28 +427,73 @@ namespace FoodDelivery.Editor
         public static GameObject TreeA()
         {
             var mb = new MeshBuilder();
-            mb.AddCylinder(new Vector3(0f, 0.8f, 0f), 0.16f, 0.22f, 1.6f, 7, M("TreeTrunk"));
-            mb.AddSphere(new Vector3(0f, 2.3f, 0f), 1.3f, 5, 7, M("LeafA"));
-            mb.AddSphere(new Vector3(0.7f, 2.0f, 0.3f), 0.9f, 4, 6, M("LeafB"));
-            mb.AddSphere(new Vector3(-0.6f, 2.1f, -0.4f), 0.85f, 4, 6, M("LeafA"));
+            mb.AddCylinder(new Vector3(0f, 0.12f, 0f), 0.55f, 0.62f, 0.24f, 8, M("Curb"));
+            mb.AddCylinder(new Vector3(0f, 0.22f, 0f), 0.46f, 0.46f, 0.08f, 8, M("PlanterSoil"));
+            mb.AddCylinder(new Vector3(0f, 0.9f, 0f), 0.16f, 0.24f, 1.7f, 7, M("TreeTrunk"));
+            mb.AddSphere(new Vector3(0f, 2.4f, 0f), 1.35f, 5, 8, M("LeafA"));
+            mb.AddSphere(new Vector3(0.75f, 2.1f, 0.35f), 0.95f, 4, 6, M("LeafB"));
+            mb.AddSphere(new Vector3(-0.65f, 2.2f, -0.45f), 0.9f, 4, 6, M("LeafA"));
+            mb.AddSphere(new Vector3(0.1f, 3.05f, -0.25f), 0.85f, 4, 6, M("LeafB"));
             return Finish("TreeA", mb, new Vector3(0.3f, 2.2f, 0f), new Vector3(0f, 1.1f, 0f), true);
         }
 
         public static GameObject TreeB()
         {
             var mb = new MeshBuilder();
-            mb.AddCylinder(new Vector3(0f, 0.7f, 0f), 0.14f, 0.2f, 1.4f, 7, M("TreeTrunk"));
-            mb.AddCylinder(new Vector3(0f, 2.2f, 0f), 0.05f, 1.4f, 2.6f, 7, M("LeafB"));
-            mb.AddCylinder(new Vector3(0f, 3.6f, 0f), 0.03f, 0.9f, 1.6f, 7, M("LeafA"));
+            mb.AddCylinder(new Vector3(0f, 0.12f, 0f), 0.5f, 0.56f, 0.24f, 8, M("Curb"));
+            mb.AddCylinder(new Vector3(0f, 0.8f, 0f), 0.14f, 0.21f, 1.5f, 7, M("TreeTrunk"));
+            mb.AddCylinder(new Vector3(0f, 2.2f, 0f), 0.06f, 1.45f, 2.5f, 8, M("LeafB"));
+            mb.AddCylinder(new Vector3(0f, 3.4f, 0f), 0.04f, 1.05f, 1.8f, 8, M("LeafA"));
+            mb.AddCylinder(new Vector3(0f, 4.3f, 0f), 0.02f, 0.65f, 1.2f, 7, M("LeafB"));
             return Finish("TreeB", mb, new Vector3(0.28f, 2.0f, 0f), new Vector3(0f, 1.0f, 0f), true);
+        }
+
+        public static GameObject TreeC()
+        {
+            var mb = new MeshBuilder();
+            mb.AddCylinder(new Vector3(0f, 0.12f, 0f), 0.52f, 0.58f, 0.24f, 8, M("Curb"));
+            mb.AddCylinder(new Vector3(0f, 1.6f, 0f), 0.12f, 0.20f, 3.1f, 7, M("TreeTrunk"));
+            for (int i = 0; i < 6; i++)
+            {
+                float a = i * Mathf.PI / 3f;
+                Vector3 dir = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                mb.AddBox(new Vector3(0f, 3.15f, 0f) + dir * 0.85f, new Vector3(1.5f, 0.14f, 0.55f),
+                    Quaternion.Euler(0f, -a * Mathf.Rad2Deg, -14f), M(i % 2 == 0 ? "LeafA" : "LeafB"));
+            }
+            mb.AddSphere(new Vector3(0f, 3.25f, 0f), 0.45f, 4, 6, M("LeafB"));
+            return Finish("TreeC", mb, new Vector3(0.28f, 3.1f, 0f), new Vector3(0f, 1.55f, 0f), true);
+        }
+
+        public static GameObject PlanterBox()
+        {
+            var mb = new MeshBuilder();
+            mb.AddBox(new Vector3(0f, 0.28f, 0f), new Vector3(1.6f, 0.56f, 0.7f), M("BrickRed"));
+            mb.AddBox(new Vector3(0f, 0.58f, 0f), new Vector3(1.42f, 0.12f, 0.52f), M("Hedge"));
+            mb.AddBox(new Vector3(-0.4f, 0.70f, 0f), new Vector3(0.28f, 0.14f, 0.28f), M("FlowerPink"));
+            mb.AddBox(new Vector3(0f, 0.72f, 0.05f), new Vector3(0.28f, 0.16f, 0.28f), M("FlowerYellow"));
+            mb.AddBox(new Vector3(0.42f, 0.70f, -0.05f), new Vector3(0.28f, 0.14f, 0.28f), M("FlowerPink"));
+            return Finish("PlanterBox", mb, new Vector3(1.6f, 0.7f, 0.7f), new Vector3(0f, 0.35f, 0f));
+        }
+
+        public static GameObject TrafficSign(string label, string bgMat)
+        {
+            var mb = new MeshBuilder();
+            mb.AddCylinder(new Vector3(0f, 1.4f, 0f), 0.045f, 0.055f, 2.8f, 6, M("MetalPole"));
+            mb.AddBox(new Vector3(0f, 2.75f, 0.05f), new Vector3(0.75f, 0.75f, 0.06f), M(bgMat));
+            mb.AddBox(new Vector3(0f, 2.75f, 0.02f), new Vector3(0.82f, 0.82f, 0.04f), M("SignWhite"));
+            var go = Finish("TrafficSign_" + label.Replace(" ", ""), mb, new Vector3(0.15f, 2.8f, 0.15f), new Vector3(0f, 1.4f, 0f));
+            SignText(go.transform, label, new Vector3(0f, 2.75f, 0.09f), Vector3.forward, 0.08f, Color.white);
+            return go;
         }
 
         public static GameObject Streetlight()
         {
             var mb = new MeshBuilder();
-            mb.AddCylinder(new Vector3(0f, 3f, 0f), 0.08f, 0.11f, 6f, 8, M("MetalPole"));
-            mb.AddBox(new Vector3(0f, 5.9f, 0.6f), new Vector3(0.08f, 0.08f, 1.3f), M("MetalPole"));
-            mb.AddBox(new Vector3(0f, 5.82f, 1.2f), new Vector3(0.5f, 0.12f, 0.28f), M("LampGlow"));
+            mb.AddCylinder(new Vector3(0f, 0.2f, 0f), 0.16f, 0.20f, 0.4f, 8, M("MetalDark"));
+            mb.AddCylinder(new Vector3(0f, 3.0f, 0f), 0.075f, 0.11f, 6f, 8, M("MetalPole"));
+            mb.AddBox(new Vector3(0f, 5.95f, 0.65f), new Vector3(0.08f, 0.08f, 1.4f), Quaternion.Euler(-8f, 0f, 0f), M("MetalPole"));
+            mb.AddBox(new Vector3(0f, 6.08f, 1.25f), new Vector3(0.56f, 0.10f, 0.36f), M("MetalDark"));
+            mb.AddBox(new Vector3(0f, 5.98f, 1.25f), new Vector3(0.48f, 0.08f, 0.28f), M("LampGlow"));
             return Finish("Streetlight", mb, new Vector3(0.2f, 6f, 0.2f), new Vector3(0f, 3f, 0f));
         }
 

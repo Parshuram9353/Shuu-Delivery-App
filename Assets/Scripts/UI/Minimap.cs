@@ -63,13 +63,13 @@ namespace FoodDelivery.UI
             mapCam.cullingMask = (1 << 8) | (1 << 9) | (1 << 10); // Environment, Vehicle, Player
             mapCam.enabled = false;
 
-            playerBlip = UIFactory.Blip(panel.transform, "PlayerBlip", new Color(1f, 1f, 1f), new Vector2(26f, 26f)).GetComponent<RectTransform>();
-            var arrow = UIFactory.Blip(panel.transform, "PlayerBlipDir", new Color(1f, 1f, 1f, 0.9f), new Vector2(14f, 40f));
+            playerBlip = UIFactory.Blip(panel.transform, "PlayerBlip", new Color(1f, 1f, 1f), new Vector2(22f, 22f), true).GetComponent<RectTransform>();
+            var arrow = UIFactory.Blip(panel.transform, "PlayerBlipDir", new Color(0.35f, 0.85f, 1f, 0.95f), new Vector2(10f, 34f));
             arrow.GetComponent<Image>().transform.SetParent(playerBlip, false);
             arrow.GetComponent<Image>().rectTransform.anchoredPosition = Vector2.zero;
             playerBlipDir = arrow.GetComponent<RectTransform>();
 
-            targetBlip = UIFactory.Blip(panel.transform, "TargetBlip", new Color(1f, 0.25f, 0.15f), new Vector2(30f, 30f)).GetComponent<RectTransform>();
+            targetBlip = UIFactory.Blip(panel.transform, "TargetBlip", new Color(1f, 0.28f, 0.18f), new Vector2(28f, 28f), true).GetComponent<RectTransform>();
             targetBlip.gameObject.SetActive(false);
 
             // Navigation arrow + distance, centred under the minimap.
@@ -106,6 +106,8 @@ namespace FoodDelivery.UI
             {
                 Vector3 target = missions.TargetPosition;
                 SetBlip(targetBlip, Mathf.Clamp01(target.x / CityLayout.Extent), Mathf.Clamp01(target.z / CityLayout.Extent));
+                float pulse = 1f + Mathf.Sin(Time.time * 5f) * 0.16f;
+                targetBlip.localScale = Vector3.one * pulse;
 
                 Vector3 flatTarget = new Vector3(target.x, 0f, target.z);
                 Vector3 flatPos = new Vector3(pos.x, 0f, pos.z);
