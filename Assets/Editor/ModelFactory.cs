@@ -28,7 +28,10 @@ namespace FoodDelivery.Editor
             AssetDatabase.CreateAsset(mesh, path);
 
             go.AddComponent<MeshFilter>().sharedMesh = mesh;
-            go.AddComponent<MeshRenderer>().sharedMaterials = mb.Materials;
+            var mr = go.AddComponent<MeshRenderer>();
+            mr.sharedMaterials = mb.Materials;
+            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+            mr.receiveShadows = true;
             return go;
         }
 
@@ -54,14 +57,22 @@ namespace FoodDelivery.Editor
             mb.AddCylinder(new Vector3(-0.27f, 1.02f, 0.50f), 0.045f, 0.045f, 0.10f, 8, Quaternion.Euler(0f, 0f, 90f), M("SeatBlack")); // grip L
             mb.AddCylinder(new Vector3(0.27f, 1.02f, 0.50f), 0.045f, 0.045f, 0.10f, 8, Quaternion.Euler(0f, 0f, 90f), M("SeatBlack")); // grip R
             mb.AddBox(new Vector3(0f, 0.86f, 0.67f), new Vector3(0.16f, 0.12f, 0.06f), M("Headlight"));            // headlight
+            mb.AddBox(new Vector3(-0.14f, 0.86f, 0.66f), new Vector3(0.06f, 0.06f, 0.04f), M("IndicatorAmber"));  // front ind L
+            mb.AddBox(new Vector3(0.14f, 0.86f, 0.66f), new Vector3(0.06f, 0.06f, 0.04f), M("IndicatorAmber"));   // front ind R
+            mb.AddBox(new Vector3(0f, 1.03f, 0.56f), new Vector3(0.14f, 0.06f, 0.08f), Quaternion.Euler(-25f, 0f, 0f), M("SeatBlack")); // dash cluster
+            mb.AddBox(new Vector3(0f, 1.13f, 0.60f), new Vector3(0.24f, 0.16f, 0.02f), Quaternion.Euler(-22f, 0f, 0f), M("GlassDark")); // windscreen
             mb.AddBox(new Vector3(0f, 0.44f, 0.66f), new Vector3(0.16f, 0.08f, 0.42f), Quaternion.Euler(8f, 0f, 0f), M("ScooterTeal")); // front fender
             mb.AddBox(new Vector3(0f, 0.50f, -0.45f), new Vector3(0.36f, 0.30f, 0.62f), M("ScooterTeal"));        // rear body
             mb.AddCylinder(new Vector3(0f, 0.62f, -0.45f), 0.18f, 0.18f, 0.36f, 10, Quaternion.Euler(0f, 0f, 90f), M("ScooterTeal")); // rounded top
             mb.AddBox(new Vector3(0f, 0.74f, -0.28f), new Vector3(0.32f, 0.10f, 0.55f), M("SeatBlack"));           // seat
             mb.AddBox(new Vector3(0f, 0.40f, -0.66f), new Vector3(0.16f, 0.08f, 0.36f), M("ScooterTeal"));        // rear fender
-            mb.AddBox(new Vector3(0f, 0.60f, -0.78f), new Vector3(0.12f, 0.08f, 0.04f), M("Taillight"));            // taillight
-            mb.AddCylinder(new Vector3(0.16f, 0.28f, -0.45f), 0.045f, 0.045f, 0.5f, 8, Quaternion.Euler(90f, 0f, 0f), M("MetalSilver")); // exhaust
-            mb.AddCylinder(new Vector3(0f, 0.80f, -0.62f), 0.02f, 0.02f, 0.30f, 6, Quaternion.Euler(0f, 0f, 90f), M("MetalSilver")); // grab rail
+            mb.AddBox(new Vector3(0f, 0.60f, -0.78f), new Vector3(0.14f, 0.08f, 0.04f), M("Taillight"));            // taillight
+            mb.AddBox(new Vector3(-0.12f, 0.60f, -0.77f), new Vector3(0.05f, 0.06f, 0.04f), M("IndicatorAmber")); // rear ind L
+            mb.AddBox(new Vector3(0.12f, 0.60f, -0.77f), new Vector3(0.05f, 0.06f, 0.04f), M("IndicatorAmber"));  // rear ind R
+            mb.AddBox(new Vector3(0f, 0.44f, -0.82f), new Vector3(0.18f, 0.10f, 0.02f), M("SignWhite"));            // number plate
+            mb.AddCylinder(new Vector3(0.16f, 0.28f, -0.45f), 0.045f, 0.045f, 0.5f, 8, Quaternion.Euler(90f, 0f, 0f), M("MetalChrome")); // exhaust
+            mb.AddCylinder(new Vector3(-0.14f, 0.38f, -0.52f), 0.025f, 0.025f, 0.24f, 6, Quaternion.Euler(15f, 0f, 0f), M("MetalSilver")); // rear shock
+            mb.AddCylinder(new Vector3(0f, 0.80f, -0.62f), 0.02f, 0.02f, 0.30f, 6, Quaternion.Euler(0f, 0f, 90f), M("MetalChrome")); // grab rail
             // Mirrors
             mb.AddCylinder(new Vector3(-0.30f, 1.10f, 0.48f), 0.015f, 0.015f, 0.16f, 6, Quaternion.Euler(0f, 0f, 20f), M("MetalDark"));
             mb.AddCylinder(new Vector3(0.30f, 1.10f, 0.48f), 0.015f, 0.015f, 0.16f, 6, Quaternion.Euler(0f, 0f, -20f), M("MetalDark"));
@@ -147,45 +158,56 @@ namespace FoodDelivery.Editor
             mb.AddBox(Vector3.zero, new Vector3(0.30f, 0.18f, 0.18f), M("PantsNavy"));
             MeshObject("RiderPelvis", mb, LayerPlayer, hips);
 
-            // Torso + jacket stripe + backpack
+            // Torso + delivery uniform jacket + collar + reflective strips + detailed thermal backpack
             mb = new MeshBuilder();
-            mb.AddBox(new Vector3(0f, 0.10f, 0f), new Vector3(0.36f, 0.40f, 0.22f), M("JacketOrange"));
-            mb.AddBox(new Vector3(0f, 0.12f, 0.115f), new Vector3(0.30f, 0.08f, 0.01f), M("JacketWhite"));
-            mb.AddBox(new Vector3(0f, 0.10f, -0.19f), new Vector3(0.30f, 0.36f, 0.16f), M("BackpackOrange"));
-            mb.AddBox(new Vector3(0f, 0.14f, -0.275f), new Vector3(0.20f, 0.14f, 0.01f), M("JacketWhite"));
-            mb.AddBox(new Vector3(-0.10f, 0.16f, 0.02f), new Vector3(0.05f, 0.30f, 0.24f), M("BackpackOrange")); // strap L
-            mb.AddBox(new Vector3(0.10f, 0.16f, 0.02f), new Vector3(0.05f, 0.30f, 0.24f), M("BackpackOrange")); // strap R
+            mb.AddBox(new Vector3(0f, 0.10f, 0f), new Vector3(0.37f, 0.41f, 0.23f), M("JacketOrange"));
+            mb.AddBox(new Vector3(0f, 0.31f, 0f), new Vector3(0.22f, 0.06f, 0.18f), M("FoodBagTrim")); // collar
+            mb.AddBox(new Vector3(0f, 0.12f, 0.12f), new Vector3(0.32f, 0.06f, 0.01f), M("JacketWhite")); // reflective chest strip
+            mb.AddBox(new Vector3(0f, 0.00f, 0.12f), new Vector3(0.32f, 0.04f, 0.01f), M("FoodBagTrim")); // waist trim
+            // Insulated delivery backpack
+            mb.AddBox(new Vector3(0f, 0.11f, -0.21f), new Vector3(0.34f, 0.39f, 0.20f), M("BackpackOrange"));
+            mb.AddBox(new Vector3(0f, 0.29f, -0.21f), new Vector3(0.35f, 0.06f, 0.21f), M("FoodBagTrim")); // top lid
+            mb.AddBox(new Vector3(0f, 0.33f, -0.21f), new Vector3(0.14f, 0.03f, 0.04f), M("MetalDark")); // top handle
+            mb.AddBox(new Vector3(0f, 0.13f, -0.315f), new Vector3(0.22f, 0.14f, 0.01f), M("JacketWhite")); // rear reflective badge
+            mb.AddBox(new Vector3(0f, 0.03f, -0.315f), new Vector3(0.28f, 0.04f, 0.01f), M("FoodBagTrim")); // lower trim
+            mb.AddBox(new Vector3(-0.18f, 0.08f, -0.21f), new Vector3(0.03f, 0.18f, 0.12f), M("FoodBagTrim")); // side pocket L
+            mb.AddBox(new Vector3(0.18f, 0.08f, -0.21f), new Vector3(0.03f, 0.18f, 0.12f), M("FoodBagTrim"));  // side pocket R
+            mb.AddBox(new Vector3(-0.10f, 0.16f, 0.02f), new Vector3(0.05f, 0.30f, 0.25f), M("FoodBagTrim")); // strap L
+            mb.AddBox(new Vector3(0.10f, 0.16f, 0.02f), new Vector3(0.05f, 0.30f, 0.25f), M("FoodBagTrim"));  // strap R
             MeshObject("RiderTorso", mb, LayerPlayer, torso);
 
-            // Head + helmet + visor
+            // Head + full-face stylized helmet + visor + chin guard + spoiler
             mb = new MeshBuilder();
             mb.AddBox(new Vector3(0f, 0.10f, 0f), new Vector3(0.19f, 0.21f, 0.19f), M("SkinTan"));
-            mb.AddSphere(new Vector3(0f, 0.16f, 0f), 0.145f, 5, 8, M("HelmetWhite"));
-            mb.AddBox(new Vector3(0f, 0.10f, 0.10f), new Vector3(0.17f, 0.09f, 0.02f), M("HelmetVisor"));
-            mb.AddBox(new Vector3(0f, 0.29f, 0f), new Vector3(0.04f, 0.03f, 0.20f), M("ScooterRed")); // helmet stripe
+            mb.AddSphere(new Vector3(0f, 0.16f, 0f), 0.15f, 6, 10, M("HelmetWhite"));
+            mb.AddBox(new Vector3(0f, 0.06f, 0.09f), new Vector3(0.18f, 0.07f, 0.08f), M("HelmetWhite")); // chin guard
+            mb.AddBox(new Vector3(0f, 0.13f, 0.115f), new Vector3(0.19f, 0.09f, 0.03f), M("HelmetVisor"));
+            mb.AddBox(new Vector3(0f, 0.30f, -0.01f), new Vector3(0.05f, 0.03f, 0.22f), M("ScooterRed")); // helmet stripe
+            mb.AddBox(new Vector3(0f, 0.22f, -0.14f), new Vector3(0.12f, 0.04f, 0.06f), Quaternion.Euler(-15f, 0f, 0f), M("FoodBagTrim")); // rear vent
             MeshObject("RiderHead", mb, LayerPlayer, neck);
 
-            // Arms
+            // Arms + riding gloves
             mb = new MeshBuilder();
-            mb.AddBox(new Vector3(0f, -0.14f, 0f), new Vector3(0.10f, 0.28f, 0.10f), M("JacketOrange"));
+            mb.AddBox(new Vector3(0f, -0.14f, 0f), new Vector3(0.105f, 0.28f, 0.105f), M("JacketOrange"));
             MeshObject("RiderUpperArmL", mb, LayerPlayer, shoulderL);
             MeshObject("RiderUpperArmR", mb, LayerPlayer, shoulderR);
 
             mb = new MeshBuilder();
-            mb.AddBox(new Vector3(0f, -0.13f, 0f), new Vector3(0.09f, 0.26f, 0.09f), M("SkinTan"));
-            mb.AddBox(new Vector3(0f, -0.27f, 0f), new Vector3(0.10f, 0.07f, 0.10f), M("SkinTan"));
+            mb.AddBox(new Vector3(0f, -0.12f, 0f), new Vector3(0.09f, 0.24f, 0.09f), M("SkinTan"));
+            mb.AddBox(new Vector3(0f, -0.26f, 0f), new Vector3(0.10f, 0.08f, 0.10f), M("SeatBlack")); // glove
             MeshObject("RiderForearmL", mb, LayerPlayer, elbowL);
             MeshObject("RiderForearmR", mb, LayerPlayer, elbowR);
 
-            // Legs
+            // Legs + sneakers with white soles
             mb = new MeshBuilder();
-            mb.AddBox(new Vector3(0f, -0.21f, 0f), new Vector3(0.13f, 0.42f, 0.14f), M("PantsNavy"));
+            mb.AddBox(new Vector3(0f, -0.21f, 0f), new Vector3(0.135f, 0.42f, 0.145f), M("PantsNavy"));
             MeshObject("RiderThighL", mb, LayerPlayer, hipL);
             MeshObject("RiderThighR", mb, LayerPlayer, hipR);
 
             mb = new MeshBuilder();
-            mb.AddBox(new Vector3(0f, -0.20f, 0f), new Vector3(0.11f, 0.40f, 0.12f), M("PantsNavy"));
-            mb.AddBox(new Vector3(0f, -0.42f, 0.05f), new Vector3(0.12f, 0.08f, 0.24f), M("ShoeDark"));
+            mb.AddBox(new Vector3(0f, -0.20f, 0f), new Vector3(0.115f, 0.40f, 0.125f), M("PantsNavy"));
+            mb.AddBox(new Vector3(0f, -0.40f, 0.05f), new Vector3(0.125f, 0.06f, 0.24f), M("ShoeDark"));
+            mb.AddBox(new Vector3(0f, -0.44f, 0.05f), new Vector3(0.13f, 0.03f, 0.25f), M("JacketWhite")); // sole
             MeshObject("RiderShinL", mb, LayerPlayer, kneeL);
             MeshObject("RiderShinR", mb, LayerPlayer, kneeR);
 

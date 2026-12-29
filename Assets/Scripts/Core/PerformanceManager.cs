@@ -6,17 +6,23 @@ namespace FoodDelivery.Core
 {
     /// <summary>
     /// Device-tier performance scaling (Milestone 6): estimates capability from
-    /// memory + GPU level and adjusts frame rate, URP render scale and shadow
-    /// distance once at startup. Nothing else runs per frame here.
+    /// memory + GPU level and adjusts frame rate, URP render scale, MSAA, Bloom
+    /// and shadow distance. Also exposes ApplyTier for live Settings changes.
     /// </summary>
     public class PerformanceManager : MonoBehaviour
     {
         void Start()
         {
-            int tier = EstimateTier();
-            Apply(tier);
             var state = EconomyManager.Instance != null ? EconomyManager.Instance.State : null;
-            if (state != null) state.qualityTier = tier;
+            int tier = state != null && state.qualityTier >= 0 && state.qualityTier <= 2
+                ? state.qualityTier
+                : EstimateTier();
+            ApplyTier(tier);
+            if (state != null)
+            {
+                state.qualityTier = tier;
+                AudioListener.volume = state.soundOn ? 1f : 0f;
+            }
         }
 
         /// <summary>0 = low-end, 1 = mid, 2 = high. Pure so tests can call it.</summary>
@@ -30,24 +36,31 @@ namespace FoodDelivery.Core
             return Mathf.Clamp(score - 1, 0, 2);
         }
 
-        static void Apply(int tier)
+        public static void ApplyTier(int tier)
         {
+            tier = Mathf.Clamp(tier, 0, 2);
             switch (tier)
             {
                 case 0:
                     Application.targetFrameRate = 30;
-                    SetRenderScale(0.8f);
+                    SetRenderScale(0.78f);
                     SetShadowDistance(35f);
+                    SetMsaa(1);
+                    SetBloom(false);
                     break;
                 case 2:
                     Application.targetFrameRate = 60;
                     SetRenderScale(1f);
-                    SetShadowDistance(70f);
+                    SetShadowDistance(75f);
+                    SetMsaa(4);
+                    SetBloom(true);
                     break;
                 default:
                     Application.targetFrameRate = 60;
                     SetRenderScale(0.9f);
-                    SetShadowDistance(50f);
+                    SetShadowDistance(55f);
+                    SetMsaa(2);
+                    SetBloom(true);
                     break;
             }
             QualitySettings.vSyncCount = 0;
@@ -64,6 +77,22 @@ namespace FoodDelivery.Core
         {
             var urp = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
             if (urp != null) urp.shadowDistance = distance;
+        }
+
+        static void SetMsaa(int samples)
+        {
+            var urp = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
+            if (urp != null) urp.msaaSampleCount = samples;
+        }
+
+        static void SetBloom(bool enabled)
+        {
+            var volumes = Object.FindObjectsByType<Volume>(FindObjectsSortMode.None);
+            foreach (var v in volumes)
+            {
+                if (v.sharedProfile != null && v.sharedProfile.TryGet<Bloom>(out var bloom))
+                    bloom.active = enabled;
+            }
         }
     }
 }

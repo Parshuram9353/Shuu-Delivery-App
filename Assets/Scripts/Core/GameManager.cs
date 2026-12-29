@@ -96,13 +96,17 @@ namespace FoodDelivery.Core
                     riderAnimator.MoveSpeed = 0f;
                     riderAnimator.Steer = bike.SteerSmoothed;
                     riderAnimator.SpeedNorm = Mathf.Clamp01(bike.SpeedKmh / 60f);
+                    riderAnimator.TurnRate = bike.SteerSmoothed;
                 }
                 else if (IsOnFoot)
                 {
                     riderAnimator.MoveSpeed = player.CurrentSpeed;
                     riderAnimator.Steer = 0f;
                     riderAnimator.SpeedNorm = 0f;
-                    riderAnimator.SetState(player.CurrentSpeed > 0.1f ? RiderAnimator.PoseState.Walk : RiderAnimator.PoseState.Idle);
+                    riderAnimator.TurnRate = GameInput.Steer;
+                    riderAnimator.SetState(player.CurrentSpeed > 3.0f
+                        ? RiderAnimator.PoseState.Run
+                        : player.CurrentSpeed > 0.1f ? RiderAnimator.PoseState.Walk : RiderAnimator.PoseState.Idle);
                 }
             }
 

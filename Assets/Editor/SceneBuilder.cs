@@ -4,6 +4,8 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using FoodDelivery.Audio;
 using FoodDelivery.Core;
 using FoodDelivery.Garage;
@@ -31,22 +33,31 @@ namespace FoodDelivery.Editor
             var sunGo = new GameObject("Sun");
             var sun = sunGo.AddComponent<Light>();
             sun.type = LightType.Directional;
-            sun.intensity = 1.15f;
-            sun.color = new Color(1f, 0.96f, 0.88f);
+            sun.intensity = 1.3f;
+            sun.color = new Color(1f, 0.95f, 0.86f);
             sun.shadows = LightShadows.Soft;
-            sun.shadowStrength = 0.85f;
-            sunGo.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+            sun.shadowStrength = 0.82f;
+            sun.shadowBias = 0.04f;
+            sun.shadowNormalBias = 0.4f;
+            sunGo.transform.rotation = Quaternion.Euler(48f, -32f, 0f);
 
-            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.55f, 0.65f, 0.8f);
-            RenderSettings.ambientEquatorColor = new Color(0.6f, 0.6f, 0.55f);
-            RenderSettings.ambientGroundColor = new Color(0.35f, 0.32f, 0.28f);
-            RenderSettings.ambientIntensity = 1.1f;
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = new Color(0.58f, 0.72f, 0.92f);
+            RenderSettings.ambientEquatorColor = new Color(0.68f, 0.66f, 0.60f);
+            RenderSettings.ambientGroundColor = new Color(0.36f, 0.34f, 0.30f);
+            RenderSettings.ambientIntensity = 1.15f;
             RenderSettings.fog = true;
-            RenderSettings.fogColor = new Color(0.75f, 0.82f, 0.9f);
+            RenderSettings.fogColor = new Color(0.76f, 0.85f, 0.94f);
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogDensity = 0.0045f;
-            RenderSettings.skybox = AssetDatabase.GetBuiltinExtraResource<Material>("Default-Skybox.mat");
+            RenderSettings.fogDensity = 0.0036f;
+            RenderSettings.skybox = CreateOrLoadSkybox();
+
+            // ---- Post-processing (mobile-lightweight Bloom + ACES + vibrant colour) ----
+            var volumeGo = new GameObject("GlobalVolume");
+            var volume = volumeGo.AddComponent<Volume>();
+            volume.isGlobal = true;
+            volume.priority = 1f;
+            volume.sharedProfile = CreateOrLoadVolumeProfile();
 
             // ---- City ----
             var city = new GameObject("City");
@@ -81,6 +92,8 @@ namespace FoodDelivery.Editor
             cam.clearFlags = CameraClearFlags.Skybox;
             cam.allowHDR = false;
             cam.allowMSAA = true;
+            var urpCam = camGo.AddComponent<UniversalAdditionalCameraData>();
+            urpCam.renderPostProcessing = true;
             camGo.AddComponent<AudioListener>();
             var camCtrl = camGo.AddComponent<CameraController>();
             camCtrl.obstacleMask = 1 << 8;
@@ -193,6 +206,58 @@ namespace FoodDelivery.Editor
                 displays.Add(go.transform);
             }
             return displays.ToArray();
+        }
+
+        static Material CreateOrLoadSkybox()
+        {
+            const string path = "Assets/Generated/Settings/CitySky.mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (mat == null)
+            {
+                var shader = Shader.Find("Skybox/Procedural");
+                if (shader == null) return AssetDatabase.GetBuiltinExtraResource<Material>("Default-Skybox.mat");
+                mat = new Material(shader) { name = "CitySky" };
+                AssetDatabase.CreateAsset(mat, path);
+            }
+            mat.SetFloat("_SunDisk", 2);
+            mat.SetFloat("_SunSize", 0.055f);
+            mat.SetFloat("_SunSizeConvergence", 6f);
+            mat.SetFloat("_AtmosphereThickness", 0.85f);
+            mat.SetColor("_SkyTint", new Color(0.32f, 0.62f, 0.96f));
+            mat.SetColor("_GroundColor", new Color(0.72f, 0.78f, 0.72f));
+            mat.SetFloat("_Exposure", 1.2f);
+            EditorUtility.SetDirty(mat);
+            return mat;
+        }
+
+        static VolumeProfile CreateOrLoadVolumeProfile()
+        {
+            const string path = "Assets/Generated/Settings/CityVolumeProfile.asset";
+            var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(path);
+            if (profile == null)
+            {
+                profile = ScriptableObject.CreateInstance<VolumeProfile>();
+                AssetDatabase.CreateAsset(profile, path);
+            }
+
+            if (!profile.TryGet<Bloom>(out var bloom))
+                bloom = profile.Add<Bloom>(true);
+            bloom.threshold.Override(0.95f);
+            bloom.intensity.Override(0.35f);
+            bloom.scatter.Override(0.58f);
+            bloom.highQualityFiltering.Override(false);
+
+            if (!profile.TryGet<Tonemapping>(out var tone))
+                tone = profile.Add<Tonemapping>(true);
+            tone.mode.Override(TonemappingMode.ACES);
+
+            if (!profile.TryGet<ColorAdjustments>(out var color))
+                color = profile.Add<ColorAdjustments>(true);
+            color.saturation.Override(14f);
+            color.contrast.Override(8f);
+
+            EditorUtility.SetDirty(profile);
+            return profile;
         }
     }
 }
